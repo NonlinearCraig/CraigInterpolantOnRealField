@@ -1,0 +1,21 @@
+# Local LaTeX output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+*.dvi
+*.synctex(busy)
+*.synctex.gz(busy)
+*.pdfsync
+*.tex~
+/build/
+.DS_Store
+Thumbs.db

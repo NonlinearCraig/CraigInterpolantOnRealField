@@ -1,0 +1,53 @@
+name: Build the paper
+
+"on":
+  push:
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper.yml"
+  pull_request:
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the manuscript
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Compile in a clean directory
+        run: |
+          mkdir -p build
+          cp paper/flat-craig-decision.tex build/
+
+      - name: Run latexmk with pdfLaTeX
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          working_directory: build
+          root_file: flat-craig-decision.tex
+          args: -pdf -no-shell-escape -interaction=nonstopmode -file-line-error -halt-on-error
+
+      - name: Check references and page layout
+        working-directory: build
+        run: |
+          test -s flat-craig-decision.pdf
+          test -s flat-craig-decision.log
+          if grep -E 'There were undefined references|There were multiply-defined labels|LaTeX Warning: (Citation|Reference) .* undefined|Overfull \\[hv]box|Missing character:' flat-craig-decision.log; then
+            exit 1
+          fi
+
+      - name: Save the PDF
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: flat-craig-decision
+          path: build/flat-craig-decision.pdf
+          if-no-files-found: error

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the reference below."
+title: "Flat Craig Interpolation and Polynomial Relations over the Real Exponential Field"
+authors:
+  - family-names: Zhao
+    given-names: Yuxiang
+    affiliation: School of Computer Science, Wuhan University, Wuhan, China
+  - family-names: Zhao
+    given-names: Tianqi
+    affiliation: Zhongguancun Laboratory, Beijing, China
+  - family-names: Gan
+    given-names: Ting
+    affiliation: School of Computer Science, Wuhan University, Wuhan, China
+  - family-names: Huang
+    given-names: Hao
+    affiliation: School of Computer Science, Wuhan University, Wuhan, China
+keywords:
+  - Craig interpolation
+  - real exponential field
+  - algebraic dependence
+  - definability
+  - decidability
+preferred-citation:
+  type: unpublished
+  title: "Flat Craig Interpolation and Polynomial Relations over the Real Exponential Field"
+  authors:
+    - family-names: Zhao
+      given-names: Yuxiang
+      affiliation: School of Computer Science, Wuhan University, Wuhan, China
+    - family-names: Zhao
+      given-names: Tianqi
+      affiliation: Zhongguancun Laboratory, Beijing, China
+    - family-names: Gan
+      given-names: Ting
+      affiliation: School of Computer Science, Wuhan University, Wuhan, China
+    - family-names: Huang
+      given-names: Hao
+      affiliation: School of Computer Science, Wuhan University, Wuhan, China
+  year: 2026
+  notes: "Preprint, 23 December 2026."

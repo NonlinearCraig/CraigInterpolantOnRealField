@@ -1,0 +1,2947 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\linespread{1.08}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools,newtxmath}
+\usepackage{xcolor,fancyhdr,microtype,booktabs,tabularx,enumitem,titlesec,needspace}
+\definecolor{ink}{HTML}{152E44}
+\definecolor{teal}{HTML}{06655F}
+\definecolor{rulegray}{HTML}{A3B5BD}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ bookmarksnumbered=true,pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan, Hao Huang},
+ pdftitle={Flat Craig Interpolation and Polynomial Relations over the Real Exponential Field},
+ pdfsubject={Decision problems in logic, real exponential arithmetic and definability}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Rational flat Craig interpolation}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.4pt plus .7pt minus .3pt}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\setlist{leftmargin=1.7em,itemsep=2pt,parsep=0pt,topsep=4pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\color{teal}\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 1ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .6ex}{.8ex}
+\newtheoremstyle{named}{8pt plus 1pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{named}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{geomlemma}{Lemma}
+\renewcommand{\thegeomlemma}{G\arabic{geomlemma}}
+\newtheorem{arithlemma}{Lemma}
+\renewcommand{\thearithlemma}{A\arabic{arithlemma}}
+\newcommand{\Sep}{\mathsf{Sep}}
+\newcommand{\RealSC}{\ensuremath{\mathrm{SC}_{\mathbb R}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\No}{\mathbf{No}}
+\newcommand{\re}{\R_{\exp}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\tr}{\operatorname{trdeg}_{\Q}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\id}{\mathcal I}
+\newcommand{\ol}{\overline}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\NO}{\mathsf{NO\_FLAT}}
+\newcommand{\YES}{\mathsf{YES}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\FO}{\mathsf{FO}}
+\newcommand{\PI}{\mathsf{PI}}
+\newcommand{\AD}{\mathsf{AD}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{PREPRINT}\hfill 23 December 2026\par}
+\vspace{2pt}
+\noindent{\color{teal}\rule{\linewidth}{.9pt}}\par
+\vspace{5pt}
+{\noindent\color{ink}\fontsize{22}{25}\selectfont\bfseries
+Flat Craig Interpolation and Polynomial\\
+Relations over the Real Exponential Field\par}
+\vspace{8pt}
+\begingroup
+\noindent{\large\bfseries
+Yuxiang Zhao\textsuperscript{1}\quad
+Tianqi Zhao\textsuperscript{2}\quad
+Ting Gan\textsuperscript{1}\quad
+Hao Huang\textsuperscript{1}\par}
+\smallskip
+\small
+\noindent\textsuperscript{1}School of Computer Science, Wuhan University, Wuhan, China\par
+\noindent\textsuperscript{2}Zhongguancun Laboratory, Beijing, China\par
+\smallskip
+\noindent{\footnotesize
+\href{mailto:yuxiangzhao@whu.edu.cn}{\texttt{yuxiangzhao@whu.edu.cn}}\hfill
+\href{mailto:zhaotq@zgclab.edu.cn}{\texttt{zhaotq@zgclab.edu.cn}}\hfill
+\href{mailto:ganting@whu.edu.cn}{\texttt{ganting@whu.edu.cn}}\hfill
+\href{mailto:haohuang@whu.edu.cn}{\texttt{haohuang@whu.edu.cn}}\par}
+\endgroup
+\vspace{10pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+Given two first-order formulas over the real exponential field,
+can their projections be separated by a Boolean combination of
+rational polynomial sign conditions on the shared coordinates,
+their exponentials and $\e$? We decide this question for formulas
+without extra real parameters and with arbitrarily many shared and
+private variables. For disjoint projections the procedure constructs
+a separator or gives a finite certificate of nonseparation.
+We characterize nonseparation by two definable arcs that agree
+eventually on each sign test. A single sample preserving the polynomial
+identities of one arc suffices for the certificate.
+Our second result computes generators for the entire rational vanishing
+ideal of a tuple given by a singleton formula. The key arithmetic step
+bounds the size of one nonzero integer relation at a regular exponential
+zero whenever such a relation exists. Both results use the real
+Schanuel inequality. Conversely, algebraic dependence over $\Q(\e)$
+reduces to separation of two explicit disjoint curves.
+Even with two shared variables, the minimum degree of a separator
+can grow as a tower of twos of unbounded height.
+\par\medskip
+\noindent\textbf{Keywords.} Craig interpolation, real exponentiation,
+algebraic dependence, effective bounds, definability.
+\par\endgroup
+
+\section{The separation problem}\label{intro}
+Checking a proposed Craig interpolant over a decidable theory takes
+two implication tests. Deciding whether an interpolant exists in a
+specified language poses a further problem. A search through formulas
+of increasing size will find any separator that exists. How can it
+certify that every formula in the language fails? We answer this
+question for rational flat formulas over the real exponential field.
+
+Let $\re=(\R,0,1,+,-,\cdot,<,\exp)$. Consider first-order formulas
+$A(x,u)$ and $B(x,v)$ in $\re$ with rational constants and no additional
+parameters. The shared tuple $x$ and the two private tuples $u,v$ are
+pairwise disjoint. Quantifiers, nonlinear arguments and nested
+exponentials are allowed. Write
+\[
+ P=\{x:\exists u\,A(x,u)\},\qquad
+ Q=\{x:\exists v\,B(x,v)\},\qquad
+ L(x)=(\e,x,\exp x),
+\]
+where $x\in\R^n$, $\exp x$ is coordinatewise and $\e=\exp(1)$.
+A \emph{rational flat formula} is a Boolean combination of signs of
+$H(L(x))$ with $H\in\Q[Z_0,\ldots,Z_{2n}]$.
+This language also admits rational affine exponents. For an affine
+form $\ell(x)=(a_0+\sum_i a_ix_i)/q$ with integer coefficients and
+$q>0$, the value $\exp\ell(x)$ is the unique positive solution of
+\[
+ z^q=\e^{a_0}\prod_i(\exp x_i)^{a_i}.
+\]
+Clear the positive denominators and eliminate these auxiliary roots
+by real closed field quantifier elimination. Conversely, the coordinates
+of $L$ use only constant and coordinate exponents.
+
+Our two main results use the real Schanuel inequality
+\eqref{SC}. Section~\ref{logic} specifies its role in each proof.
+
+\Needspace{10\baselineskip}
+\begin{theorem}[Flat interpolation]\label{main}
+There is a terminating algorithm, uniform in the lengths of $x,u,v$,
+which returns exactly one of the following answers.
+\begin{itemize}
+\item $\SAT$ if $P\cap Q\ne\varnothing$.
+\item $\YES$ with a rational flat formula $I(x)$ such that
+$A(x,u)\Rightarrow I(x)$ and $B(x,v)\Rightarrow\neg I(x)$ hold universally.
+\item $\NO$ with a finite certificate if $P,Q$ are disjoint and no
+such $I$ exists.
+\end{itemize}
+\end{theorem}
+
+\subsection{Two examples and the point ideal problem}
+For disjoint projections the unrestricted first-order formula
+$\exists u\,A(x,u)$ separates. In a flat interpolant every private
+variable must disappear, even if it simply names an argument of an
+exponential. The effect of that restriction already appears in the
+following two pairs of quantifier-free inputs.
+
+\lead{Eliminating a private witness.}
+With shared $(x,y)$, consider $u=\exp x,\ y<u$ and
+$v=\exp x,\ y\ge v$. Substitution gives the single separating test
+$y-\exp x<0$.
+
+\lead{A disjoint pair with no flat interpolant.}
+For $x>0$ take $xu=-1,\ y=\exp u$ on one side and $xv=-1,\ y=2\exp v$
+on the other. Set $x=s\downarrow0$ and $p=\exp(-1/s)$. Each flat
+test defines an analytic function $F(s,y)$ near $(0,0)$. If its germ
+is nonzero, expand first in $y$ and then in $s$ in the first nonzero
+coefficient. For some $k,m\ge0$ and $c\ne0$,
+\[
+ F(s,y)=y^k\bigl(cs^m+O(s^{m+1})+O(y)\bigr).
+\]
+Since $p=o(s^j)$ for every integer $j\ge0$, the values at $(s,p)$
+and $(s,2p)$ eventually have the sign of $c$. A zero germ vanishes
+on both tails. For a finite list of tests take the maximum of their
+thresholds. Every Boolean combination then agrees on a pair of
+points from opposite projections.
+
+\lead{The point ideal problem (Theorem~\ref{ideal}).}
+The preceding argument depends on recognizing exact cancellations.
+In the general case these cancellations are encoded by the polynomial
+relations of a finite tuple. Our second main result takes a
+parameter-free formula defining a singleton $b\in\R^m$ and computes
+a finite generating set for
+\[
+ \id(b)=\{G\in\Q[Z_1,\ldots,Z_m]:G(b)=0\}.
+\]
+From these generators one obtains the rational Zariski closure of $b$,
+the transcendence degree of $\Q(b)$, and a test for algebraic
+independence. First-order truth decides whether a given polynomial
+belongs to $\id(b)$. Although the ideal is finitely generated, this
+alone gives no way to tell when an enumeration has found enough
+relations. Theorem~\ref{short} supplies a stopping rule by bounding
+a single linear relation in a larger regular system.
+
+These two problems are linked in both directions. A negative certificate
+uses the ideal of one sample. Conversely, Theorem~\ref{equiv} encodes
+algebraic dependence over $\Q(\e)$ by a single pair of disjoint
+curves. A related construction yields the exact degree lower bound of
+Theorem~\ref{tower}, independently of the Schanuel inequality.
+
+\subsection{Two finite searches}\label{search}
+Write $\FO$ for the decision procedure for closed sentences of $\re$
+and $\PI$ for the operation computing the point ideal from a singleton
+formula. Algorithm~1 uses both operations. Its positive search examines
+finite sign partitions, while its negative search examines finite
+descriptions of the kind defined in Section~\ref{cert}.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\hrule height .65pt
+\smallskip
+\textbf{Algorithm 1}\quad Decide rational flat interpolation for $(A,B)$
+\par\smallskip\hrule height .35pt\smallskip
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+\item Ask $\FO$ whether $\exists x\,(P(x)\land Q(x))$. If so, return $\SAT$.
+If $n=0$, return $\YES$ with the constant truth value of $P$.
+\item Fix exhaustive lists $H_1,H_2,\ldots$ of rational polynomials and
+$\mathcal D_1,\mathcal D_2,\ldots$ of finite descriptions as in Section~\ref{cert}.
+For $r=1,2,\ldots$ perform the following two tests in order.
+\item[\textsc{a}.] For each $\sigma\in\{-1,0,1\}^r$ form the sign cell
+$C_\sigma(x)=\bigwedge_{i\le r}(\sg H_i(L(x))=\sigma_i)$.
+Use $\FO$ to test which projections each cell meets. If no cell meets both, set
+$I=\bigvee_{\sigma:\,C_\sigma\cap P\ne\varnothing} C_\sigma$.
+Check that $A\land\neg I$ and $B\land I$ are unsatisfiable and return
+$(\YES,I)$.
+\item[\textsc{b}.] Check the syntax and uniqueness requirements for
+$\mathcal D_r$ before applying $\PI$. Test its layer conditions and
+sentence~\eqref{horn}. If all tests pass, return $(\NO,\mathcal D_r)$.
+Otherwise advance to the next round.
+\end{enumerate}
+\smallskip\hrule height .65pt
+\end{minipage}
+\medskip
+
+Every flat separator uses tests from some finite prefix. Its truth
+value is constant on each cell of that prefix, so no cell can meet both
+projections. Conversely, a union of cells selected in step~\textsc{a}
+contains $P$ and misses $Q$. Here a cell means a sign class and need
+not be connected. The challenge is to show that step~\textsc{b} succeeds
+on every disjoint pair for which no such prefix exists.
+
+\subsection{How the proof fits together}
+\noindent
+The following dependencies separate the construction of a negative
+certificate from the computation needed to check one.
+
+\smallskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X@{}}
+\toprule
+\textbf{Result} & \textbf{What it supplies}\\
+\midrule
+Lemma~\ref{special} & A definable replacement preserving an entire rational ideal, first for constants and later for a sample.\\
+Theorem~\ref{arc} & Two arcs realizing the same signs, using a kernel-preserving chart (Lemma~\ref{chart}) and separate residue embeddings (Lemma~\ref{res}).\\
+Proposition~\ref{negative} & A finite negative test relative to $\FO$ and $\PI$.\\
+Theorem~\ref{short} & A bound for one nonzero relation, using transverse height (Lemma~\ref{height}) and projected degree (Lemma~\ref{projection}). Proposition~\ref{graph} gives a direct bound on rational graphs.\\
+Theorem~\ref{ideal} & A terminating construction of $\PI$, completing Algorithm~1.\\
+Corollary~\ref{definable} & Flat definability by separation from a complement.\\
+Theorem~\ref{equiv} & An explicit many-one reduction from algebraic dependence to separation.\\
+Theorem~\ref{tower} & An exact nonelementary lower bound on the degree of flat tests.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\subsection{External inputs and logical dependence}\label{logic}
+Write $\RealSC$ for the assertion that for every finite real tuple $a$,
+\begin{equation}\label{SC}
+  \tr\Q(a,\exp a)\ \ge\ \dim_\Q\langle a_1,\ldots,a_m\rangle.
+\end{equation}
+We use the complex Schanuel statement recorded in the Lean
+development~\cite{sc}. For clarity, the required implication is short.
+Choose a maximal rationally independent subtuple $a'$ of length $r$.
+The complex statement applied to $a'$ gives transcendence degree at
+least $r$ for $\Q(a',\exp a')$. This field embeds into $\Q(a,\exp a)$,
+which gives \eqref{SC}. The external verification record~\cite{verify}
+identifies the statement and the revision checked. Its scope is the
+cited development. All arguments about synchronization, effective
+bounds and separation below are mathematical proofs in this article.
+
+The results can equivalently be read with \eqref{SC} as an explicit
+hypothesis. The following accounting distinguishes the mathematical
+use of that inequality from the use of a decision procedure.
+\begin{itemize}
+\item \emph{First-order truth.} We use the Macintyre--Wilkie implication
+$\RealSC\Rightarrow\FO$~\cite{mw}. Section~\ref{fo} gives an alternative
+realization using Berarducci--Gallinaro~\cite{bg}. Model completeness
+and o-minimality are used independently~\cite{wilkie,dmm}. With $\FO$
+one can find an existential definition by enumeration and equivalence
+testing.
+\item \emph{Geometry.} Compactness, the local chart, the residue
+construction and the two corrections do not use \eqref{SC}. The
+specialization lemma uses it to obtain parameter-free constants with
+the full ideal. This lemma enters the base of Theorem~\ref{arc} and
+the completeness direction of Proposition~\ref{negative}.
+Verification of a specified certificate uses $\FO$ and $\PI$.
+The soundness implication for valid certificates uses neither
+\eqref{SC} nor the existence of an effective ideal algorithm.
+\item \emph{Arithmetic.} Lemmas~\ref{height} and~\ref{projection}
+concern algebraic samples. Their proofs do not invoke \eqref{SC}.
+The passage from a regular exponential zero to the starting dimension
+identity~\eqref{eqrank} uses it. So does the genericity argument for
+Proposition~\ref{graph}. The subsequent relation scan and the selection
+of the true component in Theorem~\ref{ideal} use $\FO$.
+\item \emph{Direct reductions.} Taking complementary inputs, the
+two-curve many-one reduction and the degree lower bound are independent
+of both $\RealSC$ and $\FO$. The decidability conclusions use the preceding
+algorithms. Recovering an ideal from dependence queries uses $\FO$ and the
+module of K\"ahler differentials in characteristic zero.
+\end{itemize}
+
+\subsection{Related work}\label{literature}
+\lead{Interpolation and definability.}
+In Craig's logical interpolation theorem~\cite{craig} the interpolant
+is constrained by the common vocabulary. We keep a fixed background
+structure, share only the tuple $x$ and restrict the depth and arguments
+of allowed exponential terms. The distinction between a logic enjoying
+interpolation and deciding interpolant existence for individual inputs
+also occurs in work on the guarded and two-variable fragments
+\cite{jung} and on first-order modal logics~\cite{kurucz}.
+Separation between languages and definability by a less expressive
+fragment are studied together by Kuijer et al.~\cite{kuijer}.
+In our setting, taking complements gives one direction immediately.
+Two disjoint projections may also be separated without either projection
+having a flat definition.
+
+\lead{Interpolation over the reals.}
+Gao and Zufferey~\cite{gz} extract linear Boolean interpolants from
+nonlinear proof traces, with a guarantee when the conjunction fails
+$\delta$-satisfiability. Wu et al.~\cite{wu} treat polynomial input,
+including unbounded semialgebraic domains. A nonlinear argument in
+the input may here involve an unbounded private witness and gaps smaller
+than every power of a shared coordinate. The target is exact existence
+in a fixed Boolean language, including an answer for inseparable pairs.
+Gabrielov's projection counterexamples~\cite{gab} show why general
+elimination results for exponential expressions cannot simply be assumed.
+Our definability corollary decides an instance in the stated flat class.
+
+\lead{Identities, constants and ideals.}
+Caviness~\cite{cav} studies canonical forms and simplification for
+specified classes of expressions. Richardson's zero-recognition
+procedures~\cite{ric95,ric97} include elementary points defined
+implicitly by regular systems, a particularly close comparison for
+Section~\ref{arith}. A prescribed zero test asks whether one relation
+holds. A relation-finding algorithm such as PSLQ~\cite{pslq} searches
+for an integer relation and provides information about its possible
+norm. Our problem requires a computable stopping threshold for an
+entire regular system, including when its ordinary coordinates are
+independent. In symbolic computation, Johansson's Calcium~\cite{calcium}
+uses field presentations and discovers and certifies relations among
+extension numbers. Our specification requires generators of the full
+vanishing ideal for every input supplied by a singleton definition.
+It does not require an elementary expression for its entries.
+
+\lead{Regular exponential zeros.}
+Khovanskii systems express implicit determination by square systems with
+nonsingular Jacobian. The real geometry of fewnomial systems and the
+algebraic notion of exponential algebraicity are developed in
+\cite{khov,kirby}. The Jones--Wilkie representation~\cite{jw} is the
+bridge from definable closure to regular systems used here. It provides
+a system containing the tuple. Our next question concerns the ordinary
+polynomial relations of a particular solution, including relations not
+listed among the input equations.
+
+\lead{Heights and counting.}
+The use of constant characters is related to the study of anomalous
+subvarieties in tori~\cite{bmz} and effective height bounds
+\cite{hab}. The objects below have both ordinary and toric coordinates,
+and the linear restrictions on the former vary with the relation
+matrix. We prove a height bound under a specified tangent inequality.
+For counting, the Pila--Wilkie theorem~\cite{pw} and the block method of
+Habegger--Pila~\cite{hp} motivate the use of a rational parameter in a
+family with isolated fibers. We use the effective restricted Pfaffian
+form of this method~\cite{bv,bjst}. The essential additional step is
+to prove local constancy of a selected monomial projection on the graphs
+covering our conjugates. Classical small multiplicative relation results
+concern algebraic numbers~\cite{vl}. Our target tuple may be
+transcendental. We obtain algebraic numbers by slicing, and prove that
+the relations used for descent survive passage back to the original
+point.
+
+\section{Specialization with the same ideal}\label{spec}
+Suppose we want to replace a real point by one specified by a
+parameter-free formula. Matching a finite list of polynomial signs
+might introduce a new algebraic relation. We avoid this by choosing
+free coordinates that attain the largest transcendence degree allowed
+by the local equations. In what follows, real points and arcs called
+\emph{definable} are definable in $\re$ without extra parameters.
+
+\begin{lemma}[Specialization]\label{special}
+Let $a\in D$ with $D$ parameter-free definable. Every neighborhood of
+$a$ contains a definable $a'\in D$ with
+$\id(a',\exp a')=\id(a,\exp a)$. In particular $\id(a')=\id(a)$.
+\end{lemma}
+\begin{proof}
+Use an existential definition of $D$. Adjoin witnesses, $1$, and the inputs
+of all exponential subterms to $a$, recording their defining equations.
+For the enlarged tuple $v$ of length $N$ it suffices to preserve
+$\id(v,\exp v)$ and finitely many strict signs. These requirements retain
+the truth of the chosen formula.
+
+Among the relations at $(v,\exp v)$ take a maximal set of independent
+gradients along the exponential graph, including the equation fixing $1$.
+Let the rank be $N-m$. They define a connected local analytic graph $M$
+over $m$ free coordinates $\xi$. Every relation holds on $M$. Indeed the
+tangent derivatives obtained by solving with the chosen nonzero minor
+preserve the localized ring of exponential polynomials. By maximality they
+send its ideal of functions vanishing at $v$ into itself. All iterated
+derivatives therefore vanish at $v$, and analyticity gives the assertion.
+Use small rational boxes with a unique solution over each free parameter.
+For $m=0$ we are done.
+
+Choose $m$ disjoint blocks of $N+1$ primes. Write $L_p=\log p$ and
+$s=m(N+1)$. The $L_p$ are rationally independent by unique factorization
+and algebraically independent by \eqref{SC}. Set
+\[
+ \xi_j=q_j+\epsilon_j\sum_{p\in B_j} L_p^2,
+ \qquad q_j,\epsilon_j\in\Q,\quad \epsilon_j\ne0,
+\]
+inside the prescribed box, and call the resulting point $v'$.
+Let $r=\dim_\Q\langle v'\rangle$, and let $BL$ be a basis of the
+intersection of this span with $\langle L\rangle_\Q$, of dimension $h$.
+Then $\tr\Q(BL,\xi)=h+m$. In formal variables the $h$ rows of $B$ can
+be augmented by one gradient from each block. Its direction can be
+chosen outside the projection of the row space onto that block since
+$N+1>h$ and previous gradients have zero projection there. A nonzero
+Jacobian minor stays nonzero at $L$.
+
+With $K=\Q(v',\exp v')$ it follows that
+$\operatorname{trdeg}_K K(L)\le s-h-m$. Applying \eqref{SC} to $(v',L)$
+gives $\tr K\ge r+m$. For the reverse bound let $A$ consist of $N-r$
+independent integer relations on $v'$. The equations $AX=0$, $Y^A=1$
+give $N-r$ independent differential rows $A(dX-dY/Y)$ annihilating the
+exponential graph. Together with the original $N-m$ rows these have
+rank $2N-r-m$. In characteristic zero the dimension of the differentials
+of $K$ is $\tr K$. Equality follows, so all polynomial relations at the
+new point have restricted gradients in the original span. Indeed the $N-r$ rows annihilating the graph and the $N-m$
+chosen rows already span the $2N-\tr K$ dimensional space of differential
+relations. Restriction to the graph kills the former. The tangent
+derivative argument therefore applies at $v'$ on the same graph.
+Analytic continuation gives the reverse inclusion of ideals. The chosen
+point is definable because the free coordinates are definable and the
+box selects a unique solution. Project out the auxiliaries.
+\end{proof}
+
+\section{Synchronized arcs}\label{geom}
+Compactness turns the failure of all finite sign partitions into a
+common sign type. To obtain real arcs we must preserve infinitely
+many equalities. We also need the finitely many strict inequalities
+that put each arc in its prescribed projection. For the other tests
+it suffices that their signs agree between the two arcs. This freedom
+allows us to replace the growth rates by definable ones.
+
+\lead{Layer data and allowed coefficients.}
+An arc is a parameter-free definable tuple on a tail $t\to+\infty$.
+Constant arcs are allowed. Start with a finite constant prefix.
+At each step let $d$ consist of this prefix and all coordinates of
+earlier layers. The new layer records positive scales $s_i$, the
+small solution $w$ of a square system $F(d,s,w)=0$, and a finite
+list of outputs. The scales satisfy $-\log s_i/L\to\lambda_i>0$
+for some $L\to\infty$. Within the layer the weights are rationally
+independent. Every earlier scale logarithm is $o(L)$.
+
+At $s=w=0$ the equations vanish and $F_w$ is invertible. Each row
+is either $f(d,s,w)=0$ or a centered gate
+\[
+ w_j=E_k(g(d,s,w))-1/k!,\qquad
+ E_k(u)=\sum_{i\ge0}\frac{u^i}{(i+k)!},\qquad g(d,0,0)=0 ,
+\]
+with $k$ a nonnegative integer. In both cases the coefficient rule is
+\[
+ f,g\in\Q[d,s,w],\qquad
+ \text{each output is }U(d,s,w)/V(d,s,w),\quad U,V\in\Q[d,s,w].
+\]
+Output denominators must be nonzero where evaluated. A quotient
+needed inside the system with nonzero central denominator can be
+introduced by an extra polynomial row, centering the new variable
+at its value for $s=w=0$. The gates are definable by Taylor
+subtraction and division away from zero.
+
+Every additional definable constant used as a coefficient must have
+a coordinate in the constant prefix. Every occurrence uses that
+coordinate. In particular an expression defining a real singleton
+cannot serve as an extra scalar in a gate argument. This convention
+ensures that the ideal of the recorded tuple controls cancellations
+in the implicit expansion.
+
+\begin{geomlemma}[Uniform implicit expansion]\label{implicit}
+Put $p=\exp(-L)$. Assume that every nonzero rational function of the
+earlier data $d$ has absolute value $p^{o(1)}$, meaning that the
+logarithm of its absolute value divided by $L$ tends to zero.
+A fixed layer has a unique branch through the center on polydiscs
+of radii $p^{o(1)}$. The Taylor coefficients of the branch in $s$ are
+rational functions of $d$. For each fixed $b$ its Taylor remainder on
+the half polydisc is $O(\|s\|^{b+1}p^{-o(1)})$.
+If $s_i=p^{\lambda_i+o(1)}$, the first nonzero term in increasing
+weight determines the sign of a polynomial in the branch and the data.
+\end{geomlemma}
+\begin{proof}
+Use the maximum norm, including its induced matrix norm, and put
+$J=F_w(d,0,0)$. All entries of $J^{-1}$ are rational functions of
+$d$ by the adjugate formula. The polynomial inputs of the gates vanish
+at the center. On a polydisc of reciprocal subexponential radius
+they therefore have modulus at most one. On the closed unit disc
+each of the finitely many entire functions $E_k$ and its first two
+derivatives is bounded. Consequently there is a common
+$K\ge1$, with $\log K=o(L)$, bounding $J^{-1}$ and the first and
+second derivatives of $F$ on the smaller polydisc. Increase $K$
+to bound the reciprocal of its radius as well.
+
+Take $r_w=1/(16K^2)$ and $r_s=r_w/(4K^2)$. On these balls the map
+$w\mapsto w-J^{-1}F(d,s,w)$ has derivative of norm at most $1/2$,
+by integration from the center, and moves zero by at most $r_w/4$.
+Iteration gives a holomorphic solution, unique in the $w$-ball, with
+$\|w\|\le 2K^2\|s\|$. The multivariate Cauchy estimates on the
+$s$-polydisc give the stated remainder since $b$ is fixed.
+Equating homogeneous terms at each degree gives a linear system
+with matrix $J$ whose right-hand side involves only lower degrees.
+The coefficients of $E_k$ are rational. Thus with
+$\Delta(d)=\det F_w(d,0,0)$, each Taylor coefficient of the small
+solution, and of any polynomial over $\Q$ in $(d,s,w)$ evaluated
+on it, belongs to
+\[
+ \bigl(\Q[d]/\id(d)\bigr)[1/\Delta].
+\]
+Here the ideal of a tuple of germs means its polynomial identities
+on a tail. The same argument works with a fixed tuple of coefficients.
+Only the powers of $\Delta$ need grow with the expansion order.
+For a test involving rational outputs we first clear their denominators
+and apply this assertion to numerator and denominator separately.
+Those denominators may vanish at the center.
+
+For a nonzero series the weights $\alpha\cdot\lambda$ of distinct
+monomials are distinct. Positivity leaves finitely many below any
+bound. If the first nonzero one has weight $\gamma$, choose $b$
+with $(b+1)\min_i\lambda_i>\gamma$. Its magnitude is
+$p^{\gamma+o(1)}$. Every other retained term and the entire remainder
+are of smaller order. This also proves the assertion for rational
+functions by considering numerator and denominator separately.
+\end{proof}
+
+The same estimate holds along sequences whenever the coefficients
+that vanish in the reference series stay zero and its first nonzero
+coefficient keeps its sign and subexponential size. In that application
+only a finite Taylor truncation of each fixed test is used.
+
+\begin{theorem}[Synchronized arcs]\label{arc}
+There is no flat separator if and only if there are definable arcs
+$x_P(t)\in P$ and $x_Q(t)\in Q$ on a common tail with
+\[
+ \forall H\in\Q[Z]\ \exists T_H\ \forall t>T_H\qquad
+ \sg H(L(x_P(t)))=\sg H(L(x_Q(t))).
+\]
+Whenever such arcs exist, they can be chosen so that each arc and
+its lift belong to a finite sequence of layers as defined above.
+\end{theorem}
+The reverse direction follows by taking the maximum of the finitely
+many thresholds for a proposed separator. A single threshold independent
+of $H$ would force the points to coincide, since rational boxes separate
+distinct real points. For the forward direction, Lemma~\ref{chart} handles
+all equalities within one growth class. Lemma~\ref{res} then allows
+induction on the slower classes.
+
+\subsection{A chart preserving the entire kernel}
+Let $K_1$ be an ordered field with convex real-valued valuation.
+Let $k\subset K_1$ be real closed and trivially valued. Work in the
+completion $\widehat K_1$. For $z=(z_1,\ldots,z_l)$ with $v(z_i)>0$
+we allow $z_i=0$ by setting $v(0)=+\infty$. Put
+\[
+ R=k[[Z_1,\ldots,Z_l]],\qquad B=k[Z,\exp Z]\subset R,\qquad
+ \mathfrak p=\ker(R\longrightarrow\widehat K_1,\ Z\longmapsto z).
+\]
+The map exists since the positive finite coordinate values have a
+positive minimum whenever some coordinate is nonzero. The exponentials
+in $B$ are formal power series. The following local statement explains
+why finitely many equations suffice even though the desired kernel
+is prescribed on all of $B$.
+
+\begin{geomlemma}[Local equations for the visible relations]\label{local}
+Set $A=R_{\mathfrak p}$ and $\mathfrak m=\mathfrak pA$.
+Choose $H_1,\ldots,H_b\in B\cap\mathfrak p$ with maximal independent
+coordinate gradients over $\operatorname{Frac}(R/\mathfrak p)$.
+Write $\Delta$ for a nonvanishing $b$-minor, taken in the first columns.
+Then $\mathfrak p_0=(H)A\cap R$ is a prime of height $b$ and
+\[
+                  B\cap\mathfrak p_0=B\cap\mathfrak p .
+\]
+\end{geomlemma}
+\begin{proof}
+We give the local argument, using regularity of power series rings
+and their localizations~\cite{matsumura}.
+The coordinate gradient on $\mathfrak m/\mathfrak m^2$ is injective.
+Indeed formal Noether normalization by successive Weierstrass divisions
+makes $R/\mathfrak p$ finite over $k[[U]]$ for part of a linear coordinate
+system $(U,V)$. The minimal polynomials of the $V_i$ over its fraction
+field are monic over the base by normality, and distinguished. For the latter
+claim lift a basis modulo $(U)$ to module generators. Multiplication by
+$V_i$ has nilpotent reduction, so its characteristic equation reduces to
+a pure power, as does each monic factor. Dividing by the separate minimal
+polynomials leaves a finite algebra, generically a quotient of a tensor
+product of separable algebras. Its localization at $\mathfrak p$ is a field.
+Thus these equations generate $\mathfrak m$ and their $V$-minor is diagonal
+and nonsingular.
+
+Here the gradient map takes values in
+$\operatorname{Frac}(R/\mathfrak p)^l$. Independence of the gradients
+of $H$ now makes $H$ part of a regular system of parameters.
+The quotient $A/(H)$ is regular local, hence a domain, and its
+codimension in $A$ is $b$. For each free coordinate $j>b$ subtract
+from $\partial_j$ the combination of the first $b$ derivatives which
+kills $H$. Call the resulting operator $D_j$. Its coefficients lie
+in $B[1/\Delta]$. For any $f\in B\cap\mathfrak p$, maximality of the
+gradient list gives $D_j f\in\mathfrak m$. The quotient rule extends
+this invariance to $B[1/\Delta]\cap\mathfrak m$.
+
+The reductions of the $D_j$ span the cotangent dual of $A/(H)$.
+Indeed an element of $\mathfrak m$ whose $D_j$ all vanish modulo
+$\mathfrak m$ has gradient in the span of the gradients of $H$.
+Subtract a linear combination of the $H_i$ with the same gradient.
+The injectivity just proved puts the difference in $\mathfrak m^2$.
+If the image of some $f\in B\cap\mathfrak p$ were nonzero in
+$A/(H)$, it would have finite positive order by Krull intersection.
+Its initial form in the polynomial associated graded ring would yield
+a nonzero residue after that many directional derivatives, in
+characteristic zero. Invariance under each $D_j$ forbids this.
+This proves the asserted equality on $B$.
+\end{proof}
+
+Fix positive elements $\tau_i$ of positive rationally independent
+values $\lambda_i$, at least one, allowing rational powers in a real
+closure. For $f(z)\ne0$ a prescribed leading term $c\tau^a$ means
+$v(f(z)-c\tau^a)>a\cdot\lambda$. Signs of nonzero series after a
+substitution refer to their first term in the chosen weights.
+\begin{lemma}[A chart preserving the exponential-polynomial kernel]\label{chart}
+There is a regular centered layer over finitely many elements of $k$
+whose formal substitution for $Z$ has exactly the kernel of evaluation
+at $z$ on $B$. We may preserve finitely many nonzero signs and leading
+terms $c\tau^a$ with $c\in k^\times$, $a\in\Q^r$, up to an invertible
+rational monomial change. Additional independent scales are allowed.
+\end{lemma}
+\begin{proof}
+Use $H,\Delta,\mathfrak p_0$ from Lemma~\ref{local}, with
+$\Delta=1$ if $b=0$. For each member $G$ of a finite generating set of
+$\mathfrak p_0$ fix $J_G\notin\mathfrak p$ satisfying $J_GG\in(H)R$.
+The construction below solves $H$ exactly, keeps these multipliers
+nonzero and retains enough free directions to prevent any increase of
+the kernel. The terms of the formal series $J_G$ are used only to
+finite precision.
+
+\lead{A finite approximation.}
+Let $\Gamma=\sum\Q\lambda_i$ and denote a positive monomial of value $a$
+by $t^a$. Choose $0<\alpha\in\Gamma$ below every finite coordinate value
+and below one third of every specified leading-term gap. Take $D\in\Gamma$
+positive above the values of $\Delta,J_G$, the nonzero tests and specified
+leading terms, and $M>10(D+\alpha+1)$ in $\Gamma$. Truncate all relevant
+series to degree $b'$ with $(b'+1)\alpha>2M$. Impose
+\[
+ |Z_j|<t^\alpha,\quad |H_{\le b'}|<t^M,\qquad
+ |\Delta_{\le b'}|,\ |(J_G)_{\le b'}|,\ |f_{\le b'}|>t^D
+\]
+componentwise for the nonzero tests $f$, with their signs. For each
+prescribed term of value $a$ impose error less than $t^{a+2\alpha}$.
+All conditions hold at $z$.
+
+By real closed field elimination they hold over the field of series with
+coefficients in $k$ and exponents in $\Gamma$ having finite support below
+every real bound. The parameter field has the same order on both sides
+by independence. The series field is complete for this valuation, hence
+Henselian, with divisible group and real closed residue field, hence real
+closed \cite{kuhl}. Truncate the new solution at value $2M$ to obtain a
+finite Laurent tuple $z_0$. Now $v(H(z_0))\ge M$ and all required
+nonzero values are at most $D$. The slack preserves the requested leading
+terms. We never truncate the support of the original solution by value.
+
+\lead{Correction and free directions.}
+Set $C=H_{Z_{1:b}}(z_0)$, $e=v(\det C)$ and choose $q=t^a$ with
+$2D+1<a<M/2$. Introduce $l-b$ extra small variables $\eta$ with new
+independent positive weights. Solve
+\[
+ (t^e q)^{-1}\operatorname{adj}(C)\,
+ H\big(z_0+(qW,q^2\eta)\big)=0 .
+\]
+At the center the $W$-matrix is the leading coefficient of $\det C$
+times the identity. The constant, extra linear and higher terms have
+positive value in the old scales. In particular, the free linear term carries the factor $q/t^e$,
+of strictly positive value. With $q\eta$ in place of $q^2\eta$ this
+term could have a pole. If $b=0$ omit the system and use the free
+coordinates alone.
+
+To put this in layer syntax split exponentials of finite sums into products,
+then use Taylor subtraction with remainder $u^j E_j(u)$ to an order for
+which every remainder still has positive value after division. Combine
+equal powers. Include the exponent differences required to factor out
+each specified leading monomial, introducing that function as a coordinate
+beforehand if needed. The finite list of strictly positive weight tests,
+including positivity of the original basis, defines an open cone containing
+$\lambda$. Choose a rational simplicial cone inside it containing $\lambda$
+in its interior. Scale its ray columns to clear denominators in the exponent
+list. The corresponding monomial substitution makes these powers ordinary
+monomials vanishing at zero, with independent positive new weights.
+The formal implicit function theorem applies.
+
+The transferred inequalities retain the indicated signs. Indeed a
+truncation error of valuation greater than $D$ cannot change the sign
+of a term of valuation at most $D$ in a convex valuation. Substituting
+the correction changes the coordinates by terms of valuation at least
+$a>D$. A prescribed leading term of valuation at most $D$ is therefore
+unchanged. When a requested nonzero test has cancellation before its
+leading term, include the finitely many differences needed to factor out
+the leading term of that test in the monomial change.
+
+Write $\mathfrak q$ for the kernel on $R$ of the resulting substitution
+into the formal series ring in the new scales and free variables.
+It contains $\mathfrak p_0$ since the $J_G$ stay nonzero. Differentiation
+in the $l-b$ free variables yields a matrix with free-coordinate minor
+$q^2 I$. Hence over the fraction field of the target, gradients of
+elements of $\mathfrak q$ lie in a space of dimension at most $b$.
+The cotangent injection from Lemma~\ref{local}, now for $\mathfrak q$,
+gives $\operatorname{ht}\mathfrak q\le b$. The primes have the same
+height and are nested, so $\mathfrak q=\mathfrak p_0$. Intersect with
+$B$ and use Lemma~\ref{local}.
+\end{proof}
+
+\subsection{Two exponential tables over one ordered field}
+An \emph{exponential table} is a finite list of pairs $(X,Y)$ required
+to satisfy $Y=\exp X$. Agreement on all flat signs identifies the
+ordered fields generated by the two lifts. It gives no such identification
+for the exponential function on private witnesses. We therefore keep
+two tables on the common ordered field and interpret each in its own
+embedding. This distinction will also be needed after taking residues.
+
+\begin{geomlemma}[Common ordered-field data]\label{common}
+If the projections admit no flat separator, there are a real closed
+field $K$ of finite transcendence degree over $\Q$, a finite marked tuple
+in $K$ and two ordered embeddings $\iota_\nu:K\to\No$, $\nu=1,2$.
+The tuple includes a common lift, witnesses and two exponential tables.
+Embedding $\nu$ realizes its own table. Polynomial identities and a
+finite list of strict signs, together with that table, suffice for
+membership of the corresponding lifted point on side $\nu$.
+\end{geomlemma}
+\begin{proof}
+For any finite list of rational tests, a cell meets both projections.
+Otherwise the positive test of Algorithm~1 succeeds on that list.
+Use separate copies of the elementary theory of $\re$, with the
+scheme equating the signs of every rational polynomial on the two
+lifts. Compactness supplies a realization. Use existential descriptions
+by model completeness, select a satisfied sign condition and name all
+exponential subterms. In particular include the rows for $1$ and
+for all shared coordinates on both sides. No effective construction
+of the nonstandard realization is required.
+
+The equality of all signs identifies the ordered fields generated by
+the lifts over $\Q$, and hence their real closures. Amalgamate the two
+real closed fields over this common part by quantifier elimination for
+real closed fields. Take $K$ to be the real closure of the field generated
+by the marked tuple inside the amalgam. It has finite transcendence
+degree. To obtain $\iota_\nu$, first take a countable elementary
+submodel on side $\nu$ containing its finite data. The surreal numbers
+with their exponential form an elementary extension of $\re$~\cite{vde}.
+Embed the countable model over definable closures, extending by one cut
+at a time. O-minimality determines the one-type over a definably closed
+set by the cut, and $\No$ realizes cuts over sets~\cite{tame,bm}.
+Restrict to the real closure of the marked data of that side and
+then extend to $K$ using only real closed field cuts. This last extension
+places no requirement on the other table.
+\end{proof}
+
+The natural value group of $K$ has finite rational rank, since independent
+values give algebraically independent elements. For a nontrivial group
+take its largest Archimedean quotient, giving a valuation $v$ normalized
+by $v(\tau)=1$, $\tau>0$. Its real closed residue field $k$ has one fewer
+Archimedean class. Every nonzero element of $K$ lies in absolute value
+between $\tau^N$ and $\tau^{-N}$ for some integer $N$. A unit lies between
+$\tau^\epsilon$ and $\tau^{-\epsilon}$ for every rational $\epsilon>0$.
+
+\begin{lemma}[Residues and the fastest exponentials]\label{res}
+Each side induces an ordered embedding of $k$ respecting the residue rows
+of unit exponential outputs. Every input $X$ has $v(X)\ge0$.
+For a positive-value output $Y=\exp_\nu X$, $-\bar X$ is positive infinite
+and $|\log |f||=o(-\bar X)$ for every $f\in k^\times$ in this embedding.
+For two such rows $\st(\bar X_i/\bar X_j)=v(Y_i)/v(Y_j)$.
+\end{lemma}
+\begin{proof}
+Fix a side and use its embedding throughout. Identify a surreal
+with its normal form. For the positive monomials put
+\[
+ \mathcal H_\nu=\{\mu:\ \tau^{\epsilon}<\mu<\tau^{-\epsilon}
+                    \text{ for every rational }\epsilon>0\}.
+\]
+This is a convex subgroup. For closure under products use the bounds
+with $\epsilon/2$ on each factor. In the coarsened valuation ring
+no monomial of the support can lie strictly above $\mathcal H_\nu$.
+Indeed the leading monomial already satisfies the upper bounds,
+using $\epsilon/2$ to absorb its nonzero real coefficient.
+Truncate to $\mathcal H_\nu$. In a product, a term below the subgroup
+times any term in or below the subgroup remains below it. Hence
+truncation is a ring map. A discarded nonzero tail has a greatest
+monomial below the group and is bounded by some positive rational
+power of $\tau$. This identifies the kernel with the positive-value
+ideal. The induced map on $k$ preserves order, and we denote it by
+$\sigma_\nu$. In particular $X$ and $\sigma_\nu(\bar X)$ differ by
+a positive-value term whenever $X$ is in the valuation ring.
+
+The polynomial bounds in $\tau^{-1}$ for a nonzero output $Y$ imply
+$|X|\le N|\log\tau|$ for some ordinary integer $N$.
+Since $|\log\tau|<\tau^{-\epsilon}$ for every positive rational
+$\epsilon$, the input belongs to the valuation ring. Split $X=C+\delta$
+into its retained part and discarded tail. The exponential of the
+purely infinite part of $C$ is a monomial and exponentiation on
+infinitesimals is given by the Taylor series~\cite{bm}. If $Y$ is a
+unit, that leading exponential monomial belongs to $\mathcal H_\nu$.
+All other factors from $\exp C$ have support inside the subgroup,
+whereas $\exp\delta-1$ has support below it. Consequently
+$\sigma_\nu(\bar Y)=\exp(\sigma_\nu(\bar X))$.
+
+For $v(Y)>0$, comparison with rational powers of $\tau$ gives
+$\st(-X/|\log\tau|)=v(Y)$. Replacing $X$ by its retained part leaves
+this standard part unchanged. For every nonzero retained $f$,
+$|\log |f||/|\log\tau|$ is infinitesimal by the defining bounds.
+This proves the growth estimate and the ratio assertion.
+\end{proof}
+
+\begin{geomlemma}[A common section and two retained sections]\label{amalgam}
+There is an ordered extension $K'$ of $K$ with a common rank-one
+valuation extending $v$, a coefficient section $j:k\to K'$ and two families of representatives $d'_\nu$ of
+the slow rows. The differences $d'_\nu-j(d_\nu)$ have positive value
+or are zero. In the completion the slow rows satisfy \eqref{slow} below.
+\end{geomlemma}
+\begin{proof}
+On each side take a rational basis from the nonzero \emph{valuations}
+of its exponential outputs. Invert selected outputs and negate inputs
+as necessary to make these values positive. Divide other outputs by
+products of rational powers of the selected positive outputs and
+subtract the matching linear combinations of inputs. Thus the remaining
+outputs are units. We call the selected rows $Y_j=\exp X_j$ fast and
+the unit rows $B_i=\exp A_i$ slow. Both changes and their inverses are
+rational polynomial conditions after positive roots have been named.
+
+Let $d_\nu$ be the residues of the slow inputs and outputs. In copy
+$\nu$, use $d'_\nu=\sigma_\nu(d_\nu)$ from Lemma~\ref{res}. Take the
+real closures generated by $K$ and these representatives on the two
+sides and amalgamate over $K$ in the ordered-field language. In the
+amalgam take the convex subring of elements bounded by some
+$\tau^{-N}$, and reduce modulo the ideal of elements smaller in modulus
+than every $\tau^N$, for positive integers $N$. This is the maximal
+ideal since an element outside it has inverse in the subring. The
+residue field $K'$ is real closed. The map on $K$ is injective by
+the two-sided bounds above. On $K'$ the rational power cuts of $\tau$
+define a rank-one valuation. More explicitly, the value of $b\ne0$
+is $\sup\{q\in\Q: |b|<\tau^q\}$. Multiplying the upper and lower
+bounds verifies additivity, and using a slightly smaller exponent
+absorbs the factor two in the triangle inequality.
+
+A copy of $k$ lies in the residue field of this last valuation.
+Lift a transcendence basis of this copy to units, embed its rational
+function field and pass to its ordered real closure. Nonzero
+polynomial residues of the basis do not vanish. The resulting real
+closed algebraic extension is still trivially valued, since an algebraic
+element over a trivially valued field has value zero if nonzero.
+Reduction identifies it with $k$, giving $j$. Each retained
+representative differs by a positive-value term from its original lift
+in $K$ and hence also from the corresponding $j$-value. This observation
+is what allows the two different $\sigma_\nu$ to coexist with one $j$.
+
+In the completion we have the exact equations
+\begin{equation}\label{slow}
+ \id(d_\nu)(d'_\nu)=0,\qquad
+ B_i=d'_{\nu,B_i}\exp(A_i-d'_{\nu,A_i}).
+\end{equation}
+Indeed the Taylor error at every fixed order is bounded by twice the next
+power of the absolute offset times the slow output representative. These
+ordered-field inequalities survive amalgamation and the quotient, and the
+offset has positive value. Write all integral data as common residues plus
+positive-value offsets, using reciprocals for poles. Include the offsets
+in \eqref{slow} as variables. In particular, name $A_i-d'_{\nu,A_i}$
+by a small coordinate and impose the defining linear equality. Its
+exponential is then a generator of the ring $B$ of Lemma~\ref{chart}.
+Keep the fast outputs as separate coordinates
+with their leading monomials in a positive basis of the value group.
+To apply Lemma~\ref{chart}, take positive elements whose positive values
+form a rational basis of the value group of $K$. Divide each fast
+output by the monomial of the same value. The quotient is a unit, so
+its residue gives the prescribed positive leading coefficient. Retain
+the finitely many signs needed to select roots when clearing rational
+powers. All joint polynomial identities, including the common lift,
+the changes of basis and \eqref{slow}, now lie in the ring covered by
+Lemma~\ref{chart}. The two sections may differ.
+\end{proof}
+
+The common section $j$ supplies the coefficients of one chart. The
+retained sections $\sigma_1,\sigma_2$ preserve the two residue
+tables. Their offsets in \eqref{slow} may differ, so we will solve
+for a small change of the chart parameters on each side.
+
+\subsection{The induction invariant}
+Use the natural valuation of the real closed field of marked data.
+Its nontrivial ordered value group has finitely many Archimedean
+classes. The residue step above reduces their number by one. We state
+the induction invariant explicitly. It applies to any finite marked
+tuple in a real closed field of finite transcendence degree equipped
+with the two embeddings and tables of Lemma~\ref{common}. A prescribed
+strict sign always refers to a rational polynomial in marked entries.
+
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item Construct two real definable tuples on a tail, each in finite
+layer data and each satisfying its own exponential table. Each tuple
+has the rational ideal of the original marked tuple, interpreted as
+eventual identities. Both realize the prescribed finite sign list.
+\item For every rational polynomial in the marked entries, the two
+copies have the same eventual sign. The threshold may depend on the
+polynomial. We impose no prescribed sign on unlisted nonzero tests.
+\item For bounded marked entries record their real standard parts.
+These and an additional finite real list are replaced \emph{jointly}
+by nearby definable reals with the same rational ideal as that real
+list including the standard parts. Both copies converge to these
+replacements on the bounded entries.
+\item On each side allow finitely many marked positive infinite
+bounds $B$ with
+\begin{equation}\label{bound}
+       |\log|f||=o(B)\qquad(f\in K^\times)
+\end{equation}
+in the respective embedding. Each corresponding real bound tends
+to infinity. Require the same estimate on every nonzero rational
+function of that side's generated data, including the scales.
+\end{enumerate}
+The last two requirements let a subsequent layer use a rate expressed
+by a previously constructed coordinate. Whenever an infinite coordinate
+is to remain infinite, mark its reciprocal, its zero standard part and
+its sign as well. Zero as a standard part is preserved exactly by (I3).
+
+In the Archimedean case the standard-part map is injective on $K$,
+the real embeddings agree, and continuity of exponentiation gives
+both exponential tables on the real tuple. Apply Lemma~\ref{special}
+jointly to this tuple and the added real list, in the definable set
+imposing the tables and the finite signs. Constant arcs suffice.
+There is no positive infinite bound in this case.
+
+\subsection{Passing data to the slower classes}
+Assume the invariant in one fewer class. We describe a single
+induction step. All references to a chart below refer to the same
+formal chart on both sides.
+
+\lead{Removing a layer.}
+For the induction step apply Lemma~\ref{chart} as above. Let $d\in k^m$
+collect the necessary residues and every coefficient from $k$ used
+in the finitely many chart equations, gate arguments and outputs.
+Treat occurrences of the same coefficient as references to the same
+entry of $d$. In this way the formal chart over $k$ has the rational
+layer syntax with $d$ as its preceding data. The common chart has scales
+$s$ of weights $\lambda$ and, on either side,
+\[
+ d'_\nu=d_\nu+O(s),\quad X_j=d_{X_j}+O(s),\quad
+ Y_j=s^{a_j}(c_j(d)+R_j(d,s)),\quad c_j>0,\quad R_j(d,0)=0 ,
+\]
+as well as \eqref{slow}. Here $O(s)$ denotes membership in the ideal of
+the small variables. The integer rows $a_j$ on that side have full row
+rank because $\beta_j=a_j\lambda$ are independent. The chart has the
+exact original kernel on the marked tuple, after clearing denominators.
+
+Take the rational locus $V$ of $d$ to be the zero set
+of $\id(d)$, and work on the open set on which the central minors
+and denominators used by the chart are nonzero. The implicit recursion
+of Lemma~\ref{implicit} takes place in this localized coordinate ring.
+An identity in its fraction field with denominator invertible there
+holds throughout that open set. Consequently the zero coefficients of
+\emph{all} tests persist on this one open set. No infinite list of
+extra open conditions is being imposed.
+
+For the finite sign requests retain the leading coefficient signs and
+keep the weights in a sufficiently small neighborhood. Only finitely
+many monomials compete below any fixed weight in that neighborhood.
+
+Apply induction to $d$ with the slow tables. The residue field has
+one fewer Archimedean class, and the required data are finite.
+Pass down the earlier real list and all the weights. On each side
+with fast rows adjoin the bounded residue coordinates
+$q_j=d_{X_j}/d_{X_1}$ to the marked tuple. Keep their equations
+$q_jd_{X_1}=d_{X_j}$ under (I1) and their standard parts
+$\st(q_j)=\beta_j/\beta_1$ under (I3). Mark $C=-d_{X_1}$ as a positive
+infinite bound. Lemma~\ref{res} gives precisely \eqref{bound} for $C$.
+
+Each old bound of value zero passes down as $\bar B$. Its retained
+representative differs relatively from the original by an infinitesimal.
+For any nonzero $f$ in the residue field choose a unit lift. The
+logarithms of their absolute values differ by an infinitesimal, so
+\eqref{bound} descends. When fast rows are present also mark
+$q_B=C/\bar B$, the equation $q_B\bar B=C$ and the standard part
+$\st(q_B)=0$, which follows from \eqref{bound} for $Y_1$. A faster
+bound is represented by its small reciprocal. All these additional
+coordinates are rational functions of the residue data. Their
+denominators are included among the nonvanishing requirements.
+
+\lead{Choosing the scales.}
+Write $d^0(t)$ for the data obtained on one side and $\lambda'$ for
+the common replacement weights. Let $A_0$ have rows $a_j$ and put
+$\beta'=A_0\lambda'$. Rational independence of the weights is
+preserved by (I3), and we keep the $\beta'_j$ positive by choosing
+the replacement sufficiently close. When there are fast rows, write
+$\ell_j$ for the replacement of $\st(q_j)$. Since
+$\st(q_j)\beta_1=\beta_j$ is a polynomial relation in the real list,
+(I3) gives $\ell_j\beta'_1=\beta'_j$. The marked equations from (I1)
+now identify the moving ratios whose limits these numbers describe,
+\[
+ \frac{d^0_{X_j}}{d^0_{X_1}}=q_j^0\longrightarrow
+ \frac{\beta'_j}{\beta'_1},\qquad
+ \frac{C^0}{\bar B^0}=q_B^0\longrightarrow0
+\]
+for each inherited bound in the second formula.
+
+Set $L=-d^0_{X_1}/\beta'_1=C^0/\beta'_1$. The marked reciprocal
+gives $L\to\infty$, and the preceding limits imply
+$d^0_{X_j}=-L\beta'_j+o(L)$ and $L=o(\bar B^0)$.
+By (I4) every nonzero rational function of the earlier data has
+absolute logarithm $o(L)$. In particular $\log c_j(d^0)=o(L)$.
+Choose a fixed rational right inverse $T_0$ of $A_0$ and set
+\[
+ \log s^0=-L\lambda'+T_0\bigl(d_X^0-\log c(d^0)+L\beta'\bigr),
+\]
+where $d_X^0=(d^0_{X_j})_j$ and logarithms are coordinatewise.
+The correction is $o(L)$ in every coordinate, so all prescribed
+limiting weights are retained. Multiplication by $A_0$ cancels
+the two terms in $L\beta'$ and gives the exact equalities
+\begin{equation}\label{initial}
+ a_j\log s^0=d^0_{X_j}-\log c_j(d^0).
+\end{equation}
+
+With no fast rows set $R_0=1+\sum_i|\log s_i^{\rm old}|$ summing over
+all previous layers. Choose $L=\sqrt{R_0\min \bar B^0}$ if there are
+inherited bounds and $L=(1+t)R_0$ otherwise. Set
+$\log s^0=-L\lambda'$. Every earlier nonzero rational function has
+absolute logarithm $O(R_0)$ by successive applications of
+Lemma~\ref{implicit}, starting with constants. In the first case
+$R_0=o(\min \bar B^0)$ by (I4). Either choice therefore gives all
+required growth comparisons. The two sides may have different $L$.
+Only the normalized vector of weights must agree.
+
+\subsection{Restoring the tables without changing the signs}
+\begin{geomlemma}[Separate corrections]\label{restore}
+On each side there is a regular centered layer over the earlier data
+in the variables $s^0$ which produces parameters $D\in V$ and scale
+multipliers $v$ with $D=d^0+O(s^0)$ and $v=\mathbf1+O(s^0)$
+in the formal expansion. Substituting $D,s^0v$ in the chart restores
+the exponential table of that side.
+\end{geomlemma}
+\begin{proof}
+Fix a side $\nu$. Choose a transcendence basis $u$ among $d_\nu$
+and complete it by $b$ among $d$ to a basis for $\Q(d)/\Q$.
+On the locus of $d_\nu$ the entries $u$ give local coordinates at
+the generic point. On $V$ the entries $(u,b)$ do so. Indeed the two
+remaining field extensions are finite separable. Clearing denominators
+in the corresponding Jacobian minors gives finitely many nonzero
+conditions, retained eventually by (I1). Equivalently, select independent
+defining equations and localize where they generate the defining ideal,
+using a nonzero multiplier for each of the other generators.
+
+Write $s=s^0 v$ coordinatewise. Along with the equations of the chart
+and the local equations for $D\in V$, solve
+\begin{align}
+ (d'_\nu(D,s))_u&=d^0_u,\qquad b(D)=b(d^0),\nonumber\\
+ v^{a_j}(c_j(D)+R_j(D,s))&=c_j(d^0)\exp(X_j(D,s)-d^0_{X_j}).\label{correct}
+\end{align}
+Complete the independent rows $a_j$ to a square nonsingular integer
+matrix by adding coordinate rows, prescribing the added monomials of
+$v$ to equal one. This includes the case of no fast rows. The center
+is $D=d^0$, $v=\mathbf1$, $s^0=0$. Eliminate the regular chart block in
+the Jacobian. On the tangent space of $V$ and the $v$ coordinates
+the remaining matrix has the form
+\[
+ \begin{pmatrix}
+   d(u,b)|_{T_{d^0}V} &0\\
+   * & \operatorname{diag}(c_1(d^0),\ldots,c_h(d^0),1,\ldots,1)\,\widetilde A
+ \end{pmatrix},
+\]
+where $h$ is the number of fast rows and $\widetilde A$ the completed
+matrix. The zero block follows from the factor $s^0$ in the scale
+substitution. Both diagonal blocks are invertible. In the offsets
+$D-d^0$ and $v-\mathbf1$ the exponential arguments of the new equations
+are centered. Clearing the nonzero denominators and adding polynomial
+rows for quotients gives precisely the allowed layer syntax.
+
+It remains to justify that fixing only $u$ restores the \emph{whole}
+slow table. The chart satisfies $\id(d_\nu)(d'_\nu)=0$ identically
+on the chosen open locus of $V$. Both $d'_\nu(D,s)$ and $d^0_\nu$
+therefore lie on the same local locus and project to the same $u$.
+The coordinate inverse and the correction system have polydiscs
+of radii $\exp(-o(L))$ by Lemma~\ref{implicit}. Their centers differ
+from the corrected tuple by at most
+$\|s^0\|\exp(o(L))$, which lies inside the inverse disc. Uniqueness
+gives $d'_\nu(D,s)=d^0_\nu$. Since this tuple already realizes the
+residue table, equation~\eqref{slow} gives $B_i=\exp A_i$.
+
+For the fast rows multiply the second equation of \eqref{correct}
+by $(s^0)^{a_j}$. By \eqref{initial} its right-hand side becomes
+$\exp X_j(D,s)$ and its left-hand side is the corrected $Y_j$.
+Undo the rational power transformations, using positive roots.
+Only the specified side's table has been used in this argument.
+\end{proof}
+
+\begin{geomlemma}[Stability of the first surviving term]\label{stable}
+In the common chart the corrections in Lemma~\ref{restore} preserve
+every polynomial identity of the marked tuple. For each remaining
+polynomial the two corrected copies have the same eventual nonzero
+sign, with the requested sign for every test on the finite list.
+\end{geomlemma}
+\begin{proof}
+Clear the rational output denominators and treat each numerator and
+denominator separately. A resulting chart series has the form
+$\sum_\alpha f_\alpha(D)s^\alpha$ with coefficients in the localized
+coordinate ring described above. An identically zero series stays
+zero. Otherwise let $\alpha_0$ minimize $\alpha\cdot\lambda'$
+among its nonzero coefficients. By (I1) the two evaluations of
+$f_{\alpha_0}$ at the earlier tuples are nonzero as germs. By (I2)
+they have the same eventual sign.
+
+For every smaller weight, write the coefficient as
+$f_\alpha=P_\alpha/Q_\alpha$ with denominator invertible on the
+chosen open set. Since $P_\alpha\in\id(d)$, the corrected parameter
+$D\in V$ still satisfies $P_\alpha(D)=0$. At the first surviving
+index the substitution $s=s^0v$ contributes the factor
+$v^{\alpha_0}$ with constant term one, since $v(0)=\mathbf1$.
+Thus the corrected term is
+\[
+ (s^0)^{\alpha_0}\!
+ \left(f_{\alpha_0}(d^0)+
+ O\bigl(\|s^0\|\exp(o(L))\bigr)\right).
+\]
+Indeed the derivatives of the fixed rational coefficient have
+subexponential size, and $v^{\alpha_0}=1+O(\|s^0\|\exp(o(L)))$.
+The leading coefficient has magnitude $\exp(o(L))$ in the two-sided
+sense of Lemma~\ref{implicit}. No higher-weight term can move down
+in weight. Taking a finite Taylor degree beyond
+$(\alpha_0\cdot\lambda')/\min_i\lambda'_i$ bounds the whole remaining
+tail. This proves the sign assertion for the fixed test. For the
+prescribed list the choice of the neighborhood of $\lambda$ preserves
+the original minimizing indices, and the corresponding coefficient
+signs were passed down. Lemma~\ref{chart} identifies vanishing in the
+chart with vanishing on the original tuple.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{arc}]
+The common field of Lemma~\ref{common} supplies the initial marked
+data. Lemmas~\ref{restore} and~\ref{stable} establish (I1) and (I2)
+in the inductive step. Every bounded marked coordinate is its residue
+plus a positive-value offset. After correction the offset tends to zero,
+so (I3) follows from the residue step. For definability, a radius
+$(s^0_1)^\delta$ with a sufficiently small positive rational $\delta$
+contains the corrected solution and lies inside the uniqueness disc.
+This selects the solution by a parameter-free formula on a tail.
+The formulas for the scales are analytic there after resolving the
+finitely many minima and signs by o-minimality. The implicit function
+theorem gives a common analytic tail for the finite tuple.
+
+For (I4) expand any nonzero rational function of all enlarged data
+after clearing denominators. Even for an auxiliary coordinate outside
+the marked tuple, Lemma~\ref{implicit} gives an absolute logarithm
+$O(L)$. If every coefficient of a numerator vanished as a germ,
+analytic continuation on the common tail would make all of them
+zero there and the convergent expansion would vanish identically.
+A bound with positive-value reciprocal dominates $L$ exponentially,
+by the leading term of that reciprocal. The other bounds were handled
+in choosing $L$. This closes the induction. Selecting the witnesses of
+each side in its own copy gives the required two arcs. The converse
+was proved immediately after the statement.
+\end{proof}
+
+\section{A finite test for nonseparation}\label{cert}
+The quantifier order in Theorem~\ref{arc} matters. Each polynomial
+has its own threshold of sign agreement, so testing a fixed collection
+of polynomials on two candidate arcs cannot certify nonseparation.
+We encode the exact cancellations of one arc by the ideal of a single
+sample. A first-order sentence then asks whether each projection
+can realize the encoded data to arbitrary precision. The two
+realizations may use different witnesses at each precision.
+
+\subsection{What the verifier checks}
+A candidate gives a uniquely defined real tuple $a^*$ arranged as constant
+prefix, layers and rational outputs, a coordinate selection $\pi$ for the
+lift, and an integer $M\ge1$. Include normalized weights
+$\lambda_1=1,\lambda_2,\ldots$ among the constants of each description.
+The sample is specified by a parameter-free formula. First check
+the syntax of the description. At each layer, inspect the variables
+and rational coefficients of every polynomial row, every gate
+argument and both polynomials of each output. Reject any reference
+to an unlisted coefficient, to a later layer or to the
+sample formula inside a row. Only rational literals are allowed. A gate input can be
+evaluated as a polynomial expression without adding a coordinate.
+Section~\ref{coeffexample} shows what fails if the check is omitted.
+A candidate with no layers consists of its constant prefix and the
+selected outputs.
+
+Use $\FO$ to check existence and uniqueness of the sample, rejecting
+the candidate on failure. Compute $I^*=\id(a^*)$ using $\PI$.
+Check rational independence of each weight list by linear algebra
+on polynomial remainders modulo $I^*$. At the sample check positivity,
+the center equations including $g(d^*,0,0)=0$ for each gate,
+invertibility of the central Jacobian, the exact layer equations
+and the outputs with all denominators nonzero.
+For each fixed sample prefix require a radius $\rho>0$ such that along
+$s=u s^*$, $0\le u\le1$, the open ball $\|w\|_\infty<\rho$ has a unique
+solution, regular there, with endpoint $w^*$. This is first order since
+$E'_k=E_k-kE_{k+1}$. It identifies the analytic continuation from zero.
+
+For real $N\ge2$ define $C(N,a)$ by the following finite requirements.
+The variable $N$ in this section measures precision and is unrelated
+to the integer relation bound in Section~\ref{arith}.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Impose $I^*(a)=0$ using generators. The constant prefix is
+within $1/N$ of the sample prefix in the maximum norm. This includes
+the coordinates naming coefficients. All rows and outputs are
+evaluated at the current tuple $a$.
+\item At each layer $s_i=\exp(-b_i)$, $b_i>0$, $Ns_i<1$,
+$|b_i/b_1-\lambda_i|<1/N$ with the sample weights. After the first layer
+require $b_1>N b_1^{\rm old}$.
+\item Put $p=s_1$. All small unknowns and gate inputs have absolute value
+below $p^{1/M}$. Polynomial rows and rational outputs hold exactly with
+nonzero denominators. Each gate residual has absolute value below $p^N$.
+\end{enumerate}
+Accept the certificate precisely when the preliminary checks and
+\begin{equation}\label{horn}
+ \forall N\ge2\quad
+ \bigwedge_{D\in\{P,Q\}}\exists a,x\
+ [C(N,a)\land x\in D\land\pi(a)=L(x)]
+\end{equation}
+hold. Each side has its own witnesses. Powers $p^N$ with $p>0$
+are first-order definable by $\exp(N\log p)$. Quantify the uniquely
+specified $a^*$ once outside \eqref{horn}. The verifier therefore makes
+a single first-order test for all real precisions, with no enumeration
+of successively larger $N$ needed to accept.
+
+\subsection{Correctness of the test}
+\begin{prop}[Single-sample certificate]\label{negative}
+A certificate exists if and only if no rational flat formula
+separates $P$ from $Q$. Given $\FO$ and $\PI$, validity of a finite
+candidate is decidable.
+\end{prop}
+\begin{proof}
+\emph{Soundness.}
+Consider any sequence satisfying $C(N,a)$ with $N\to\infty$. If a
+rational polynomial in a prefix vanishes at the corresponding sample
+prefix, it vanishes at every tuple of the sequence. Viewed as a
+polynomial in the full tuple it belongs to $I^*$.
+For every polynomial nonzero at that prefix we prove two assertions.
+Its sign is eventually fixed, independently of the sequence, and the
+logarithm of its absolute value is $O(1+b_1)$ for the last layer used.
+For the constant prefix the bound is $O(1)$ and both assertions follow
+by convergence. Quotients of nonzero tests inherit the two conclusions.
+
+At the next layer put $p=\exp(-b_1)$. Separation of the successive
+$b_1$'s makes all earlier nonzero quotients $p^{o(1)}$ in absolute
+value, including the nonzero entries needed to invert the central
+Jacobian $J_0$. The center equations are polynomial identities after
+clearing the central denominators, so they persist exactly. In a ball
+containing the given small tuple and the implicit solution, the
+derivative of the iteration in Lemma~\ref{implicit} has norm at most
+$1/2$ for large $N$. Indeed both tuples are bounded by a fixed positive
+power of $p$ and the second derivative bound is $p^{-o(1)}$.
+If $\widehat w$ is the true branch value, the residual estimate gives
+\[
+ \|w-\widehat w\|_\infty
+ \le 2\|J_0^{-1}\|_\infty p^N\le p^{N-o(1)}.
+\]
+In particular no first term of fixed weight can be cancelled by this error.
+
+Clear the rational output denominators. For a numerator nonzero at
+the sample, the Taylor germ with preceding sample prefix fixed is
+nonzero. Otherwise analytic continuation along the certified segment
+would give zero at its endpoint. The term of least sample weight
+is unique by rational independence. To see why earlier coefficients
+stay zero, let $d^*$ be the preceding sample prefix and set
+$I_d=I^*\cap\Q[d]$. By Lemma~\ref{implicit} each coefficient is
+represented modulo $I_d$ by $P(d)/\Delta(d)^h$, where $\Delta$ is
+the central determinant. If this coefficient vanishes at $d^*$, then
+$P\in I_d$. Thus $P(d)=0$ at every admissible witness, and
+$\Delta(d)\ne0$ eventually by induction since $\Delta(d^*)\ne0$.
+The first nonzero coefficient has a sequence-independent eventual
+sign by the same induction. Its sign need not be the sign at the sample.
+
+The weight tolerances tend to zero, and only finitely many indices
+can compete below any fixed weight bound. Lemma~\ref{implicit} gives
+magnitude $p^{\alpha+o(1)}$ for a numerator of first weight $\alpha$.
+The residual error is smaller than every fixed power of $p$ even
+after multiplication by the subexponential derivative bounds.
+The same argument applies to each denominator. This proves the
+two assertions at the next layer.
+
+A finite list of tests has a common precision beyond which the signs
+are fixed. Failure would produce a contradicting sequence of arbitrarily
+large precisions. Applying \eqref{horn} at one such precision gives a
+point on each side with the same truth values on the whole list.
+Thus no Boolean combination of that list separates.
+
+\lead{Completeness.}
+Take the full data of the first arc in Theorem~\ref{arc}. Normalize
+each list of weights by its first entry, changing the reference logarithm
+in that layer by the same positive factor. Relative growth between
+successive layers is unchanged.
+Choose $M$ large enough for all the smallness tests. On a common analytic
+tail each nonidentity rational polynomial has isolated zeros. Avoid their
+countable union at one real parameter. The resulting tuple has exactly
+the ideal of the data germs. The regular segment condition holds
+sufficiently far along the arc by the uniform contraction estimate of
+Section~\ref{geom}, which also applies to every $us$, $0\le u\le1$.
+Apply Lemma~\ref{special} to the definable
+set imposing the exact layer and regular segment conditions and fixing
+the definable constant prefix, including all weights. This gives $a^*$
+with precisely that ideal. An existential definition of the singleton
+can be encoded by one rational polynomial equation in variables and their
+exponentials, with auxiliary witnesses. Use squares and inverses for signs,
+sums of squares for conjunction and products for disjunction.
+
+For each fixed $N$ choose a rational semialgebraic subset of the
+conditions $C(N,a)$ still containing a tail of the first data.
+At the prefix take a rational open box containing the sample prefix
+inside its $1/N$-neighborhood. Even coordinates representing
+transcendental constants are allowed to vary in this box. Exact
+relations among them are retained by $I^*$, and no equality to an
+external transcendental scalar is imposed. Use inner rational bounds
+on logarithmic ratios and an integer larger than $N$ for successive
+layers. Also tighten $Ns_i<1$ to $s_i<1/K$ for an integer $K>N$.
+Here the logarithms $b_i$ are abbreviations and need not be retained
+as coordinates. For example, rational $l<b_i/b_1<h$ becomes
+$s_1^h<s_i<s_1^l$. The inequality $b_1>K b_1^{\rm old}$ becomes
+$s_1<(s_1^{\rm old})^K$. These inequalities are semialgebraic after
+clearing positive powers. Keep $I^*$ and all exact polynomial tests.
+Replace each gate by a rational
+Taylor polynomial of degree $b$ with $(b+1)/M>\lceil N\rceil+1$, allowing
+residual $p^{\lceil N\rceil}/3$ and shrinking the upper bound on $p$.
+The Taylor remainder is below that allowance as well. The $\pi$-image
+is rational semialgebraic by elimination. The second lift eventually
+belongs to this image by sign agreement. This proves \eqref{horn} without
+transferring any exponential formula by ordered-field type.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\subsection{A two-layer certificate for the introductory example}
+Use two one-scale layers with scales $s$ and $z$ and weight one in
+each layer. Their gates are $w_1=\exp s-1$ and $w_2=\exp z-1$. Include
+$\e$ and the weights in the constant prefix. Output the lift
+$(\e,s,z,1+w_1,1+w_2)$. For the first curve take $z=\exp(-1/s)$.
+Choose the sample as in the proof above, with the ideal of these data
+germs.
+
+Every rational polynomial identity of the data, after substituting the
+gates, becomes an analytic identity in the two independent variables
+$(s,z)$ near zero. Indeed, a nonzero analytic germ would have a first
+nonzero power of $z$ and a first nonzero coefficient in $s$ as in
+Section~\ref{intro}, so it could not vanish along the first curve.
+All the sample equalities therefore still hold when $z=2\exp(-1/s)$.
+For each fixed $N$ both choices have $z<s^N$ for sufficiently small $s$.
+The gates are exact, their sizes are $O(s)$ and $O(z)$, and one may
+take $M=2$. This gives both witnesses in \eqref{horn}. In particular,
+the nonflat relation defining the first curve is never imposed as a
+polynomial identity on the second.
+
+\subsection{Why gate coefficients must be recorded}\label{coeffexample}
+This example, suggested in comments on an earlier draft, explains
+the coefficient rule in Proposition~\ref{negative}.
+The half-lines $P=\{x>0\}$ and $Q=\{x<0\}$ are separated by the
+single sign test $x>0$. Suppose, however, that a gate could use
+$c=\exp(\e)$ as a fixed scalar without recording it. Take one layer
+of weight one, $M=2$, and
+\[
+ g=s(d-c)+s^2,\qquad w=\exp(g)-1,\qquad z=\exp(w)-1.
+\]
+Record only $a=(\e,d,1,s,w,z,1+z)$ and select
+$\pi(a)=(\e,w,1+z)$. Here $d$ is a prefix coordinate and $g$ is
+evaluated as an expression. With $r=\log(3/2)$ choose the definable
+sample
+\[
+ d^*=c,\qquad s^*=r,\qquad w^*=\exp(r^2)-1,\qquad
+ z^*=\exp(w^*)-1 .
+\]
+The triangular system has a unique solution with Jacobian determinant
+one in the unknowns along the entire sample segment.
+
+We compute the sample ideal. The numbers $1,r$ are rationally
+independent since $\e$ is transcendental and $\exp r=3/2$. By \eqref{SC},
+$\e,r$ are algebraically independent. Thus $1,r,\e,r^2$ are
+rationally independent. Applying \eqref{SC} to these four inputs
+gives algebraic independence of $\e,r,c,w^*$. The same argument
+after adjoining $w^*$ to the inputs adds $z^*$ to this independent
+list. Hence the sample ideal is generated by the weight equation
+and the equation for the last output. It imposes no condition on $d$.
+
+For every real $N\ge2$ take $s=1/(10N)$ and $d_\pm=c\pm2s$.
+The prefix error is $2s<1/N$ and $Ns=1/10$. The two gate inputs
+$g_+=3s^2$ and $g_-=-s^2$ give $w_+>0>w_-$. Since $s\le1/20$,
+we have $|w_\pm|\le6s^2$ and $|z_\pm|\le12s^2<\sqrt{s}$.
+The gates hold exactly and $\pi(a)=L(w_\pm)$ on the two sides.
+Thus the relaxed syntax would make \eqref{horn} hold for a separable
+pair.
+
+With the required syntax, $c$ must be named by a prefix coordinate
+$C$ and the gate becomes $s(d-C)+s^2$. Now $d^*=C^*$ implies
+$d-C\in I^*$, forcing $g=s^2$ at every witness. The two coordinates
+can move together. This suffices to preserve the cancellation and
+still permits the rational semialgebraic transfer in the proof above.
+
+\section{A short relation at a regular exponential zero}\label{arith}
+Checking the certificate of Proposition~\ref{negative} requires
+the full ideal of its sample. We reduce this problem to a question
+about regular exponential zeros. How far must one search to detect
+a rational linear dependence
+among their coordinates? A bound for \emph{one} nonzero relation
+suffices, since each successful search lowers the dimension of the
+next regular system. Section~\ref{finish} gives that reduction.
+
+\lead{Regular systems and notation.}
+In this section $n$ denotes the number of ordinary coordinates in the
+regular system. It can exceed the number of shared variables.
+By Jones--Wilkie \cite[Theorem 3.2]{jw} a definable tuple occurs among
+the coordinates of a regular solution of a rational exponential polynomial
+system. For several coordinates take the product of the individual
+systems, with disjoint auxiliary variables and block diagonal Jacobian.
+Flatten nested subterms by triangular equations, which preserve
+regularity by elimination of the added rows. Enumerate such square systems
+and rational isolating boxes and use first-order truth to select the required
+projection. Thus fix
+\[
+ p=(a,\exp a),\quad F(X,Y)=0,\quad
+ J=F_X+F_Y\operatorname{diag}(Y),\qquad \det J(p)\ne0 ,
+\]
+with $n$ equations in two blocks of length $n$. Shrink to a compact rational
+box about $p$ where $Y>0$ and $J$ is invertible. Write
+$W=\{F=0\}\subset\mathbb A^n\times\mathbb G_{\rm m}^n$ and
+$P_a=\{m\in\Q^n:ma=0\}$. For an integer row $m$, write
+$Y^m=\prod_i Y_i^{m_i}$, and apply this notation row by row to a matrix.
+An integer row basis of a rational subspace is a basis over $\Q$
+consisting of integer rows. The size of a matrix is the largest absolute
+entry. Algebraic dimensions below are complex.
+On the box $\theta=dX-dY/Y$ identifies $TW$ with the $n$-space, since
+its kernel would give $J\,dX=0$. For a rational row space $S\subseteq P_a$
+with integer row basis $M$ of rank $r$ put
+\[
+ W_S=\{F=0,\ MX=0,\ Y^M=1\}_p .
+\]
+The germ is independent of the chosen rational basis by a local logarithm.
+Its dimension is at most $n-r$ by the $r$ independent rows $M\theta$.
+At equality it fills the unique smooth germ
+$F=0,\ M(X-\log Y)=0$. In particular \eqref{SC} gives
+\begin{equation}\label{eqrank}
+ \tr\Q(p)=n-\dim P_a=\dim W_{P_a} .
+\end{equation}
+Indeed, for $r=\dim P_a$ the lower bound in \eqref{SC} is $n-r$.
+The smallest algebraic set over $\Q$ containing $p$ satisfies the
+equations of $W_{P_a}$. Its dimension is the transcendence degree and
+cannot exceed $n-r$. This proves both equalities.
+
+\begin{theorem}[One short relation]\label{short}
+From the rational system $F$ and an isolating box for the regular
+zero $p=(a,\exp a)$ one can compute an integer $N$ such that
+\[
+ P_a\ne\{0\}\quad\Longrightarrow\quad
+ \exists m\in\Z^n\setminus\{0\}\quad ma=0,\quad \|m\|_\infty\le N.
+\]
+\end{theorem}
+The proof compares two sizes. Suppose a minimal admissible relation
+space has a basis of least entry size $R$. A transverse slice gives
+an algebraic sample of height $O(1+\log R)$. Its degree can be large,
+but a suitable monomial projection has degree
+$O_\epsilon((1+\log R)^nR^\epsilon)$. Short relations on this projection
+then produce rows of size at most $\sqrt R$ for large $R$. The last
+step uses the \emph{same} slice to carry the resulting identities
+back to the original exponential zero. This forces a smaller basis,
+a smaller admissible space, or a relation on a fixed algebraic component.
+
+The relation space, $R$ and the sample enter only the proof. Algorithm~2
+at the end of Section~\ref{descent} lists the quantities needed to
+compute $N$. All implied constants below are effective in the indicated
+fixed data. The \emph{format} of a polynomial system bounds its ambient
+dimension, the number of equations and their degrees. We use absolute
+logarithmic projective height $h$, adjoining a leading $1$ to affine
+tuples.
+
+\subsection{Transverse height}
+Let $S$ now be any rational $r$-plane, with integer row basis $M$ of size
+at most $R\ge2$. Write $d=n-r$ and let $E$ select $d$ coordinates.
+Take rational $u$ and a point $z=(x,y)$ in the box satisfying
+\begin{align}
+ &F(z)=0,\quad Mx=0,\quad y^M=1,\quad Ez=u,\nonumber\\
+ &\|\pr_S\theta(\xi)\|^2+\|E\xi\|^2\ge c^2\|\xi\|^2
+ \quad(\xi\in T_zW) \label{trans}
+\end{align}
+for fixed rational $c>0$. Here $\pr_S$ is orthogonal projection.
+The equations have joint differential of full column rank, so $z$ is
+algebraic. Define $V=\{F=0,\ MX=0,\ EZ=u\}$ with $Z=(X,Y)$.
+On every subvariety $D\subset V$ through $z$ we have
+\begin{equation}\label{inj}
+ \|\pr_S(dY/Y)(\xi)\|\ge c\|\xi\|\qquad(\xi\in T_zD).
+\end{equation}
+
+\begin{lemma}[Transverse height]\label{height}
+There is a computable rational $C_z\ge1$ such that
+\[
+ h(z)\le C_z H_0,\qquad H_0=1+\log R+h(u).
+\]
+The inputs for $C_z$ are $F$, the positive regular box, $c$, $r$ and
+the coordinate selection $E$. The same bound works for every $M,u,z$
+satisfying \eqref{trans}.
+\end{lemma}
+
+The equations $Y^M=1$ have unbounded degrees. We keep them out of
+the equations defining $V$ and use them only at the marked point.
+The following elementary observation specifies the effectivity
+convention used throughout the proof.
+
+\begin{arithlemma}[Components and coefficient heights]\label{format}
+In a prescribed affine format one can bound the format of defining
+equations of every geometric component and express membership in
+the family of such components by a constructible condition on coefficients.
+If the initial algebraic coefficients have heights $\le H$, $H\ge1$,
+these equations can be chosen with coefficient heights $\le K H$,
+where $K$ is computable from the format. The same assertion holds for
+one solution of a nonempty constructible system of prescribed format.
+\end{arithlemma}
+\begin{proof}
+Take affine closures and retain the components meeting the torus.
+For $s$ equations of degree at most $b$, successive hypersurface
+intersections give a bound $\Delta=\max(2,b)^s$ on the sum of
+component degrees. Components already contained in the next
+hypersurface are retained. An irreducible set of dimension $a$ and
+degree $e$ is defined setwise by equations of degrees at most $e$.
+In projective space, given an exterior point, take a general linear
+space of codimension $a+1$ through it disjoint from the closure.
+Project from a hyperplane of that space missing the point to
+$\mathbb P^{a+1}$. The image is closed, of dimension $a$ and degree
+at most $e$, and misses the projected point. In codimension one use
+the defining equation directly. Pullback separates the point. Products
+handle unions, and a vector space basis suffices. The ambient space
+itself requires no equations.
+
+Use reduced row echelon matrices in the monomials of degrees at most
+$\Delta$ for the spaces of all equations through this bound.
+Here is one way to test the component condition. For a proposed set
+of bounded format, reducibility is witnessed by its expression as
+a union of two proper closed subsets. If reducible, two unions of
+its components suffice, so applying the preceding degree bound to
+the proposed format bounds the two witnesses. Irreducibility is
+therefore first order in algebraically closed fields. Test maximality
+among irreducible subsets of the initial set having the component
+bound. Any failure is witnessed by a containing component. Requiring
+the full space of equations and echelon form makes the list of
+admissible coefficient tuples finite for fixed initial data.
+All these tests use polynomial elimination~\cite{cox}. Dimensions
+can be tested by coordinate projections with dense image.
+For a constructible image, eliminate the quantified variables and
+test whether a disjunct contains a nonempty Zariski open set.
+
+For the height assertion, split complex coordinates into real and
+imaginary parts and sample cells by real closed field elimination
+\cite{bpr}. In a finite solution set every point is sampled. In a
+nonempty set one sample suffices. In fixed format this computation
+has a finite bound on the number of arithmetic operations and successive
+choices of roots of bounded degree. For an open interval take a
+midpoint of adjacent roots, a finite endpoint shifted by one in an
+unbounded interval, or zero on the whole line. No estimate on the
+distance between roots is needed.
+
+For explicit propagation, start with $2H+2$ for real and imaginary
+parts. For sums or products add the two bounds and $1$, retain the
+bound for inversion, and for a root of a nonzero polynomial use
+$1+\sum_i h(c_i)$ with $c_i$ its coefficients. The last estimate
+follows by the local root bound and the product formula applied to
+the leading coefficient~\cite{bgheight}. Recombine complex parts and
+take the maximum over the finite computation branches, absorbing each
+additive constant using $H\ge1$. These rules compute $K$ independently
+of the degrees of the input number fields.
+
+One can also track the degree of a field containing the chosen
+coefficients. Start with a conjugation-stable number field containing
+$i$. Splitting coordinates and recombining them then requires no
+extension. At a real root choice of degree at most $b$ multiply the
+degree bound by $b$. Include both endpoints when taking a midpoint.
+Adjoining real roots preserves stability under conjugation. Taking
+the maximum product over the bounded computation branches yields
+a computable degree multiplier for each application of the lemma.
+\end{proof}
+
+\subsubsection*{Two alternatives for an unmarked variety}
+Fix a positive dimension $k$ and a bound for the format of an irreducible
+$D\subset\mathbb A^n\times\mathbb G_{\rm m}^n$. At this stage $D$ may
+have arbitrary complex coefficients, and $S$ may be any real $r$-plane.
+Write $P_S$ for its orthogonal projector, extended complex linearly.
+Choose a rational $C$ larger than twice the reciprocal of the smallest
+$Y$-coordinate in the box. Call an $n\times k$ complex matrix $L$
+admissible for the following two inequalities if
+\[
+ \|L\|\le C,\qquad \|P_SL v\|\ge(c/2)\|v\|\quad(v\in\C^k).
+\]
+If $z\in D\subset V$ as in \eqref{inj}, such an $L$ is obtained by
+evaluating $dY/Y$ on an orthonormal tangent frame at a nearby smooth
+point. Indeed the real estimate on $T_zV$ extends to complex vectors
+by splitting real and imaginary parts. A limiting tangent plane is
+contained in $T_zD$ by continuity of the defining differentials.
+These observations apply even if $D$ is singular at $z$.
+
+\begin{arithlemma}[Rank alternatives]\label{alternatives}
+Put $\eta=1/(4nk)$. Each pair $(D,S)$ satisfies at least one of
+the following two conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are an integer matrix $B$ with $n$ columns and an integer
+$l\ge0$ such that $\dim\ol{Y^B(D)}\le l$ and no admissible $L$
+satisfies $\rk(BL)\le l$.
+\item There are an integer $k\times n$ matrix $A$ with
+$\|A|_{S^\perp}\|<\eta$, an integer $m\ge1$ and polynomials
+$Q_i(Z,W')$ of bidegree at most $(m,m)$ satisfying
+\begin{equation}\label{sections}
+ Q_0(Z,Y^A)\not\equiv0,\qquad Q_i(Z,Y^A)=Z_i^{3m}Q_0(Z,Y^A)
+ \quad(1\le i\le2n)\quad\text{on }D .
+\end{equation}
+\end{enumerate}
+For a marked variety $z\in D\subset V$ the first alternative is impossible.
+\end{arithlemma}
+\begin{proof}
+For the last assertion, the frame above gives $\rk(BL)\le l$ since
+$BL$ represents the logarithmic differential of the monomial image
+at a smooth point and all larger minors vanish generically, hence
+everywhere on the smooth locus.
+
+\lead{Exclusion in deficient rank.}
+Work in $K=\C(D)$ and let $\Omega\subseteq\Omega^1_{K/\C}$ be the
+$K$-span of the forms $s\,dY/Y$ for a basis of $S$. Suppose first that
+$h_0=\dim_K\Omega<k$. Choose a maximal algebraically independent list
+$f_1,\ldots,f_l$ in $K$ with $df_i\in\Omega$. Extend these differentials
+to a basis $\omega_1,\ldots,\omega_{h_0}$ using original rows.
+All basis elements are closed. If an original row is
+$\sum a_i\omega_i$, differentiation followed by contraction with any
+derivation $T$ annihilating $\Omega$ gives
+$\sum T(a_i)\omega_i=0$. Thus $da_i\in\Omega$, and maximality makes
+each $a_i$ algebraic over $\C(f)$. On a geometric generic fiber
+component of $f$ the first $l$ forms vanish and these coefficients
+belong to the enlarged constant field. The restricted rows therefore
+have at least $r-h_0+l$ independent constant relations.
+
+For clarity, constant linear relations among $dY_i/Y_i$ are spanned by
+rational ones. Residues on a normal projective model give the integral
+matrix of divisorial orders. Each integer kernel row is a monomial of
+zero divisor, hence constant. This works over the algebraic closure of
+the relative constant field as well. Taking a basis $B$ of the constant
+characters of that fiber and clearing denominators therefore gives
+\[
+ \dim\ol{Y^B(D)}\le l,\qquad
+ \dim(S\cap\operatorname{row}_{\R}B)\ge r-h_0+l .
+\]
+Indeed the fiber constants are algebraic over $\C(f)$ and scalar extension
+preserves ranks. Consequently any $L$ with $\rk(BL)\le l$ has
+$\rk(P_S L)\le h_0$. In fact the common row subspace contributes at
+most $l$ to the rank, and its complement in $S$ has dimension at most
+$h_0-l$. This proves (i).
+\lead{A certificate in full rank.}
+Choose $k$ rows in $S$ giving a matrix $B$ with $B\,dY/Y$ of generic rank
+$k$. Put $\eta=1/(4nk)$. Simultaneous approximation gives arbitrarily
+large integers $T$ and integral $A$ with $\|A-TB\|_{\rm F}<\eta/2$.
+We verify \eqref{sections} for some such $A$. The norm condition holds
+because $B$ vanishes on $S^\perp$.
+Take the biprojective closure of the graph of $Y^A$ over $D$, with
+hyperplane classes $D_1,D_2$, and $H=D_1+D_2$. On a complex smooth patch
+$B\Log Y$ has a local inverse. The maps $(A/T)\Log Y$ converge in $C^1$
+there and their images contain a fixed ball on an inverse patch. After
+dilating by $T$ this ball contains $\gg T^k$ logarithms of a general
+target in a fixed open box, differing by $2\pi i\Z^k$. Thus
+$H^k\ge D_2^k\gg T^k$. A general target in this open box may be
+chosen away from the exceptional locus of the generically finite map.
+Each logarithm in the ball then gives a distinct point on the inverse
+patch. For the mixed intersection use one ordinary hyperplane and
+$k-1$ Segre hyperplanes. Their general intersection misses the boundary
+of the graph, which has dimension less than $k$ and on which both
+systems are base point free. On the affine graph each Segre equation,
+after substitution and clearing monomial denominators, has degree
+$O(T)$. B\'ezout gives $D_1H^{k-1}=O(T^{k-1})$.
+
+Consequently we may fix $T$ with $H^k>3kD_1H^{k-1}$. For a general
+divisor $D_1$ in the first system, the leading terms of the two
+Hilbert polynomials give, for all large $m$,
+\[
+ h^0(mH)>3m\,h^0(D_1,mH|_{D_1}).
+\]
+At step $i$ the restriction sequence bounds the loss on passing from
+$mH-iD_1$ to $mH-(i+1)D_1$ by $h^0(D_1,mH|_{D_1})$. Indeed a section
+of the first system avoiding the finitely many associated points of
+$D_1$ gives an injection on $D_1$ by multiplication by its $i$-th
+power. After $3m$ steps a nonzero section remains. Multiply it by
+the $3m$-th powers of the first projective coordinates, including the
+homogenizing coordinate. Serre vanishing for the ideal sheaf of the
+graph in the product lifts the resulting sections of $mH$ to biforms
+of degree $(m,m)$~\cite{hartshorne}. Dehomogenization gives
+\eqref{sections}, with $Q_0$ nonzero on the dense affine graph.
+\end{proof}
+
+\begin{arithlemma}[Effective finite cover]\label{finitecover}
+For fixed format, $k,r,C,c$, one can find a finite list of indices
+$(B,l)$ and $(A,m)$ which works in Lemma~\ref{alternatives} for
+\emph{all} pairs $(D,S)$ of that format and rank.
+\end{arithlemma}
+\begin{proof}
+Enumerate indices in order of increasing total encoding length.
+Each gives a product $\mathcal D_i\times O_i$. The first factor is a
+constructible condition over $\Q$ on the complex coefficient tuple.
+For (i) use monomial image dimension, and for (ii) existentially
+quantify the finitely many coefficients in \eqref{sections} and
+test identities on $D$. Negative powers can be cleared in the torus.
+Lemma~\ref{format} supplies the domain of irreducible sets of dimension
+$k$. The second factor is an open semialgebraic subset of the real
+Grassmannian presented by its symmetric idempotent matrices of trace
+$r$. In (i) the excluded matrices $L$ form a closed condition inside
+a fixed compact ball, so the complement of its projection is open.
+In (ii) use the strict operator norm inequality.
+
+After each prefix, list all truth patterns for its $\mathcal D_i$.
+Discard those unrealizable in the coefficient domain by algebraically
+closed field elimination. For each remaining pattern, test by real
+closed field elimination whether the union of the $O_i$ at its true
+entries covers the Grassmannian. Stop as soon as every test succeeds.
+
+If this search did not stop, choose a pair missed by each growing
+prefix. Pass to a subsequence with convergent planes, then diagonally
+stabilize each constructible truth value. Each finite part of the
+resulting pattern is realized. By compactness it is realized in an
+algebraically closed field of characteristic zero. The field generated
+by the finite coefficient tuple over $\Q$ embeds in $\C$, preserving
+the pattern by quantifier elimination. Apply Lemma~\ref{alternatives}
+to this tuple and the limiting plane. Its index is eventually in
+every prefix, its constructible condition eventually holds, and
+openness puts the planes eventually in the required open set. This
+contradicts the choice of the subsequence.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{height}]
+The initial equations of $V$ have bounded format because $M,u$ enter
+only as coefficients. Their heights are bounded by $K_0H_0$ with
+$K_0$ read from $F$ and the linear equations. Take any component
+through $z$. Lemma~\ref{format} bounds its format and the coefficient
+heights by a new multiple of $H_0$. In dimension zero the same
+lemma applied to its point gives the desired bound, summing over
+coordinates for the affine height.
+
+At a positive-dimensional node run Lemma~\ref{finitecover} for its
+format. Only (ii) can apply. For each such index bound the heights of
+a choice of all $Q_i$ by Lemma~\ref{format}, treating the identities
+and the nonidentity as a single constructible condition. If
+$Q_0(z,y^A)=0$, intersect $D$ with this equation, clearing monomial
+denominators, and continue on a component through $z$. This section
+is proper by \eqref{sections}. Its format follows by substitution,
+and \eqref{inj} persists under passage to a subvariety.
+
+Otherwise the projective tuple of the $Q_i$ evaluated at $(z,y^A)$
+has height $3m h(z)$. Estimating the maximum at each place gives
+\[
+ 3m h(z)\le m h(z)+m h(y^A)+K_1H_0 .
+\]
+For $K_1$ one may sum the individual coefficient bounds for all the
+$Q_i$ and add the maximum monomial count. At every place the vector
+of logarithms of the absolute values of $y_i$ lies in $S^\perp$,
+since $y^M=1$. The operator bound and the product formula yield
+\[
+ h(y^A)\le 2k\eta\sum_i h(y_i)\le h(z)/2,\qquad
+ h(z)\le \frac{2K_1}{3m}H_0 .
+\]
+Here the sum of the absolute log-values of one coordinate with the
+normalized local weights is twice its height.
+
+\lead{Recursion for the uniform bound.}
+At a node record a format $\mathcal F$, a multiplier $H$ bounding
+every coefficient height by $H H_0$, and a bound $b$ on the degree
+of a common coefficient field containing $i$ and stable under
+conjugation. Initialize these with the format of $V$, $H=K_0\ge1$
+and $b=2$ for $\Q(i)$. For a component, section or point calculation,
+write $\lambda_\bullet,\mu_\bullet\ge1$ for the height and field-degree
+multipliers from Lemma~\ref{format} for that calculation. The
+subscripts in the table distinguish these three uses.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}Xcc@{}}
+\toprule
+\textbf{Operation} & \textbf{Format used or produced} &
+\textbf{Height factor} & \textbf{Field degree}\\
+\midrule
+Component of $V$ & Component equations from $\mathcal F$
+ & $\lambda_D H$ & $\mu_D b$\\
+Point, $k=0$ & Coordinates of the unique point of $D$
+ & $\lambda_p H$ & $\mu_p b$\\
+Sections, $k>0$ & Coefficients in \eqref{sections} for a listed $(A,m)$
+ & $H_Q=\lambda_Q H$ & $b_Q=\mu_Q b$\\
+Proper cut & Append the cleared $Q_0(Z,Y^A)=0$
+ & $H'=2t H_Q$ & $b_Q$\\
+Child component & Component equations of the cut system
+ & $\lambda_{D'} H'$ & $\mu_{D'} b_Q$\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\medskip
+
+Each row starts from the bounds of its input. In particular the point
+and section rows use the bounds of the current component $D$. For
+a section take $t=\binom{2n+m}{m}\binom{k+m}{m}$, a bound for the number
+of monomials of each $Q_i$. After substitution, multiplication by
+$\prod_jY_j^{m\max(0,-A_{1j},\ldots,-A_{kj})}$ clears all negative
+exponents. The appended equation has degree at most
+$m(1+\sum_{i,j}|A_{ij}|)$, and each coefficient is a sum of at most
+$t$ original coefficients. This gives the row for a proper cut. If the
+denominator is nonzero at the sample, one may instead use
+$K_1=(2n+1)tH_Q+t$ in the direct evaluation bound above.
+
+To compute $C_z$, take the maximum of $2n\lambda_p H$ at point
+leaves, $2K_1/(3m)$ at evaluation leaves and the recursively obtained
+bounds over all possible child formats. The lists of $(A,m)$ are
+finite by Lemma~\ref{finitecover}. The initial dimension is at most
+$n$ by regularity, and every cut decreases it. The field column is
+optional bookkeeping for the coefficients alone. It gives no degree
+bound on an arbitrary marked point of a positive-dimensional component,
+and no such bound enters $C_z$.
+\end{proof}
+
+\subsection{Counting a projection}
+For an irreducible $U$ let $C(U)$ be the rational span of integer rows
+whose $Y$-monomial is constant on $U$, with arbitrary constant value.
+Among irreducible subvarieties of $V$ through $z$, choose $U$ of largest
+dimension $j$ satisfying
+\begin{equation}\label{optimal}
+ \dim U+\dim(S\cap C(U))\ge r .
+\end{equation}
+The point $\{z\}$ qualifies. In fact equality holds in
+\eqref{optimal}. On $T_zU$ the logarithmic forms from $S$ have rank
+$\dim T_zU\ge j$ by \eqref{inj}. Every row of $S\cap C(U)$ lies in
+their kernel, so $\dim(S\cap C(U))\le r-j$. In particular the
+maximizing variety is smooth at the marked point.
+
+\begin{lemma}[Degree of the monomial projection]\label{projection}
+There are computable constants $C_B$ and $C_{\rm pr}$ such that
+$C(U)$ has an integer row basis $B$ with
+\[
+ \|B\|_\infty\le C_B,\qquad
+ [\Q(y^B):\Q]\le C_{\rm pr}H_0^n R^\epsilon .
+\]
+Here $C_B$ depends only on the format of $V$. The second constant
+also uses the inputs of Lemma~\ref{height} and the prescribed rational
+$\epsilon>0$.
+\end{lemma}
+
+\begin{arithlemma}[Bounded defining cuts]\label{cuts}
+Let $a=2n$. Bound the degrees of components of $V$ by $\Delta_0\ge1$
+as in Lemma~\ref{format}. Define
+\[
+ \Delta_{i+1}=a\Delta_i(\Delta_i+n),\qquad
+ \Delta=\Delta_a,\qquad C_B=(n-1)!\Delta^{\,n-1}.
+\]
+Then $\deg U\le\Delta$ and $C_B$ works in Lemma~\ref{projection}.
+\end{arithlemma}
+\begin{proof}
+Let $D$ be a component of $V$ containing $U$. At a later step $D$
+will be a component of a proper section containing $U$. Write
+$b=\dim D$, $e=\deg D$. If $b=j$, irreducibility gives $D=U$.
+Otherwise we produce a polynomial of degree at most $a(e+n)$ which
+vanishes on $U$ but does not vanish identically on $D$.
+
+Choose $b$ coordinate functions giving a transcendence basis on $D$.
+For each other coordinate project to this basis and that coordinate.
+The image closure is a hypersurface of degree at most $e$ by linear
+projection. Its irreducible equation has nonzero derivative in the
+added coordinate at the generic point by separability. Thus the
+$a-b$ equations give generically independent conormal rows. If their
+rank drops generically on $U$, a nonzero maximal minor gives the cut.
+Otherwise they give local equations of the smooth germ of $D$ near
+a general point of $U$, since both germs there have dimension $b$.
+
+Stack below these rows the logarithmic forms of a rational basis of
+$S\cap C(U)$, clearing each by $\prod Y_i$. The entries have degrees at
+most $e+n$, regardless of the heights of the rows. Write $h$ for the
+generic rank added on $D$. If this rank drops along $U$, again use a
+minor. Otherwise $h\le b-j$ because all added forms pull back to zero
+on $U$. Choose independent forms on a patch meeting $U$ and write the
+other forms on $D$ as
+\[
+ \omega_i=\sum_{\nu=1}^h f_{i\nu}\omega_\nu .
+\]
+Cramer's rule bounds numerator and denominator degrees by $a(e+n)$.
+One can use the same clearing factor on all logarithmic rows, so
+these are the coefficients for the original closed forms as well.
+Differentiating in $D$ and contracting with a tangent vector $T$ to
+the smooth part of $U$ gives $\sum T(f_{i\nu})\omega_\nu=0$.
+Independence on the patch implies that the restrictions of all
+$f_{i\nu}$ are constant on $U$ in characteristic zero. If one varies
+on $D$, clear the denominator of its difference from this constant
+to obtain the cut.
+
+In the remaining case the $r-j$ original forms give at least $r-j-h$
+constant relations on $D$. The divisor argument of
+Lemma~\ref{alternatives}, applied to their rational row space, gives
+$\dim(S\cap C(D))\ge r-j-h$. Then $b+\dim(S\cap C(D))\ge r$,
+contrary to maximality of $j$. Each cut therefore exists, costs at
+most $ae(e+n)$ in degree by B\'ezout and decreases dimension. This
+proves the recurrence in at most $a$ steps.
+
+If $j=0$, use the identity matrix. Otherwise take the normalization of
+the projective closure of $U$. For each coordinate ratio, its zero
+and pole orders have absolute values at most $\Delta$. Indeed each
+of the two hyperplane pullbacks has intersection degree $\deg U$ with
+$j-1$ further general hyperplanes. Each prime divisor contributes at
+least its multiplicity since normalization is finite. The kernel of the
+integer matrix of orders is precisely $C(U)$ over $\Q$. A rank-$q$
+pivot minor and its replacements have absolute values at most
+$q!\Delta^q$. If the kernel is nonzero, $q\le n-1$. Solving for
+pivot columns constructs the asserted basis. For zero kernel the
+basis is empty.
+\end{proof}
+
+\subsubsection*{Conjugates as isolated lifts}
+Write $\pi(Z)=Y^B$. Let $V^\circ$ consist of those $Z\in V$ where
+$(dF,MdX,E,MdY/Y)$ has full column rank and the local dimension of
+the $\pi$-fiber is at least $j$. The first condition holds at $z$ by
+\eqref{trans}, and the second holds because the fiber contains $U$.
+Every conjugate of $z$ lies in $V^\circ$. Extending the corresponding
+field embedding to an automorphism of $\C$ transports both $U$ and
+the maximality assertion in \eqref{optimal}, since the spaces of
+constant characters are unchanged.
+To see the format assertion for local fiber dimension, apply
+Lemma~\ref{format} to the fiber equations with the value of $\pi$
+as a parameter. Require a component of dimension at least $j$
+containing the point. The finitely many allowed $B$ have bounded
+entries. This use of $M$ in differentials avoids putting any
+unbounded exponent into the family.
+
+Take $K=\Q(z)$. Over its complex embeddings the product formula gives
+\[
+ \frac1{[K:\Q]}\sum_\sigma\sum_i |\log|y_i^\sigma||
+ \le 2\sum_i h(y_i)\le 2nC_z H_0 .
+\]
+At least half the embeddings thus have each absolute log-radius at
+most $4nC_zH_0$. All embeddings of $\Q(\pi(z))$ have the same number
+of extensions to $K$. At least half the distinct projected conjugates
+therefore have a good lift. Choose one such lift for each.
+
+Cover each log-radius interval by intervals of length one and each
+circle by eight overlapping angular sectors with half-width $\pi/4$.
+One can use at most $K_{\rm box}H_0^n$ product charts, with
+$K_{\rm box}=\lceil 8(8nC_z+3)\rceil^n$. On each chart choose a
+branch of the logarithm with imaginary parts bounded by $2\pi$.
+Consider the family
+\begin{equation}\label{blocks}
+ (v,Z)\in\R^r\times V^\circ,\qquad M\Log Y=2\pi i v .
+\end{equation}
+For the chosen lifts the coordinates of $v$ are integers of size at
+most $nR$ since $(y^\sigma)^M=1$. Every lift in the family is
+isolated over $v$ by the column rank condition. Real and imaginary
+parts are used as real coordinates throughout this count.
+
+After rotation and radial rescaling the sectors lie in a fixed compact
+rectangle in the right half-plane. On this rectangle one uses
+$\frac12\log(\xi^2+\tau^2)$ and $\arctan(\tau/\xi)$ together with
+additive constants. Reciprocals, the real logarithm on a compact
+positive interval and this arctangent have restricted Pfaffian
+descriptions of fixed format. The shifts, rotations, scalings and
+matrix entries enter as real parameters. Compactify free ordinary
+coordinates by a semialgebraic homeomorphism and send $v_i$ to
+$(v_i+2nR)/(4nR)$ on the relevant box. The selected rational
+coordinates have multiplicative heights at most $4nR$.
+
+By the isolated-fiber graph theorem~\cite[Theorem 4.5]{bjst} with
+base degree one, these lifts lie on at most
+$K_{\rm graph}R^\epsilon$ continuous definable graphs over basic
+blocks, all contained in \eqref{blocks} after undoing the coordinate
+changes. The constant includes $(4n)^\epsilon$ and the theorem gives
+effective bounds for the formats and degrees of the graph families.
+Only the base coordinates must have bounded rational height. The
+conjugate lifts themselves may have large algebraic degree.
+
+\begin{arithlemma}[Constancy near a chosen lift]\label{constant}
+Let $v\mapsto Z(v)$ be one of these graphs. At every chosen lift
+$(v_0,z_0)$ on it, the function $v\mapsto\pi(Z(v))$ is locally
+constant relative to its block.
+\end{arithlemma}
+\begin{proof}
+A square subsystem in the lift variables has nonsingular derivative
+at $z_0$. The analytic implicit function theorem and continuity of
+the graph identify it locally with the restriction of an analytic
+map in $v$. The basic block is a regular manifold contained in a
+regular semialgebraic set of the same dimension. By invariance of
+domain it contains a relative neighborhood of $v_0$ in that set.
+In dimension zero the conclusion is immediate.
+
+Suppose the projection varies arbitrarily close to $v_0$. We justify
+the use of a semialgebraic arc in the \emph{base}, since the projection
+itself need not be semialgebraic. Decompose a small semialgebraic
+neighborhood in the envelope into analytic semialgebraic cells with
+first coordinate $t=\|v-v_0\|$~\cite{bpr}. After reducing the radius,
+cells approaching the point project onto $(0,\rho)$. Their successive
+graph and open-interval descriptions give analytic semialgebraic
+parametrizations by $t$ and open unit intervals, using affine
+interpolation between the bounded endpoints. Choose a point with
+different projected value and fix its other parameters. This gives an
+arc tending to $v_0$, analytic for $0<t<\rho$. Its lifted projection
+is nonconstant even on a smaller interval by analytic continuation
+and continuity at zero.
+
+Let $T$ be the Zariski closure of the lifted arc in $V$ and $A$ the
+closure of the projected arc in the target torus. Both are irreducible
+because analytic functions on an open interval form an integral domain.
+We have $z_0\in T$ by continuity, $\ol{\pi(T)}=A$ and $\dim A>0$.
+Put $S_B=S\cap\operatorname{row}_{\Q}B$ of dimension $r-j$.
+Let $l$ be the multiplicative rank of its characters modulo constants
+on the arc. Choose $l$ independent characters, clearing denominators to
+write each as an integral combination of both $B$ and $M$. Their values
+are $\exp(2\pi i f_i)$, where the $f_i$ are integral linear forms in $v$.
+Along the chosen semialgebraic path in the base, the $f_i$ are algebraic
+functions of the path parameter on an open subinterval. The exponentials are algebraically independent over this function
+field. Indeed distinct exponent monomials have exponents with
+nonconstant pairwise differences by the choice of the characters.
+If there is a polynomial relation, take a shortest linear relation
+among such monomials and divide by one of its terms to obtain
+$1+\sum_i b_i\exp(g_i)=0$. Differentiation eliminates the constant
+term. Minimality forces $db_i/b_i=-dg_i$ for each remaining term.
+On a smooth projective curve for the common algebraic function field,
+a nonconstant $g_i$ has a pole. There $dg_i$ has a pole of order at
+least two whereas $db_i/b_i$ has at most a simple pole. This proves
+independence. Each of the $l$ characters is a Laurent monomial on
+the target torus, so $\dim A\ge l$.
+
+Write $D_1,\ldots,D_m$ for the irreducible components of
+$V\cap\pi^{-1}(A)$. For each component set
+\[
+ E_i=\bigl\{q\in T\cap D_i:
+       \dim_q\bigl(D_i\cap\pi^{-1}(\pi(q))\bigr)\ge j\bigr\}.
+\]
+At every point of the lifted arc the fiber in this intersection
+is the whole fiber in $V$. Its local dimension is the maximum of
+the local fiber dimensions of the finitely many components through
+that point. Since the arc lies in $V^\circ$, the $E_i$ cover it.
+Each $E_i$ is closed in $T$ by upper semicontinuity of local fiber
+dimension on the \emph{source} of $\pi|_{D_i}$~\cite[Tag 02FZ]{fibers}.
+Hence $T=\bigcup_i E_i$. Irreducibility gives a single index with
+$E_i=T$.
+
+For this index put $D'=D_i$. Then $z_0\in T\subseteq D'$, and
+$D'$ dominates $A$ since $\pi(T)$ is dense in $A$. Every fiber
+over $\pi(T)$ has dimension at least $j$ on $D'$. This dense set
+meets the nonempty open subset of $A$ on which the fibers of $D'$
+have dimension $\dim D'-\dim A$~\cite[Tag 05F7]{fibers}. Consequently
+$\dim D'\ge j+\dim A>j$. The $r-j-l$ independent characters constant
+on the projected arc remain constant on $A$ after clearing
+denominators in the row space. Pulling them back to this same $D'$
+gives
+\[
+ \dim D'+\dim(S\cap C(D'))
+ \ \ge\ (j+\dim A)+(r-j-l)\ \ge\ r .
+\]
+This contradicts maximality at $z_0$ and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{projection}]
+Use the basis from Lemma~\ref{cuts}. On each graph $\Gamma$ the locus
+of local constancy is defined by
+\[
+ (v,Z)\in\Gamma\ \land\ \exists \rho>0\ \forall(v',Z')\in\Gamma\
+   \bigl(\|v-v'\|<\rho\ \Rightarrow\ \pi(Z')=\pi(Z)\bigr).
+\]
+Its format and degree bounds follow from those of the graph families
+and the bound on $B$. The effective formula and component bounds
+of~\cite[Theorems 2.3 and 2.5]{bjst} give a computable uniform bound
+$K_{\rm lc}$ on its number of connected components. The projection
+takes one value on each such component. Lemma~\ref{constant} places
+every chosen lift in this locus. Counting charts, graphs and components
+and allowing for the discarded half gives
+\[
+ [\Q(y^B):\Q]\le
+  2K_{\rm box}K_{\rm graph}K_{\rm lc}\,H_0^nR^\epsilon .
+\]
+Take any integer upper bound for the prefactor as $C_{\rm pr}$,
+maximized over $j$ and the finitely many bounded matrices $B$.
+\end{proof}
+
+\lead{Why the projection matters.}
+For $F=X$ in dimension two, take $M=(m,-1)$, $E Z=Y_2$, $u=2$.
+The transverse samples $(0,0,2^{1/m},2)$ have uniformly bounded heights
+and uniform transversality. Their degrees are $m$ by Eisenstein.
+Here $U=\{X=0,Y_2=2\}$ and the projection is just $2$, of degree one.
+A subpower bound for the full sample would be false.
+
+\subsection{Descent to one bounded row}\label{descent}
+For a nonzero rational space $S\subseteq P_a$, call $S$
+\emph{admissible} if $\dim W_S=n-r$ and
+\[
+ S=\operatorname{span}_{\Q}\{v\in\Z^n:Y^v=1\text{ identically on }W_S\}.
+\]
+The value one matters here. In $C(U)$ one allows an arbitrary
+constant. Equation~\eqref{eqrank} makes $P_a$ admissible when it is
+nonzero, since $Y^v(p)=1$ implies $va=0$ by real injectivity.
+
+\begin{arithlemma}[Simultaneous sampling]\label{grid}
+For any admissible $S$ with an integer row basis $M$ of size at most
+$R\ge2$ there exist $E,u,z$ satisfying \eqref{trans}, with $z$
+on a connected chart through $p$ and $h(u)\le C_u(1+\log R)$.
+The box can be enlarged once within the positive regular region.
+The numbers $c>0$ and $C_u$ are computable from the original input,
+uniformly in $S,M,R$. The same $z$ satisfies both properties below.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $v\in\Z^n$ with $\|v\|_\infty\le R$,
+$y^v=1$ implies $v\in S$.
+\item For every integer matrix $N_0$ with $s\le r$ rows and entries
+of absolute value at most $R$, put
+\[
+ Z_{N_0}=\{F=0,\ MX=0,\ Y^{N_0}=1\}.
+\]
+If $z\in Z_{N_0}$ and its local $E$-fiber there has dimension at
+least $r-s$, some component of $Z_{N_0}$ through $z$ has dimension
+at least $d+r-s$. The empty matrix is included.
+\end{enumerate}
+\end{arithlemma}
+\begin{proof}
+
+\lead{A uniform chart.}
+For any plane $S$, some $d=n-r$ coordinates $E$ are independent on the
+kernel of $\pr_S\theta$ in $T_pW$. The best choice gives \eqref{trans}
+with $2c$ uniformly over the compact box and Grassmannian. A smaller
+positive rational $c$ is found by real closed field elimination.
+Slightly enlarge the box within the regular positive region. The equations
+\[
+ F=0,\qquad \pr_S(X-\log Y)=0,\qquad EZ=u
+\]
+in an orthonormal row basis give a real analytic chart $z(u)$ about $Ep$
+of uniformly positive effective radius, still satisfying \eqref{trans}.
+Indeed the inverse norm at the center has a uniform bound $L$ by the same
+compactness argument, and the second derivatives have a uniform bound
+$K$. A ball of radius $\rho$ with $LK\rho<1/2$ inside the enlargement
+works by contraction for $\|u-Ep\|<\rho/(4L)$, shrinking to retain $c$.
+By admissibility and the identity theorem the entire connected chart
+satisfies $MX=0$, $Y^M=1$.
+More explicitly, the full chart of dimension $d$ contains the germ
+$W_S$ of that dimension at $p$. A proper analytic subset of a smooth
+connected germ has smaller dimension. Thus the identities hold first
+near $p$ and then on the connected chart. We can retain a product
+of open real intervals of common rational length $\delta>0$ about
+$Ep$, using a rational lower bound from the contraction radius.
+The inverse and second derivative tests use rational functions of
+the coordinates and of an orthonormal frame. The compact estimates
+and the choice of $\rho,\delta$ require real closed field tests only.
+
+\lead{Exceptional parameters.}
+The chart lies on the unique component through $p$ of the algebraic
+set defining $W_S$. This component has dimension $d$ and dominates
+the $E$-base. For (i), each $v\notin S$ in the finite range cuts it
+properly by $Y^v=1$. Remove the Zariski closures of the images of all
+these sections. This is possible by admissibility.
+
+For (ii), treat \emph{each} component $D$ of \emph{each} $Z_{N_0}$.
+If $D$ does not dominate the base, remove the closure of its image.
+Otherwise remove parameters where the whole fiber on $D$ has
+dimension greater than $\dim D-d$. The latter set is constructible
+and nondense by the generic fiber dimension theorem. At a remaining
+parameter, a local fiber of dimension at least $r-s$ has a component
+of that dimension or larger inside one of the finitely many $D$'s
+through the point. Its dimension is bounded above by $\dim D-d$.
+This proves (ii) on the common complement. Omitting the jump loci
+would be invalid, as the fiber of $tx=0$ over $t=0$ illustrates.
+
+\lead{A degree bound for the forbidden parameters.}
+We give the details since a generic choice alone supplies no height
+bound. There are at most $(2R+1)^n$ rows and
+$(n+1)(2R+1)^{n^2}$ matrices. After clearing Laurent denominators
+each character equation has degree at most $nR$. The number of
+equations for any one intersection is bounded in terms of $n$ and
+$F$. B\'ezout bounds the component counts and degrees by polynomials
+in $R$. The projection argument in Lemma~\ref{format} bounds the
+number of equations for a component of degree $e$ in $2n$ variables
+by $\binom{2n+e}{2n}$, each of degree at most $e$.
+
+For the purpose of a bound, treat the equations of each component
+separately, with its coefficients fixed. For an image, use an
+existential quantifier over the fiber. To test fiber dimension at
+least $k$, ask whether some $k$-coordinate projection of the fiber
+contains a complex open ball. The equivalence follows from
+constructibility of the projection and the existence of a coordinate
+transcendence basis on a component. Split into real and imaginary
+coordinates and restrict the base to real parameters. The number of
+\emph{variables} in any one elimination is bounded in terms of $n$.
+In particular we never quantify the growing list of component
+coefficients in this calculation. The fixed-variable projection
+bounds for real quantifier elimination~\cite{bpr} give polynomial
+bounds in $R$ for the number and degrees of the output polynomials.
+The real exceptional sets have empty interior because they are
+contained in proper complex algebraic subsets. Off the zeros of the
+nonzero output polynomials every sign formula is locally constant.
+Thus their product vanishes on the exceptional set.
+
+Compute a polynomial majorant $G(R)$ by multiplying these count and
+degree bounds by the component bound and the row and matrix counts,
+and summing over the two tests and the finitely many dimensions.
+This bounds the degree of a nonzero polynomial vanishing on the union.
+We need only the majorant, so no coefficient of an unknown component
+has to be found. One may work directly with the image tests before
+taking closures since avoiding the images suffices.
+
+\lead{Height of the grid.}
+For $d>0$ take an integer denominator
+$L_0=\lceil(G(R)+2)/\delta\rceil$. In each interval there are more
+than $G(R)$ multiples of $1/L_0$. A polynomial of total degree at most
+$G(R)$ vanishing on the whole product would vanish identically, by
+successive univariate interpolation. Some grid point therefore
+works simultaneously. If the coordinate bound on the enlarged box
+is $B_0\ge1$, then $h(u)\le\log((B_0+1)L_0)$. From nonnegative
+coefficients of a majorant for $(B_0+1)L_0$, take its degree plus
+the sum of its coefficients plus one for $C_u$. For $d=0$ use the
+unique empty parameter, of height zero. All proper exceptional sets
+on that base are empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{short}]
+Assume $P_a\ne0$. Choose an admissible $S$ of smallest positive
+dimension $r$, then minimize the entry size of an integer row basis
+$M$ of $S$. Let $R$ be the maximum of two and this minimum. Apply
+Lemma~\ref{grid} once, before choosing the projection or any rows
+for descent. The actual choices of $S,M,R,u,z$ occur only in this proof.
+
+\lead{Short characters of the projection.}
+For this sample use Lemmas~\ref{height} and \ref{projection} and put
+$w=y^B$, $S_0=S\cap C(U)$, $s=\dim S_0=r-j$. We have
+$h(w)\ll1+\log R$ and $D=[\Q(w):\Q]\ll_\epsilon(1+\log R)^nR^\epsilon$.
+We now make the last conversion to a bound for an integer row explicit.
+Only the degree of the field generated by $w$ occurs in it.
+
+\lead{A height gap.} Every nonidentity positive algebraic number
+in the field has height at least $1/(100D^3)$. For a nonintegral
+number the leading coefficient of its primitive polynomial gives
+$h\ge(\log 2)/D$. For an algebraic integer of degree $b$ take a prime
+$4b^2<q<8b^2$ by Bertrand's postulate. The heights of its conjugates
+are equal and positive by Kronecker's theorem. Taking $q$-th powers multiplies them by $q$, so the original
+and powered lists are disjoint. The powered conjugates are pairwise
+distinct as well. Otherwise a quotient of distinct conjugates would
+generate a cyclotomic field of degree $q-1>b^2$ in a compositum
+of degree at most $b^2$. The two monic
+polynomials agree modulo $q$, so the cross resultant is divisible by
+$q^b$ by multiplication in the first quotient ring. Both internal
+Vandermonde determinants have modulus at least one. Hadamard's inequality
+on the combined determinant gives
+$q^b\le(2b)^b\exp((2b-1)(1+q)b h)$. Consequently
+\[
+ h\ge\frac{\log(q/(2b))}{(2b-1)(1+q)}
+   \ge\frac{\log 2}{18b^3}>\frac{1}{100D^3}.
+\]
+
+\lead{From logarithm vectors to integer rows.}
+Use the logarithmic absolute values of $w_i$ over all relevant places
+of $\Q(w)$, with local degrees divided by $D$. Their half $\ell^1$
+norms are $h(w_i)\le h(w)$. For an integer combination, the norm is
+the height of the corresponding monomial. The kernel consists exactly
+of relations with value one, since a positive root of unity is one.
+The height gap $\delta=1/(100D^3)$ makes their integer span a lattice.
+If its rank is $k$, any $k$ independent columns generate a sublattice
+of index at most
+\[
+ (1+2k h(w)/\delta)^k\le (1+200nD^3 h(w))^n .
+\]
+Indeed each coset has a representative in the fundamental
+parallelepiped of radius at most $k h(w)$. Balls of radius $\delta/2$
+around those representatives have disjoint interiors in the $k$-space.
+In a lattice basis, a nonzero maximal minor is such an index up to sign.
+Cramer's rule, clearing the pivot minor for each free column, therefore
+gives independent integer relations with entries within this bound.
+For $k=0$ take the coordinate rows, and for full column rank take
+the empty list.
+
+\lead{An explicit final threshold.}
+Fix $\epsilon=1/(12n)$, for $n\ge1$, and choose integer upper bounds
+$C_B,C_h,C_D\ge1$ for the constants in
+\[
+ \|B\|_\infty\le C_B,\qquad h(w)\le C_h(1+\log R),\qquad
+ D\le C_D(1+\log R)^n R^\epsilon .
+\]
+Here and below matrix size means maximum absolute entry. Concretely
+take maxima over ranks and selections, using
+\[
+ C_h=\left\lceil n^2 C_B C_z(1+C_u)\right\rceil,\qquad
+ C_D=\left\lceil C_{\rm pr}(1+C_u)^n\right\rceil .
+\]
+Indeed $H_0\le(1+C_u)(1+\log R)$, and summing the coordinate
+heights of at most $n$ monomials gives $h(w)\le n^2 C_B h(z)$.
+Use $C_B$ from Lemma~\ref{cuts} and $C_{\rm pr}$ from
+Lemma~\ref{projection} at this fixed $\epsilon$. Put
+\begin{equation}\label{threshold}
+ q_0=n(3n+1),\quad
+ C_0=n C_B(1+200n C_D^3 C_h)^n,\quad
+ R_*=\max\{2,(C_0(8q_0)^{q_0})^8\}.
+\end{equation}
+Multiplication of an integer relation row by $B$ costs at most
+$n C_B$ in entry size. Thus each pulled-back row has size at most
+\[
+ C_0(1+\log R)^{q_0} R^{1/4}
+ \ \le\ C_0(8q_0)^{q_0} R^{3/8}
+ \ \le\ R^{1/2}\qquad(R\ge R_*).
+\]
+The middle estimate follows by maximizing $(1+t)^{q_0}e^{-t/8}$
+for $t\ge0$. Formula~\eqref{threshold} isolates the remaining input
+to this last numerical step in three uniform constants.
+
+\lead{Identifying the smaller space.}
+Assume $R\ge R_*$. Each pulled-back row has monomial value one at
+the sample and has size at most $R^{1/2}$. By Lemma~\ref{grid}(i)
+it belongs to $S$. It lies in $C(U)$ by construction. Conversely,
+a rational row in $S_0$ can be multiplied by a positive integer to
+be simultaneously an integral combination of the rows of $M$ and
+of $B$. The former expression gives monomial value one. The latter
+identifies it with the pullback of a relation on $w$. Thus these
+short rows span precisely $S_0$. Choose an independent sublist $N_0$
+of size $s$. If $s=r$, it is a basis of $S$ of size at most
+$R^{1/2}<R$, contradicting minimality since \eqref{threshold} gives
+$R_*>2$.
+
+\lead{Returning identities to the original germ.}
+Suppose $s<r$. All rows of $N_0$ have constant monomial on $U$,
+with value one at $z$. Thus $U$ lies in the $E$-fiber of $Z_{N_0}$
+at $u$. Its dimension is $j=r-s$, and Lemma~\ref{grid}(ii) gives
+a component through $z$ of dimension at least $d+j=n-s$.
+Near $z$ this component is contained in
+\[
+ \mathcal M_0=\{F=0,\ N_0(X-\log Y)=0\}.
+\]
+Indeed $N_0X=0$ follows from $MX=0$, and the logarithm of the
+monomial equality is zero on the local branch through the positive
+point. The isomorphism $\theta$ shows that $\mathcal M_0$ is smooth
+of dimension $n-s$. Equality of dimensions forces containment of the
+whole smooth germ in the component. Hence $MX=0$ and $Y^{N_0}=1$
+hold on a neighborhood in $\mathcal M_0$.
+
+The segment from $u$ to $Ep$ stays in the chart domain. Its lift is
+contained in the regular positive part of $\mathcal M_0$. Along
+this compact path take a finite chain of overlapping connected
+analytic coordinate neighborhoods. The identities propagate across
+their open overlaps by the identity theorem, hence hold on a full
+neighborhood of $p$ in $\mathcal M_0$. Complexification now gives
+$\dim W_{S_0}=n-s$ and $MX=0$ on $W_{S_0}$.
+
+If $Y^v=1$ there, restrict to $W_S$ to obtain $v\in S$ by
+admissibility of $S$. Therefore $vX=0$ on $W_{S_0}$, and
+$v\theta$ annihilates $\ker(N_0\theta)$ in $T_pW$. As $\theta$
+is an isomorphism, $v$ is in the row space of $N_0$, hence in $S_0$
+by rationality. The reverse inclusion holds by definition. For
+$s>0$ this proves admissibility of $S_0$, contradicting minimality
+of the positive dimension.
+
+For $s=0$, the component of $W$ through its smooth point $p$ has the nonzero
+homogeneous $X$-linear identities $MX=0$. For each geometric component
+of the fixed $W$, reduce $X_1,\ldots,X_n$ modulo its prime ideal.
+Express remainder coefficients in a number field basis and solve
+the resulting homogeneous linear system over $\Q$. Clear denominators
+of each basis row and let $N_W$ be the maximum entry size over all
+these lists, with zero for empty lists. At least one such nonzero
+row vanishes at $a$ in this case. If $R<R_*$ any row of the minimizing
+basis suffices. This proves the claimed bound in all cases.
+\end{proof}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\hrule height .65pt\smallskip
+\textbf{Algorithm 2}\quad Compute the short-relation bound of Theorem~\ref{short}
+\par\smallskip\hrule height .35pt\smallskip
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+\item If $n=0$, return $2$. Otherwise take the following maxima over
+$1\le r\le n$ and the coordinate selections $E$ allowed for each $r$.
+\item From $F$ and the isolating box obtain a positive regular box
+and its enlargement. Use the compact rank and derivative tests of
+Lemma~\ref{grid} for $c,\delta$ and the polynomial bounds there for
+$C_u$.
+\item For each format of $V$ compute $C_z$ by the finite cover search
+and the decreasing-dimension recursion of Lemma~\ref{height}. Compute
+$C_B$ by the $2n$ iterations of Lemma~\ref{cuts}. Evaluate the
+effective graph and component bounds in Lemma~\ref{projection} with
+$\epsilon=1/(12n)$ to obtain $C_{\rm pr}$.
+\item Form $C_h,C_D$ as above and $R_*$ by \eqref{threshold}. Compute
+$N_W$ by geometric decomposition and rational linear algebra on the
+fixed system. Return $N=\max\{2,R_*,N_W\}$.
+\end{enumerate}
+\smallskip\hrule height .65pt
+\end{minipage}
+\medskip
+
+No step enumerates possible relation spaces or requires the least
+nonzero relation in advance. The finite cover in Lemma~\ref{finitecover}
+and the graph count in Lemma~\ref{projection} are the two places
+where uniformity in the unknown matrix is essential.
+
+\subsection{An explicit bound on rational graphs}
+When the exponential coordinates are rational functions of the
+ordinary coordinates, orders of zeros and poles can replace both
+height and degree estimates. Write $\operatorname{ord}_\ell$ for
+the additive valuation at a rational prime $\ell$.
+
+\begin{prop}[Rational graphs]\label{graph}
+For $n\ge1$ suppose $\exp(a_i)=f_i(a)$, where $f_i=N_i/D_i\in\Q(X)$,
+$D_i(a)\ne0$ and $N_i(0)D_i(0)\ne0$. Put $b_i=f_i(0)$ and let $H$
+be the maximum of $1$, the degrees of all numerators and denominators,
+and the absolute entries of the finitely many nonzero rows
+$(\operatorname{ord}_\ell b_i)_i$. Then $P_a$ has an integer rational
+basis whose rows have sup norm at most $(n-1)!\,H^{n-1}$.
+\end{prop}
+\begin{proof}
+Put $y=\exp a$ and $L=P_a^\perp$. Since $y$ is rational over $a$, \eqref{SC} gives
+$\tr\Q(a)=\dim L$. Thus $a$ is a generic point of the rational linear
+space $L$. For every integer $m\in P_a$ the identity $f^m=1$ holds
+on $L$ by evaluation at $a$. At zero it gives $b^m=1$. In rational
+linear coordinates on $L$, factor all restricted numerators and
+denominators over $\Q$. Each irreducible factor gives a row of orders
+of the $f_i$, of absolute entries at most $H$ since restriction is
+linear. All these rows and the prime rows at zero annihilate $P_a$.
+
+Conversely, an integer vector in the joint kernel gives a constant
+monomial on $L$ by unique factorization. Its value at zero is rational
+with all prime orders zero, hence $\pm1$. At $a$ it is positive, so it
+equals one and the vector belongs to $P_a$. The joint kernel therefore
+equals $P_a$. For matrix rank $k<n$ choose a nonzero $k$-minor and
+solve for the pivot variables one free column at a time. Clearing this
+minor gives entries bounded by $k!H^k$. Rank $n$ gives the empty basis.
+\end{proof}
+
+Although $L$ is unknown, the prime rows already span a subspace of $L$.
+Restricting the functions to that subspace and adjoining the resulting
+factor rows again gives a subspace of $L$. Nonvanishing at the origin
+ensures that each restriction is defined generically. Iterate until the
+dimension stabilizes. If it reaches $n$, independence is certified.
+Otherwise search within the remaining kernel using Proposition~\ref{graph}.
+For example, $f_1=2-X_1$ and $f_2=4-X_2$ first give the prime row
+$(1,2)$. On the line $(t,2t)$ the factors $2-t$ and $4-2t$ coincide,
+so the new order row $(1,1)$ completes a basis. Having found the true
+space $L$, eliminate the parameters of its rational graph to obtain
+the point ideal directly.
+
+\Needspace{11\baselineskip}
+\section{Point ideals and termination}\label{finish}
+We return to the original singleton formula. The passage from a short
+relation to the whole point ideal has two steps. First we recover
+the rational linear relations by successive substitutions. We then
+use the resulting dimension to identify the correct algebraic component.
+
+\subsection{Recovering the whole ideal}
+\begin{theorem}[Ideal of a definable tuple]\label{ideal}
+Given a parameter-free formula defining a unique finite real tuple $b$,
+one can compute generators for $\id(b)$ over $\Q$. In particular one
+can determine $\tr\Q(b)$, test algebraic independence, and compute
+defining equations for the rational Zariski closure of $b$.
+\end{theorem}
+\begin{proof}
+Use the regular representation at the start of Section~\ref{arith}.
+If the tuple is empty, return the zero ideal. Otherwise keep the
+original root $a$ and the coordinate projection giving $b$.
+
+\lead{Finding the rational span.}
+At the current root test all nonzero integer rows of size at most
+the bound of Theorem~\ref{short}, using $\FO$ in the isolating box.
+If none vanishes, the coordinates are rationally independent. If
+$ma=0$ for a nonzero row, choose an integer column basis $T$ of
+$\ker m$ over $\Q$. Substitute
+\[
+ X=Tt,\qquad Y_i=\prod_j U_j^{T_{ij}},\qquad U=\exp t .
+\]
+The restricted Jacobian has full column rank because $JT$ does.
+Clearing Laurent denominators preserves this rank at the zero,
+where all $U_j$ are positive. Choose independent equations and a
+new rational isolating box. These choices can be found by enumeration
+and $\FO$, checking regularity and that the substitution recovers
+the intended root. A rational left inverse of $T$ shows that the
+new tuple has the same rational span as the old one.
+Each compression decreases the number of coordinates. At independence
+or dimension zero, let $T_*$ be the product of the successive column
+matrices, the identity if there were no steps. Then
+$P_a=\{v\in\Q^n:vT_*=0\}$, including the zero-column case.
+
+\lead{Selecting the right component.}
+Return to the original system. Take an integer row basis $M$ of $P_a$
+and impose $MX=0$ and $Y^M=1$ on $W$. Use the Laurent coordinate
+ring, or clear denominators and saturate by the product of the $Y_i$.
+Compute the irreducible components over $\Q$ and use $\FO$ to
+select one containing $p=(a,\exp a)$. Its dimension is at most
+$n-\dim P_a$ by the tangent bound at $p$. It contains the rational
+Zariski closure of $p$, of that same dimension by \eqref{eqrank}.
+The two irreducible sets are therefore equal. Elimination of all
+unselected coordinates gives $\id(b)$. A Gr\"obner basis determines
+both the dimension of the quotient and whether the ideal is zero.
+The dimension is the transcendence degree since the fraction field
+of the quotient is $\Q(b)$.
+\end{proof}
+
+\noindent
+The component selection matters even for elementary polynomials.
+At $x=1$ the equation $x^2-1=0$ has the correct differential rank,
+yet its ideal misses $x-1$. Differential rank alone does not select
+the factor containing the specified real root.
+
+\lead{An example with a nonlinear output.}
+Consider the singleton
+\[
+ b=(\log 2,\log 8,\log 3,(\log 2)(\log 3)).
+\]
+Write $(X,Y,Z,W)$ for its coordinate variables. Use the three regular
+rows $\exp X=2$, $\exp Y=8$, $\exp Z=3$ and the triangular row
+$W=XZ$. For the first three coordinates the prime-order rows of
+Proposition~\ref{graph} are $(1,3,0)$ and $(0,0,1)$. Their common
+kernel is spanned by $(-3,1,0)$, and this relation holds. Compressing
+leaves $\log 2,\log 3$, rationally independent by unique factorization.
+Equation~\eqref{SC} makes them algebraically independent since their
+exponentials are rational. Substitution therefore gives
+\[
+ \id(b)=(Y-3X,\ W-XZ),\qquad \tr\Q(b)=2.
+\]
+Indeed division by the two displayed polynomials leaves a polynomial
+in $X,Z$ alone. Independence proves that a vanishing remainder is the
+zero polynomial. This last step certifies completeness of the list.
+
+\subsection{Realizing the first-order tests}\label{fo}
+For an explicit proof search one can use the axiomatization of
+Berarducci--Gallinaro \cite[Theorem 14.4]{bg}, with \eqref{SC}.
+Take ordered fields with $\exp(0)=1$, $\exp'=\exp$ and the least upper
+bound scheme for nonempty bounded-above definable sets with parameters.
+The derivative condition is first order by its $\epsilon,\delta$ definition.
+For each sentence run refutations of both polarities in parallel.
+
+Here are details making this an enumeration of finite algebraic tasks.
+Replace each existential subformula $\exists x\,\phi(b,x)$, starting at
+the innermost level, by $\phi(b,c(b))$ with a fresh selector and add
+$\forall b,x\,(\phi(b,x)\Rightarrow\phi(b,c(b)))$. For a universal
+subformula reverse the implication, so the selector chooses a counterexample
+when available. This preserves satisfiability even in negative contexts.
+Enumerate ground instances of all the resulting universal sentences on
+terms generated by $0,1$, field operations including total inverse,
+exponentiation and selectors. For each finite prefix replace function
+applications by real variables and impose congruence on equal arguments.
+Field operations are evaluated in a real closed field. Also impose positivity,
+monotonicity, $\exp(0)=1$ and $\exp x\ge1+x$ on the named exponential graph.
+Each finite refutation is sound by real closed field elimination.
+
+If every finite prefix is consistent, compactness gives simultaneous
+values in a real closed field. The values of ground terms form an ordered
+subfield closed under all named functions. Congruence gives well-defined
+operations there. Every universal instance holds, so removing the
+selectors gives a model of the chosen polarity. Completeness forces one
+of the two searches to refute a finite prefix. This argument supplies
+the logical decision step independently of the height estimates.
+
+\Needspace{9\baselineskip}
+\subsection{Correctness of Algorithm 1}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The intersection query is exact. If the projections are disjoint,
+Section~\ref{search} proves soundness of the positive test and
+its eventual success for every separable pair. Theorems~\ref{arc}
+and~\ref{ideal} and Proposition~\ref{negative} give a checkable
+finite description for every remaining pair and rule out a false
+negative certificate. In any one round there are finitely many
+cells and one candidate. Every check terminates by the two operations
+just constructed. Exhaustive enumeration reaches a successful round.
+The three answers are mutually exclusive.
+\end{proof}
+
+\lead{Dependencies of the termination argument.}
+The geometric existence proof in Sections~\ref{spec}--\ref{cert}
+does not require an algorithm for extracting the arcs from a
+nonstandard model. The verifier searches finite descriptions only.
+Conversely the construction of $\PI$ in Theorem~\ref{ideal} uses
+$\FO$ and the arithmetic estimates, with no calls to a separation
+procedure. Thus the negative search has no circular oracle call.
+
+\lead{Counting the queries.}
+In round $r$ the positive test makes at most $2\cdot3^r$ cell-intersection
+queries and two final implication queries. During one point-ideal
+computation, a regular system of dimension $n$ with bound $N$ requires
+at most $(2N+1)^n-1$ row tests before either a compression or a proof
+of independence. Each compression decreases $n$, and the bound is
+recomputed for the new system. These counts measure individual parts
+of the search. They do not bound the first successful round or the
+cost of the first-order queries.
+
+\Needspace{10\baselineskip}
+\section{Definability and a converse reduction}\label{applications}
+\subsection{Deciding whether a formula can be made flat}
+\begin{corollary}[Flat definability]\label{definable}
+Given a parameter-free formula $\varphi(x)$ over $\re$, one can decide
+whether its real solution set has a rational flat definition, and compute
+such a definition whenever it exists.
+\end{corollary}
+\begin{proof}
+Run Algorithm~1 on $\varphi(x)$ and $\neg\varphi(x)$.
+The projections are complementary, so $\SAT$ is impossible. A separator
+$I$ satisfies $\varphi\Rightarrow I$ and $\neg\varphi\Rightarrow\neg I$,
+which together give $I\Leftrightarrow\varphi$. Conversely any flat
+definition separates the pair. Thus $\NO$ rules out every such definition.
+\end{proof}
+
+\lead{Example.}
+The set $\{(s,z):s>0,\ z=\exp(-1/s)\}$ has a parameter-free
+definition in $\re$. If it had a flat definition, that same
+definition would separate it from the graph of $2\exp(-1/s)$.
+The two-layer certificate of Section~\ref{cert} therefore also
+certifies failure of flat definability for a single graph.
+
+\subsection{How much arithmetic does separation encode?}
+The negative test in Algorithm~1 uses point ideals. We now show
+directly that a single separation question can encode algebraic
+dependence. Write $\AD$ for the problem of deciding whether a nonempty
+tuple, given by a parameter-free singleton formula, is algebraically
+dependent over $\Q(\e)$. Write $\Sep$ for rational flat separation
+under the promise that the two projections are disjoint.
+
+\begin{theorem}[Many-one reduction on disjoint curves]\label{equiv}
+There is a computable many-one reduction $\AD\le_m\Sep$. On input
+a singleton definition of $c\in\R^m$, $m\ge1$, it produces two
+disjoint curves in $\R^{m+1}$ satisfying
+\[
+ c\text{ is dependent over }\Q(\e)
+ \quad\Longleftrightarrow\quad P_c,Q_c\text{ admit a rational flat separator}.
+\]
+The map uses no oracle. Relative to $\FO$, the three problems
+$\AD,\PI,\Sep$ are mutually Turing reducible.
+\end{theorem}
+\begin{proof}
+\emph{Encoding dependence.}
+Let $c=(c_1,\ldots,c_m)$ be the specified tuple. Choose distinct primes
+$p_i$ and set $\lambda_i=\sqrt{p_i}>0$. In the shared coordinates
+$(t,x_1,\ldots,x_m)$ form
+\begin{align*}
+ P_c&=\{(t,x):t\ge1,\ x_i=t c_i\quad (1\le i\le m)\},\\
+ Q_c&=\{(t,x):t\ge1,\ x_i=t c_i+t^{-\lambda_i}\quad (1\le i\le m)\}.
+\end{align*}
+The notation introduces no new parameters in the formulas. Each side
+uses its own witnesses for the singleton defining $c$, the positive
+roots and $\exp(-\lambda_i\log t)$. The curves are disjoint because
+every displacement is positive and $t$ is shared.
+In particular the map copies the defining formula twice with fresh
+bound variables and appends fixed expressions determined by $m$.
+It never evaluates $c$ or tests its algebraic dependence.
+
+Suppose $c$ is dependent. There is a nonzero polynomial
+$R(\e,Z)$ over $\Q(\e)$ vanishing at $c$, with denominators cleared.
+Use the flat equality $R(\e,x/t)=0$ after multiplying by a sufficient
+power of $t$. It holds everywhere on $P_c$. On $Q_c$ its unscaled
+left side equals
+\[
+ R(\e,c_1+t^{-1-\lambda_1},\ldots,c_m+t^{-1-\lambda_m}).
+\]
+Translation by $c$ preserves nonzero polynomials.
+Distinct monomials give distinct powers of $t$ since
+$1,\lambda_1,\ldots,\lambda_m$ are rationally independent.
+Indeed the prime square classes are independent, and changing one
+square-root sign in their multiquadratic field isolates its coefficient
+in any rational linear relation. The least decay exponent therefore
+gives a nonzero value for all sufficiently large $t$. Choose an integer
+$T$ beyond that threshold. On $1\le t\le T$ the disjoint compact
+curves are separated by a finite union of rational open boxes, using
+compactness of the first curve and closedness of the second. Combine
+the box test for $t\le T$ with the equality for $t>T$.
+
+\lead{Independence prevents any finite test from separating.}
+For $c$ algebraically independent over $\Q(\e)$, group a flat test as
+\[
+ \sum_{\nu} P_\nu(\e,t,x)
+ \exp\bigl(\nu_0t+\nu_1x_1+\cdots+\nu_mx_m\bigr).
+\]
+Combine equal frequencies and discard zero coefficients. If no terms
+remain the test is identically zero. Otherwise the slopes
+$\nu_0+\sum_i\nu_i c_i$ are distinct by linear independence of
+$1,c_1,\ldots,c_m$. Write $d_\nu$ for the total degree in $(t,x)$
+and $P_\nu^{\rm top}$ for the top homogeneous part. On both curves
+\[
+ t^{-d_\nu}P_\nu(\e,t,x)\ \longrightarrow\
+ P_\nu^{\rm top}(\e,1,c)\ne0 .
+\]
+Dehomogenizing a nonzero homogeneous polynomial at its first variable
+equal to one preserves nonvanishing as a polynomial. Independence then
+gives the displayed inequality. The exponent of each term differs
+from its slope times $t$ by $o(1)$. The term of largest slope fixes
+the same eventual sign on both curves. Every finite formula thus
+fails, proving $\AD\le_m\mathsf{Sep}$.
+
+\lead{Recovering ideals.}
+Given $\PI$, compute the dimension of the rational locus of $(\e,c)$
+and compare it to $1+m$ to decide $\AD$. Conversely, with $\AD$
+select a maximal algebraically independent subtuple of $c$ over
+$\Q(\e)$ by greedy extension. If its length is $r$, then
+$b=(\e,c)$ has transcendence degree $1+r$ over $\Q$ since $\e$
+is transcendental. Put $l=1+m$. Enumerate rational polynomials
+vanishing at $b$, retaining independent gradients using $\FO$.
+Stop at $l-(1+r)$ rows. This number is attained because the
+differentials of the coordinates generate the differentials of
+$\Q(b)/\Q$, a space of dimension $1+r$ in characteristic zero,
+and the gradients of the vanishing ideal generate their relations.
+The selected equations have local dimension $1+r$ at $b$ by the
+Jacobian criterion. Select the rational component through $b$ as in
+Theorem~\ref{ideal} and eliminate the first coordinate. This computes
+$\id(c)$. Finally, Section~\ref{search} and Proposition~\ref{negative}
+give $\mathsf{Sep}$ with $\FO$ and $\PI$.
+\end{proof}
+
+\lead{Why the base field contains $\e$.}
+The lift contains the public constant $\e$. For $m=1$ and $c_1=\e$
+the equality $x_1=\e t$ immediately separates the curves.
+The number $\e$ is transcendental over $\Q$ and algebraic over $\Q(\e)$.
+Dropping $\e$ from the base field in Theorem~\ref{equiv} would therefore
+give a false equivalence.
+
+\section{An exact degree lower bound}\label{complexity}
+We measure the degree of a flat formula in two shared variables
+$(t,x)$ by the maximum total degree of its atomic polynomials in the
+five formal variables
+\[
+ (E,T,X,U,V)=(\e,t,x,\exp t,\exp x).
+\]
+An atom is a sign condition on a polynomial over $\Q$. A constant
+formula has degree zero. We minimize over arbitrary finite Boolean
+combinations, allowing any number of atoms and any rational coefficient
+heights. This convention measures degree in the polynomial language
+of Section~\ref{intro}. We discuss the effect of allowing arbitrary
+rational affine exponents directly after the proof.
+
+\begin{theorem}[Two shared variables suffice]\label{tower}
+Let $D_0=2$ and $D_{k+1}=2^{D_k}$. For each $k\ge0$ there are two
+disjoint projections of quantifier-free inputs, given by $O(k+1)$
+bounded-size constraints, for which the minimum degree of a rational
+flat separator is exactly $D_k$. Their binary descriptions have length
+$O((k+1)\log(k+2))$. This statement is independent of \eqref{SC}.
+\end{theorem}
+\begin{proof}
+On each side take fresh private variables and impose
+\[
+ \exp\ell=2,\quad d_0=2,\quad
+ d_{i+1}=\exp(\ell d_i)\quad(0\le i<k),\quad
+ d_k z=\ell,\quad c=\exp z .
+\]
+These constraints force $d_i=D_i$ and $c=c_k=2^{1/D_k}$. Add $t\ge1$
+to both sides and respectively
+\[
+   x=ct,\qquad t(x-ct)=1 .
+\]
+All coordinates except $t,x$ are private. Each product in an exponential
+argument can be named by one additional private variable and an equality,
+so even the input exponentials can be taken coordinatewise. Only the
+indices grow in the encoding. With unit-cost variable names the size is
+linear, and writing indices in binary gives the stated bit bound.
+
+The two projections are the graphs of $c_k t$ and $c_k t+t^{-1}$.
+The equality $x^{D_k}-2t^{D_k}=0$ separates them by strict
+monotonicity of the positive power on positive reals. For the lower
+bound, $Z^{D_k}-2$ is Eisenstein at $2$ over $\Q$. Its degree remains
+$D_k$ over $\Q(\e)$ because $\e$ is transcendental over the algebraic
+numbers. In particular $c_k$ is irrational.
+
+Suppose an atomic polynomial of degree less than $D_k$ is given.
+Group its values by exponential frequency as in Theorem~\ref{equiv},
+\[
+ \sum_{a,b} P_{ab}(\e,t,x)\exp(at+bx).
+\]
+Ignore zero polynomials. Distinct pairs $(a,b)$ have distinct slopes
+$a+bc_k$. For a remaining coefficient let $h$ be its degree in $t,x$
+and let $H_{ab}$ denote its leading homogeneous part in these variables.
+Then $H_{ab}(\e,1,Z)$ is a nonzero polynomial of degree at most
+$h<D_k$ over $\Q(\e)$. For either $x=c_k t$ or $x=c_k t+t^{-1}$,
+\[
+ t^{-h}P_{ab}(\e,t,x)\longrightarrow H_{ab}(\e,1,c_k)\ne0,\qquad
+ \exp(at+bx)=\exp((a+bc_k)t)(1+o(1)).
+\]
+The largest slope therefore fixes the same eventual sign on both
+curves. The zero polynomial also has identical signs. Finitely many
+atoms share a common tail, on which no Boolean combination of their
+signs can separate the curves. This proves the exact minimum.
+\end{proof}
+
+\lead{Rational affine exponents.}
+The lower bound persists when rational affine exponentials are
+primitive terms. Treat their values as additional indeterminates
+and measure total degree in $t,x$ alone. Indeed, expanding any one test
+and collecting equal frequencies gives
+\[
+ \sum_{(a,b)\in F} P_{ab}(t,x)\exp(at+bx),
+ \qquad F\subset\Q^2\ \text{finite},\quad
+ P_{ab}\in\Q(\e^{1/q})[t,x],
+\]
+where $q$ clears the denominators of the constant parts of the
+exponents. Multiplication adds frequencies and cannot increase the
+degree in $t,x$ beyond the original ordinary degree. The field $\Q(\e^{1/q})$ is
+purely transcendental over $\Q$, so the minimal
+polynomial of $c_k$ still has degree $D_k$. Distinct rational
+frequencies again give distinct slopes. The preceding proof therefore
+applies even if the exponential terms themselves carry no degree cost.
+
+\lead{Consequences for output representations.}
+The towers dominate every fixed-height exponential bound in the
+input bit length. There is also a direct consequence for circuits
+over the five displayed indeterminates with rational constants and
+binary $+,-,\times$ gates. After $s$ multiplication gates, the maximum
+degree computed is at most $2^s$, by induction in topological order.
+Even with shared subexpressions, a separator thus needs at least
+$\log_2 D_k$ multiplication gates. Repeated squaring gives an upper
+bound of $2\log_2 D_k$ such gates, using addition for doubling.
+These conclusions concern explicitly specified output languages.
+They give no running-time lower bound for deciding existence alone
+or for representations with other primitive operations.
+
+\section{Conclusions and open questions}\label{conclusion}
+A finite sign partition certifies separation. In the opposite direction,
+two synchronized arcs witness the failure of every finite partition.
+One sample, its rational ideal and the first-order condition
+\eqref{horn} turn this geometric obstruction into a finite certificate.
+The arithmetic core of the argument is the passage from a bound on
+\emph{one} linear relation to generators of \emph{all} polynomial
+relations of a definable tuple. Theorem~\ref{equiv} explains why
+algebraic dependence also occurs in the converse direction, even for
+a pair of disjoint curves.
+
+Two quantitative questions remain. First, can one bound the size of a
+negative certificate directly from the input syntax? Theorem~\ref{tower}
+gives a nonelementary degree obstruction for positive answers, while
+the complexity of deciding existence alone remains open. Second,
+which regular systems admit short-relation estimates comparable to
+Proposition~\ref{graph}? Extending the argument by orders of zeros
+and poles beyond rational graphs could provide a direct bound in
+cases where the general proof uses both transverse height and
+effective point counting.
+
+\clearpage
+\section*{Acknowledgments}
+We thank OpenAI's ChatGPT for its assistance with the proofs.
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{99}\small\markboth{References}{References}
+\bibitem{sc} OpenAI, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel}{\emph{Schanuel's conjecture}}, Lean development, family 382,
+commit \texttt{0a7d702ba75d} (2026).
+\bibitem{verify} A.~Sutherland,
+\href{https://math.mit.edu/~drew/schanuel/}{\emph{Schanuel's conjecture, verification status}},
+MIT, 19 December 2026. See the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{statement and scope of family 382}.
+\bibitem{mw} A.~Macintyre and A.~J.~Wilkie,
+\emph{On the decidability of the real exponential field},
+Kreiseliana, A K Peters (1996), 441--467.
+\bibitem{bg} A.~Berarducci and F.~Gallinaro,
+\href{https://arxiv.org/abs/2603.08365}{\emph{On the elementary theory of the real exponential field}},
+arXiv:2603.08365, Definition 4.5 and Theorem 14.4.
+\bibitem{wilkie} A.~J.~Wilkie, \emph{Model completeness results for expansions
+of the ordered field of real numbers by restricted Pfaffian functions and the
+exponential function}, J. Amer. Math. Soc. 9 (1996), 1051--1094.
+\bibitem{dmm} L.~van den Dries, A.~Macintyre and D.~Marker,
+\emph{The elementary theory of restricted analytic fields with exponentiation},
+Ann. of Math. 140 (1994), 183--205.
+\bibitem{craig} W.~Craig, \emph{Three uses of the Herbrand--Gentzen
+theorem in relating model theory and proof theory},
+J. Symbolic Logic 22 (1957), 269--285.
+\bibitem{jung} J.~C.~Jung and F.~Wolter,
+\href{https://arxiv.org/abs/2007.01597}{\emph{Living without Beth and Craig:
+definitions and interpolants in the guarded and two-variable fragments}},
+arXiv:2007.01597.
+\bibitem{kurucz} A.~Kurucz, F.~Wolter and M.~Zakharyaschev,
+\href{https://arxiv.org/abs/2303.04598}{\emph{Deciding the existence of
+interpolants and definitions in first-order modal logic}},
+Log. Methods Comput. Sci. 21(4) (2025), article 6.
+\bibitem{kuijer} L.~Kuijer, T.~Tan, F.~Wolter and M.~Zakharyaschev,
+\href{https://arxiv.org/abs/2504.20491}{\emph{Separation and definability
+in fragments of two-variable first-order logic with counting}}, arXiv:2504.20491.
+\bibitem{gz} S.~Gao and D.~Zufferey,
+\href{https://doi.org/10.1007/978-3-662-49674-9_41}{\emph{Interpolants in nonlinear theories over the reals}},
+TACAS 2016, LNCS 9636, 625--641.
+\bibitem{wu} H.~Wu, J.~Wang, B.~Xia, X.~Li, N.~Zhan and T.~Gan,
+\href{https://doi.org/10.1007/978-3-031-71162-6_5}{\emph{Nonlinear Craig interpolant generation over unbounded domains by separating semialgebraic sets}},
+FM 2024, LNCS 14933, 92--110. \href{https://arxiv.org/abs/2407.00625}{arXiv:2407.00625}.
+\bibitem{gab} A.~M.~Gabrielov,
+\href{https://www.mathnet.ru/eng/mmj291}{\emph{Counterexamples to quantifier elimination for fewnomial and exponential expressions}},
+Mosc. Math. J. 7 (2007), 453--460.
+\bibitem{cav} B.~F.~Caviness, \emph{On canonical forms and simplification},
+J. ACM 17 (1970), 385--396.
+\bibitem{ric95} D.~Richardson,
+\href{https://doi.org/10.1145/220346.220360}{\emph{A simplified
+method of recognizing zero among elementary constants}},
+ISSAC 1995, ACM, 104--109.
+\bibitem{ric97} D.~Richardson,
+\href{https://www.sciencedirect.com/science/article/pii/S0747717197901577}{\emph{How to recognize zero}},
+J. Symbolic Comput. 24 (1997), 627--645.
+\bibitem{pslq} H.~R.~P.~Ferguson, D.~H.~Bailey and S.~Arno,
+\emph{Analysis of PSLQ, an integer relation finding algorithm},
+Math. Comp. 68 (1999), 351--369.
+\bibitem{calcium} F.~Johansson,
+\href{https://arxiv.org/abs/2011.01728}{\emph{Calcium: computing in exact real and complex fields}},
+arXiv:2011.01728.
+\bibitem{khov} A.~G.~Khovanskii, \emph{Fewnomials},
+Translations of Mathematical Monographs 88, AMS, 1991.
+\bibitem{kirby} J.~Kirby,
+\href{https://doi.org/10.1112/blms/bdq044}{\emph{Exponential
+algebraicity in exponential fields}}, Bull. Lond. Math. Soc. 42 (2010),
+\href{https://arxiv.org/abs/0810.4285}{arXiv:0810.4285}.
+\bibitem{jw} G.~O.~Jones and A.~J.~Wilkie,
+\href{https://arxiv.org/abs/math/0701523}{\emph{Locally polynomially bounded structures}},
+arXiv:math/0701523, Theorem 3.2.
+\bibitem{bmz} E.~Bombieri, D.~Masser and U.~Zannier,
+\href{https://doi.org/10.1093/imrn/rnm057}{\emph{Anomalous subvarieties:
+structure theorems and applications}}, Int. Math. Res. Not. (2007), rnm057.
+\bibitem{hab} P.~Habegger,
+\href{https://arxiv.org/abs/1201.3255}{\emph{Effective height upper
+bounds on algebraic tori}}, arXiv:1201.3255.
+\bibitem{pw} J.~Pila and A.~J.~Wilkie,
+\emph{The rational points of a definable set},
+Duke Math. J. 133 (2006), 591--616.
+\bibitem{hp} P.~Habegger and J.~Pila,
+\href{https://arxiv.org/abs/1409.0771}{\emph{O-minimality and certain atypical intersections}},
+arXiv:1409.0771.
+\bibitem{bv} G.~Binyamini and N.~Vorobjov,
+\href{https://arxiv.org/abs/2004.06411}{\emph{Effective cylindrical cell
+decompositions for restricted sub-Pfaffian sets}}, arXiv:2004.06411.
+\bibitem{bjst} G.~Binyamini, G.~O.~Jones, H.~Schmidt and M.~E.~M.~Thomas,
+\href{https://arxiv.org/abs/2301.09883}{\emph{An effective Pila--Wilkie theorem
+for sets definable using Pfaffian functions, with some diophantine applications}},
+arXiv:2301.09883, Theorems 2.3, 2.5 and 4.5.
+\bibitem{vl} A.~J.~van der Poorten and J.~H.~Loxton,
+\emph{Multiplicative relations in number fields},
+Bull. Austral. Math. Soc. 16 (1977), 83--98. Corrigendum and addendum,
+ibid. 17 (1977), 151--155.
+\bibitem{matsumura} H.~Matsumura, \emph{Commutative Ring Theory},
+Cambridge Studies in Advanced Mathematics 8, Cambridge University Press, 1986.
+\bibitem{kuhl} F.-V.~Kuhlmann,
+\href{https://www.fvkuhlmann.de/bookch10.pdf}{\emph{Valuation theory}}, Chapter 10.
+\bibitem{vde} L.~van den Dries and P.~Ehrlich,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/89226}{\emph{Fields of surreal numbers and exponentiation}},
+Fund. Math. 167 (2001), Theorem 2.1.
+\bibitem{tame} L.~van den Dries, \emph{Tame Topology and o-Minimal Structures},
+London Mathematical Society Lecture Note Series 248, Cambridge University Press, 1998.
+\bibitem{bm} A.~Berarducci and V.~Mantova,
+\href{https://arxiv.org/abs/1503.00315}{\emph{Surreal numbers, derivations and transseries}},
+arXiv:1503.00315, Section 3.
+\bibitem{cox} D.~Cox, J.~Little and D.~O'Shea,
+\emph{Ideals, Varieties, and Algorithms}, 4th ed., Springer, 2015.
+\bibitem{bpr} S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{bgheight} E.~Bombieri and W.~Gubler,
+\emph{Heights in Diophantine Geometry}, Cambridge University Press, 2006.
+\bibitem{hartshorne} R.~Hartshorne, \emph{Algebraic Geometry},
+Graduate Texts in Mathematics 52, Springer, 1977.
+\bibitem{fibers} The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/02FZ}{Tag 02FZ} and
+\href{https://stacks.math.columbia.edu/tag/05F7}{Tag 05F7}.
+\end{thebibliography}
+\end{document}
