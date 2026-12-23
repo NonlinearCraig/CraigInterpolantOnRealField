@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the preprint using the reference below."
-title: "Flat Craig Interpolation and Polynomial Relations over the Real Exponential Field"
+title: "On the Decidability of Craig Interpolation over the Real Exponential Field"
 authors:
   - family-names: Zhao
     given-names: Yuxiang
@@ -20,9 +20,11 @@ keywords:
   - algebraic dependence
   - definability
   - decidability
+  - undecidability
+  - exponential depth
 preferred-citation:
   type: unpublished
-  title: "Flat Craig Interpolation and Polynomial Relations over the Real Exponential Field"
+  title: "On the Decidability of Craig Interpolation over the Real Exponential Field"
   authors:
     - family-names: Zhao
       given-names: Yuxiang
@@ -37,4 +39,4 @@ preferred-citation:
       given-names: Hao
       affiliation: School of Computer Science, Wuhan University, Wuhan, China
   year: 2026
-  notes: "Preprint, 23 December 2026."
+  notes: "Preprint, 24 December 2026."

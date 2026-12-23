@@ -10,10 +10,10 @@
 \definecolor{rulegray}{HTML}{A3B5BD}
 \usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
  bookmarksnumbered=true,pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan, Hao Huang},
- pdftitle={Flat Craig Interpolation and Polynomial Relations over the Real Exponential Field},
- pdfsubject={Decision problems in logic, real exponential arithmetic and definability}]{hyperref}
+ pdftitle={On the Decidability of Craig Interpolation over the Real Exponential Field},
+ pdfsubject={Deciding rational flat Craig interpolation over the real exponential field}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{ink}Rational flat Craig interpolation}
+\fancyhead[L]{\sffamily\small\color{ink}Craig interpolation over the reals}
 \fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
@@ -31,6 +31,7 @@
 \newtheoremstyle{named}{8pt plus 1pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
 \theoremstyle{named}
 \newtheorem{theorem}{Theorem}
+\newtheorem{flatcor}{Corollary}[theorem]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -62,15 +63,17 @@
 \newcommand{\FO}{\mathsf{FO}}
 \newcommand{\PI}{\mathsf{PI}}
 \newcommand{\AD}{\mathsf{AD}}
+\newcommand{\termring}{\mathcal T}
+\newcommand{\nested}{\mathcal L_{\exp}}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\sffamily\small\color{teal}\textbf{PREPRINT}\hfill 23 December 2026\par}
+\noindent{\sffamily\small\color{teal}\textbf{PREPRINT}\hfill 24 December 2026\par}
 \vspace{2pt}
 \noindent{\color{teal}\rule{\linewidth}{.9pt}}\par
 \vspace{5pt}
 {\noindent\color{ink}\fontsize{22}{25}\selectfont\bfseries
-Flat Craig Interpolation and Polynomial\\
-Relations over the Real Exponential Field\par}
+On the Decidability of Craig Interpolation\\
+over the Real Exponential Field\par}
 \vspace{8pt}
 \begingroup
 \noindent{\large\bfseries
@@ -92,42 +95,49 @@ Hao Huang\textsuperscript{1}\par}
 \vspace{10pt}
 \begingroup\small
 \noindent\textbf{Abstract.}
-Given two first-order formulas over the real exponential field,
-can their projections be separated by a Boolean combination of
-rational polynomial sign conditions on the shared coordinates,
-their exponentials and $\e$? We decide this question for formulas
-without extra real parameters and with arbitrarily many shared and
-private variables. For disjoint projections the procedure constructs
-a separator or gives a finite certificate of nonseparation.
-We characterize nonseparation by two definable arcs that agree
-eventually on each sign test. A single sample preserving the polynomial
-identities of one arc suffices for the certificate.
-Our second result computes generators for the entire rational vanishing
-ideal of a tuple given by a singleton formula. The key arithmetic step
-bounds the size of one nonzero integer relation at a regular exponential
-zero whenever such a relation exists. Both results use the real
-Schanuel inequality. Conversely, algebraic dependence over $\Q(\e)$
-reduces to separation of two explicit disjoint curves.
-Even with two shared variables, the minimum degree of a separator
-can grow as a tower of twos of unbounded height.
+We give a complete decision procedure for the existence of
+quantifier-free Craig interpolants in the rational flat language over
+the real exponential field. Such interpolants are Boolean combinations
+of rational polynomial sign conditions on the shared variables and the
+exponentials of rational affine forms in those variables. The two
+first-order inputs may contain quantifiers, nested exponentials and
+arbitrarily many shared and private variables, with no extra real
+parameters. For disjoint projections the procedure constructs an
+interpolant or gives a finite certificate that none exists in this language.
+\par
+We characterize nonseparation by synchronized arcs and show that a
+single sample suffices to certify it. To check such certificates we
+give an algorithm that computes generators of the full rational
+vanishing ideal of any tuple definable without parameters. The key
+step gives an effective bound on the size of one nonzero integer
+relation at a regular exponential zero whenever such a relation exists.
+Our decision algorithms use the real Schanuel inequality.
+\par
+The procedure extends to rational polynomial arguments of any
+prescribed maximum degree. With one shared variable we also decide
+existence under arbitrary finite nesting and compute the minimum
+exponential depth whenever an interpolant exists. Finally, without a degree bound
+on the arguments, existence is undecidable in general even for a
+single layer of exponentials. This last result is unconditional.
 \par\medskip
 \noindent\textbf{Keywords.} Craig interpolation, real exponentiation,
 algebraic dependence, effective bounds, definability.
 \par\endgroup
 
-\section{The separation problem}\label{intro}
-Checking a proposed Craig interpolant over a decidable theory takes
-two implication tests. Deciding whether an interpolant exists in a
-specified language poses a further problem. A search through formulas
-of increasing size will find any separator that exists. How can it
-certify that every formula in the language fails? We answer this
-question for rational flat formulas over the real exponential field.
+\section{Introduction}\label{intro}
+If $A(x,u)$ and $B(x,v)$ have no common solution, $\exists u\,A(x,u)$
+is a Craig interpolant. Does a quantifier-free interpolant exist in a
+given language? Checking a candidate $I(x)$ takes two validity tests,
+$A\Rightarrow I$ and $B\Rightarrow\neg I$. With a first-order decision
+procedure, enumeration therefore finds a separator whenever one exists.
+How can we certify that every candidate fails? We answer this question
+for rational flat formulas over the real exponential field.
 
-Let $\re=(\R,0,1,+,-,\cdot,<,\exp)$. Consider first-order formulas
-$A(x,u)$ and $B(x,v)$ in $\re$ with rational constants and no additional
-parameters. The shared tuple $x$ and the two private tuples $u,v$ are
-pairwise disjoint. Quantifiers, nonlinear arguments and nested
-exponentials are allowed. Write
+Our inputs $A(x,u),B(x,v)$ are first-order formulas over
+$\re=(\R,0,1,+,-,\cdot,<,\exp)$ with rational constants and no other
+parameters. The shared tuple $x$ and private tuples $u,v$ are pairwise
+disjoint. The inputs may contain quantifiers, nonlinear arguments and
+nested exponentials. Write
 \[
  P=\{x:\exists u\,A(x,u)\},\qquad
  Q=\{x:\exists v\,B(x,v)\},\qquad
@@ -146,8 +156,8 @@ Clear the positive denominators and eliminate these auxiliary roots
 by real closed field quantifier elimination. Conversely, the coordinates
 of $L$ use only constant and coordinate exponents.
 
-Our two main results use the real Schanuel inequality
-\eqref{SC}. Section~\ref{logic} specifies its role in each proof.
+Section~\ref{logic} details the use of the real Schanuel inequality
+\eqref{SC} in our decision procedures.
 
 \Needspace{10\baselineskip}
 \begin{theorem}[Flat interpolation]\label{main}
@@ -162,12 +172,10 @@ such $I$ exists.
 \end{itemize}
 \end{theorem}
 
-\subsection{Two examples and the point ideal problem}
-For disjoint projections the unrestricted first-order formula
-$\exists u\,A(x,u)$ separates. In a flat interpolant every private
-variable must disappear, even if it simply names an argument of an
-exponential. The effect of that restriction already appears in the
-following two pairs of quantifier-free inputs.
+\subsection{Private witnesses and the point ideal problem}
+A private variable may name an expression that a flat interpolant
+cannot use. The following examples show why even disjoint projections
+of quantifier-free inputs require a test for nonseparation.
 
 \lead{Eliminating a private witness.}
 With shared $(x,y)$, consider $u=\exp x,\ y<u$ and
@@ -253,6 +261,84 @@ contains $P$ and misses $Q$. Here a cell means a sign class and need
 not be connected. The challenge is to show that step~\textsc{b} succeeds
 on every disjoint pair for which no such prefix exists.
 
+Theorem~\ref{arc} turns the failure of all finite partitions into
+a single pair of definable arcs, one in each projection. For each
+rational polynomial the signs on their lifts eventually agree.
+The threshold may depend on the polynomial, but one threshold
+suffices for the finitely many tests in any proposed interpolant.
+Proposition~\ref{negative} replaces the arcs by a finite certificate.
+The ideal of one sample records exact cancellations, and a single
+first-order sentence checks that both sides can realize the required
+approximations at every precision.
+
+\subsection{Extensions of the flat decision procedure}\label{languages}
+Since Theorem~\ref{main} holds uniformly in the number of shared variables,
+we can add coordinates for monomials and thereby allow polynomial
+arguments of any prescribed maximum degree.
+
+In the larger language $\nested$, terms start with rational constants
+and shared variables and use $+,-,\cdot,\exp$. Formulas are finite Boolean
+combinations of sign tests on terms. There is no division by a variable,
+logarithm or quantification in the output. Depth counts the maximum number
+of exponentials along a path in a term. Write $\mathcal L_{\le h}$ for the
+fragment of depth at most $h$. Thus
+\[
+  \mathcal L_{\rm flat}\ \subseteq\ \mathcal L_{\le 1}
+  \ \subseteq\ \nested=\bigcup_{h\ge 0}\mathcal L_{\le h}.
+\]
+For $d\ge1$ let $\mathcal P_d$ denote the depth-at-most-one language
+in which every argument of $\exp$ is a polynomial in $\Q[x]$ of total
+degree at most $d$. The discussion of $L(x)$ gives
+$\mathcal P_1=\mathcal L_{\rm flat}$ up to effective equivalence, and
+$\mathcal L_{\le1}=\bigcup_{d\ge1}\mathcal P_d$. All these languages
+allow arbitrary degrees outside exponentials, arbitrarily many
+exponentials and arbitrary finite Boolean combinations.
+
+\begin{flatcor}[A given degree bound]\label{bounded-degree}
+There is one algorithm which, given $A,B$ and $d\ge1$, decides
+interpolant existence in $\mathcal P_d$ in any dimension and constructs
+an interpolant whenever one exists.
+\end{flatcor}
+\begin{proof}
+Introduce a shared coordinate $z_\alpha$ for each monomial
+$x^\alpha$ with $2\le|\alpha|\le d$. Conjoin the same graph equations
+$z_\alpha=x^\alpha$ to both inputs. Projection onto $x$ bijects each
+lifted set with its original set, preserving intersection. Every
+argument of degree at most $d$ becomes affine in $(x,z)$, so a
+$\mathcal P_d$ separator gives a flat separator on the graph. Conversely,
+in any flat separator of the lifted sets substitute $x^\alpha$ for
+$z_\alpha$. Every exponential argument now has degree at most $d$,
+and the two implications hold on the original projections. Apply
+Theorem~\ref{main} to the lifted inputs.
+\end{proof}
+
+The enlarged tuple has $\binom{n+d}{d}-1$ coordinates. The same
+algorithm handles all $d$, even though the dimension of the lifted
+problem grows with $d$.
+
+\lead{An example with a quadratic argument.}
+Take the graphs $y=\exp(x^2)$ and $y=2\exp(x^2)$ for $x>1$.
+The depth-one test $2y<3\exp(x^2)$ separates them. To see why no flat
+formula does, write a flat test as a polynomial in $y,\exp y$ whose
+coefficients are finite sums of $p(x)\exp(ax)$ with $p\in\Q(\e)[x]$.
+After collecting equal $a$, each nonzero coefficient has a fixed
+eventual sign and its absolute value lies between $\exp(-Cx)$ and
+$\exp(Cx)$ for some $C>0$. Order the remaining monomials first by the
+power of $\exp y$, then by the power of $y$. The largest dominates on
+both graphs, with the same sign. If no monomial remains, the test
+vanishes on both. A finite formula therefore agrees on the two graphs
+for all sufficiently large $x$.
+Adjoining the shared coordinate $z=x^2$ to both inputs turns the
+separating comparison into the flat test $2y<3\exp z$.
+
+\lead{Nested terms and unrestricted degree.}
+With one shared variable, Theorem~\ref{dimensions} decides existence
+in $\nested$ and computes the minimum depth on positive instances.
+In general, removing the degree bound makes existence undecidable
+even at depth one. The reduction uses seven shared variables, works
+also for $\nested$ and rules out a computable degree bound on all
+positive depth-one instances (Corollary~\ref{no-degree}).
+
 \subsection{How the proof fits together}
 \noindent
 The following dependencies separate the construction of a negative
@@ -272,7 +358,9 @@ Theorem~\ref{short} & A bound for one nonzero relation, using transverse height 
 Theorem~\ref{ideal} & A terminating construction of $\PI$, completing Algorithm~1.\\
 Corollary~\ref{definable} & Flat definability by separation from a complement.\\
 Theorem~\ref{equiv} & An explicit many-one reduction from algebraic dependence to separation.\\
-Theorem~\ref{tower} & An exact nonelementary lower bound on the degree of flat tests.\\
+Theorem~\ref{tower} & An exact nonelementary lower bound on the degree of flat tests in the lifted coordinates.\\
+Theorem~\ref{dimensions} & A minimum-depth algorithm on the line and a reduction from halting in seven shared variables.\\
+Corollary~\ref{no-degree} & A linear test on the reduction family at each given degree, with no computable stopping degree.\\
 \bottomrule
 \end{tabularx}\par\endgroup
 
@@ -320,6 +408,10 @@ two-curve many-one reduction and the degree lower bound are independent
 of both $\RealSC$ and $\FO$. The decidability conclusions use the preceding
 algorithms. Recovering an ideal from dependence queries uses $\FO$ and the
 module of K\"ahler differentials in characteristic zero.
+\item \emph{Nested interpolation.} The one-variable algorithm uses
+\eqref{SC}, $\FO$ and Theorem~\ref{ideal}. The seven-variable reduction
+in Section~\ref{seven} uses none of these. It applies even when
+disjointness is promised in advance.
 \end{itemize}
 
 \subsection{Related work}\label{literature}
@@ -2708,7 +2800,7 @@ The number $\e$ is transcendental over $\Q$ and algebraic over $\Q(\e)$.
 Dropping $\e$ from the base field in Theorem~\ref{equiv} would therefore
 give a false equivalence.
 
-\section{An exact degree lower bound}\label{complexity}
+\section{An exact lower bound on outer degree}\label{complexity}
 We measure the degree of a flat formula in two shared variables
 $(t,x)$ by the maximum total degree of its atomic polynomials in the
 five formal variables
@@ -2718,11 +2810,12 @@ five formal variables
 An atom is a sign condition on a polynomial over $\Q$. A constant
 formula has degree zero. We minimize over arbitrary finite Boolean
 combinations, allowing any number of atoms and any rational coefficient
-heights. This convention measures degree in the polynomial language
-of Section~\ref{intro}. We discuss the effect of allowing arbitrary
+heights. This is the degree of the \emph{outer} polynomial in $L(t,x)$.
+Corollary~\ref{bounded-degree} bounds the degrees \emph{inside}
+exponentials and leaves this outer degree free. We discuss the effect of allowing arbitrary
 rational affine exponents directly after the proof.
 
-\begin{theorem}[Two shared variables suffice]\label{tower}
+\begin{theorem}[Outer degree in two shared variables]\label{tower}
 Let $D_0=2$ and $D_{k+1}=2^{D_k}$. For each $k\ge0$ there are two
 disjoint projections of quantifier-free inputs, given by $O(k+1)$
 bounded-size constraints, for which the minimum degree of a rational
@@ -2805,33 +2898,888 @@ These conclusions concern explicitly specified output languages.
 They give no running-time lower bound for deciding existence alone
 or for representations with other primitive operations.
 
+\section{Nested interpolation and dimension}\label{nested-dim}
+We now allow all the terms of Section~\ref{languages}. For disjoint
+projections let $\operatorname{Sep}_h(P,Q)$ mean that some formula of
+$\mathcal L_{\le h}$ contains $P$ and misses $Q$. The unrestricted
+question in this language is
+\begin{equation}\label{depth-question}
+       \operatorname{Sep}_{\exp}(P,Q)
+       \quad\Longleftrightarrow\quad
+       \exists h\in\mathbb N\ \operatorname{Sep}_h(P,Q).
+\end{equation}
+Every candidate is a finite formula. Its depth and length may depend on
+the input. The decision problem asks for one algorithm that halts with
+the correct answer on every input. Checking a specified formula amounts
+to two first-order tests, regardless of its depth.
+
+\Needspace{13\baselineskip}
+\begin{theorem}[One and seven shared variables]\label{dimensions}
+Keep the input convention of Theorem~\ref{main}. Dimension counts only
+shared real variables.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In dimension one, using \eqref{SC}, one can decide
+\eqref{depth-question} and, on every positive instance, construct an
+interpolant of minimum exponential depth. The private tuples are
+arbitrary and the projections may be unbounded.
+\item In general, \eqref{depth-question} is undecidable. This holds
+in every fixed dimension $n\ge7$, even for disjoint unbounded projections.
+Each input can be a conjunction of rational polynomial equations and
+strict inequalities with one further equation using the exponential of
+its sole private variable. The same undecidability holds for
+$\operatorname{Sep}_h$ for every fixed $h\ge1$, including the
+depth-one language $\bigcup_{d\ge1}\mathcal P_d$.
+\end{enumerate}
+\end{theorem}
+
+Part~(ii) is independent of \eqref{SC}. The reduction gives an upper
+bound on the least dimension of undecidability. Determining the exact
+minimum is a separate question. We first prove part~(i).
+Section~\ref{seven} proves part~(ii).
+
+\subsection{The local test on the line}\label{local-line}
+Let $\termring_j$ be the ring of unary terms of depth at most $j$,
+viewed as real functions. They are analytic, and differentiation
+preserves $\termring_j$ by the product and chain rules. For $c\in\R$ put
+\[
+ \ell(c)=\min\{j:\ \exists H\in\termring_j,\ H(c)=0,\ H\not\equiv0\},
+ \qquad \min\varnothing=\infty .
+\]
+After the intersection test, form $C=\ol P\cap\ol Q$ in the real line.
+By o-minimality, disjoint definable subsets of the line are finite
+unions of points and intervals with only finitely many common closure
+points. One can compute $|C|$ with $\FO$ by trying successive
+cardinalities and define each point by its position in increasing order.
+We claim that the minimum depth, with value $\infty$ for an inseparable
+pair, is
+\begin{equation}\label{local-depth}
+                  \max_{c\in C}\ell(c),\qquad \max\varnothing=0.
+\end{equation}
+
+Indeed, if $j<\ell(c)$, every depth-$j$ test either vanishes identically
+or has constant nonzero sign in a neighborhood of $c$. A finite formula
+is then constant on a neighborhood meeting both projections. Conversely,
+let $H$ witness $\ell(c)<\infty$. If its zero has order $m$, the term
+$G=H^{(m-1)}$ has a simple zero there. On a small interval with rational
+endpoints the signs of $G$ distinguish the two open sides and the point
+itself. Shrink the interval so that membership in each projection is
+constant on each of the three pieces. All these tests and the search
+for $m$ use $\FO$. Choose disjoint intervals for the finitely many
+points of $C$ and take the pieces belonging to $P$. Outside these
+intervals the remaining closures are disjoint. Finitely many rational
+cuts suffice between their successive components, including on the two
+unbounded ends. This proves \eqref{local-depth} and constructs the formula
+once the local tests are available.
+
+\subsection{A finite calculation at a definable point}\label{finite-point}
+The issue is how to stop if no nontrivial term of any depth vanishes at
+$c$. We give the finite calculation, including the treatment of rational
+powers of exponentials.
+
+\begin{lemma}[Finite tests at every depth]\label{finite-tests}
+Given a parameter-free definition of a real number $c$, one can compute
+$s\ge0$ and finite sets $E_j\subset\termring_j$ for $0\le j\le s$.
+Every member vanishes at $c$. For $j\ge0$ and $z\in\R$, one has
+\[
+  \bigl(\forall H\in E_{\min(j,s)}\ H(z)=0\bigr)
+  \quad\Longleftrightarrow\quad
+  \bigl(\forall H\in\termring_j\ (H(c)=0\Rightarrow H(z)=0)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Use the regular representation of Section~\ref{arith} for $(1,c)$.
+Let $V$ be the rational span of all its ordinary coordinates, with
+basis $a=(a_1,\ldots,a_r)$. Write $b_i=\exp a_i$,
+$K=\Q(a,b)$ and $K^+=K(\exp V)$. Theorem~\ref{ideal} computes the
+linear relations needed to choose the basis. A rational change of basis
+introduces at most algebraic extensions among the exponentials.
+Thus $K^+/K$ is algebraic and \eqref{eqrank} gives $\tr K=r$.
+By \eqref{SC}, adjoining $m$ elements rationally independent modulo $V$
+together with their exponentials increases transcendence degree over
+$K^+$ by at least $m$.
+
+\lead{Bounding denominators.}
+We first compute an integer $N>0$ such that
+\begin{equation}\label{root-bound}
+      q\in\Q^r,\quad b^q\in K \quad\Longrightarrow\quad Nq\in\Z^r .
+\end{equation}
+Rational powers of positive numbers always denote positive roots.
+On the rational Zariski closure of $(a,b)$, choose finitely many smooth
+real algebraic points $p$ with positive last coordinates $Y(p)$ such
+that no nonzero integer row $m$ satisfies $Y(p)^m=1$ at all of them.
+To find the points, start with the full rational row space. For a
+nonzero integer row in the current space, $b^m\ne1$ by independence.
+The generic point $(a,b)$ is smooth in characteristic zero, so real
+closed field transfer supplies a smooth algebraic point violating
+the same equation. Intersect the current space with the rational
+relations on $(\log Y_i(p))_i$, computable by Theorem~\ref{ideal}
+since these logarithms are individually definable. The dimension
+strictly decreases, so the process stops.
+
+Reduce $q$ modulo $\Z^r$ into $[0,1)^r$. If $f=b^q\in K$, a positive
+power of this rational function is a Laurent monomial in $Y$.
+At each chosen closed point this monomial is a unit. The local ring
+is regular, hence integrally closed, so both $f$ and $1/f$ belong to
+it. The value $f(p)$ belongs to the fixed residue number field and has
+absolute logarithmic height at most $\sum_i h(Y_i(p))$. This bounds
+the number of possible values effectively. For degree at most $D$
+and height at most $H$, the primitive minimal polynomial has coefficients
+bounded by $2^D\exp(DH)$ by the product formula for height
+\cite{bgheight}. One can count polynomials and roots using any larger
+integer bound. Equal tuples of values for two vectors $q,q'$ would,
+after clearing denominators, give a common multiplicative relation
+from $q-q'$. Hence the subgroup of admissible classes modulo $\Z^r$
+has effectively bounded order. The factorial of an upper bound works
+in \eqref{root-bound}.
+
+\lead{Computing the accessible directions.}
+For $D\subseteq V$ a rational subspace, set
+\[
+ B(D)=\Q[c,\exp D],\quad
+ D_0=0,\qquad D_{j+1}=V\cap B(D_j),\qquad B_j=B(D_j).
+\]
+The sequence increases. Stop at the first $s$ with $D_s=D_{s+1}$,
+so $s\le r$. For $D$ take a lattice basis $d_i=m_i a$ corresponding
+to the integer rows in $\{m\in\Q^r:ma\in D\}$. Use a basis of the
+whole lattice in this subspace. As $D$ grows, this basis can be
+extended since each earlier lattice is saturated in the next.
+We claim
+\begin{equation}\label{finite-roots}
+  V\cap B(D)=V\cap B^0(D),\qquad
+  B^0(D)=\Q[c,\exp(\pm d_i/N):1\le i\le\dim D].
+\end{equation}
+
+For a positive root monomial $u=b^q$, all conjugates over $K$ are $u$
+times roots of unity. If its degree is $l$, the constant coefficient
+of its minimal polynomial gives $u^l\in K$, since a real root of unity
+is $\pm1$. The minimal polynomial is therefore $T^l-u^l$.
+In a common finite extension the normalized trace to $K$ kills each
+such monomial outside $K$ and fixes those in $K$. Apply this trace to
+an expression in $B(D)$ with value in $V\subseteq K$, expanded with
+coefficients in $\Q[c]$. Every surviving monomial belongs to $B^0(D)$
+by \eqref{root-bound} and the lattice basis property. This proves
+\eqref{finite-roots}.
+
+Compute the joint ideal of $(a,c,\exp(\pm d_i/N))$ by
+Theorem~\ref{ideal}. Use a Gr\"obner basis with the $a$ block above
+the other coordinates. A rational combination of the $a_i$ lies in
+$B^0(D)$ exactly when its normal form has no monomial involving that
+block. This is a rational linear system on the coefficients of the
+combination. Its normal form also gives a representing polynomial.
+Thus each new basis direction of $D_{j+1}$ has a saved representation
+by a term of depth at most $j$, involving only directions already in
+$D_j$.
+
+\lead{Why no higher depth can escape the calculation.}
+Put $A_j=\{H(c):H\in\termring_j\}$. Then $A_0=\Q[c]$ and
+$A_{j+1}=A_j[\exp A_j]$. We show inductively that
+\begin{equation}\label{free-directions}
+ A_j\cap K^+=B_j,\qquad A_j=D_{j+1}\oplus U_j,\qquad
+ A_{j+1}=B_{j+1}[\exp U_j],
+\end{equation}
+where the middle equality is a rational vector space decomposition
+with $U_{j-1}\subseteq U_j$, starting with $U_{-1}=0$. In the last
+ring the exponentials of distinct elements of $U_j$ are linearly
+independent over $K^+$.
+
+The first equality holds for $j=0$. Given it for $j$, we have
+$A_j\cap V=D_{j+1}$ and can extend the previous complementary basis
+to obtain $U_j$. Since $A_j$ is generated by $c$ and the exponentials
+from earlier stages, the last equality follows by splitting each
+exponent into its two summands. For independence take any finite set
+of complementary basis vectors. Enlarge it by the earlier basis
+vectors used in their representations, recursively. This terminates
+because the stage of first appearance decreases. The resulting $m$
+vectors are independent modulo $V$. Each belongs to the field generated
+over $K^+$ by rational powers of the exponentials of earlier vectors.
+Thus the transcendence degree increase of at least $m$ must come
+entirely from their $m$ exponentials. These are algebraically independent.
+Taking a common root preserves that independence and proves the
+linear independence of distinct Laurent monomials with rational
+exponents. Only the coefficient of the unit monomial can therefore
+survive in $A_{j+1}\cap K^+$, giving $B_{j+1}$ and closing the induction.
+
+\lead{The finite list and its evaluation.}
+For $0\le j\le s$, compute generators of the rational ideal of
+$(c,\exp(\pm d_i/N))$ for the adapted basis of $D_j$. Replacing $c$
+by the variable and each $d_i$ by its saved term gives $E_j$. These
+terms have depth at most $j$. Suppose $z$ satisfies this list.
+Substitution defines a homomorphism $B^0(D_j)\to\R$. It extends to
+$B_j$ by sending the exponential of a rational combination of the
+$d_i$ to the exponential of the same combination of their saved values
+at $z$. Indeed, in any relation group its monomials according to
+whether their quotient lies in $K^\times$. Divide by a representative
+of one group and take the normalized trace. Exactly that group survives,
+and each quotient in it belongs to $B^0(D_j)$ by \eqref{root-bound}.
+The divided relation thus holds at $z$. Multiplying back and treating
+all groups proves the assertion. In the order in which directions were
+saved, each $d_i$ also maps to the value of its representing term,
+since that term uses only earlier directions.
+
+For $l=0,\ldots,j-1$, extend evaluation from $A_l$ to
+$A_{l+1}=B_{l+1}[\exp U_l]$ by using the prescribed evaluation on
+$B_{l+1}$ and sending $\exp u$ to $\exp(\phi_l(u))$ for $u\in U_l$,
+where $\phi_l$ evaluates $A_l$. This respects multiplication by
+additivity, is well defined by \eqref{free-directions}, and agrees
+with earlier choices by nesting of the complements. Hence every term
+value at $c$ maps to its actual value at $z$. For $j=s$ we can continue
+indefinitely because the $B_l$ stabilize. The reverse implication
+follows since the listed tests themselves vanish at $c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dimensions}\textup{(i)}]
+For each $c\in C$ use $\FO$ to test the members of $E_0,\ldots,E_s$
+for being identically zero. The first list with a nonidentically
+zero member gives $\ell(c)$. If all lists fail, the lemma applied to
+every real $z$ gives $\ell(c)=\infty$. Now apply \eqref{local-depth}
+and the construction in Section~\ref{local-line}. In particular, the
+answer for the full depth-one language is positive exactly when the
+minimum depth is at most one. In that case successive applications of
+Corollary~\ref{bounded-degree} also find the least admissible $d\ge1$.
+\end{proof}
+
+\lead{A cut of minimum depth two.}
+For $c=\log\log 2$, put $u=\log 2$. The cut $x\le c$ against $x>c$
+is expressed by $\exp(\exp x)\le2$. To verify minimality, \eqref{SC}
+first gives algebraic independence of $\e,u$ from the rational
+independence of $1,u$. An integer relation on $1,u,c$ would
+exponentiate to $\e^m2^n u^p=1$, forcing $m=n=p=0$. A second use of
+\eqref{SC} gives algebraic independence of $\e,u,c$. In the lemma we
+may therefore take $V=\langle1,u,c\rangle_\Q$ and
+$K=\Q(\e,u,c)$, since the required transcendence degree equality
+holds. Then $D_1=\langle1,c\rangle_\Q$, and $c,\e^{1/N},u^{1/N}$
+are algebraically independent for every $N$. The only relations on
+these coordinates and the two inverse roots are the inverse identities,
+which hold at every $x$ after substitution. Thus the depth-one list
+cannot cut at $c$, even with polynomial arguments of unbounded degree.
+
+\lead{A cut with no finite depth.}
+Take $u=\log2$, $v=\log3$, $w=\log5$ and $c=u+vw$. These constants
+can all be defined privately on each side of the cut. The numbers
+$1,u,v,w$ are rationally independent by exponentiation, transcendence
+of $\e$ and unique factorization. Hence \eqref{SC} makes $\e,u,v,w$
+algebraically independent. In the lemma take $V=\langle1,u,v,w\rangle_\Q$.
+The proof only requires $c\in K$, which holds here. For every $N$,
+\[
+      V\cap\Q[c,\e^{1/N},\e^{-1/N}]=\Q .
+\]
+Indeed independence removes every nonconstant power of $\e^{1/N}$
+from a linear combination in $V$. The top power of $u+vw$ in any
+nonconstant polynomial contributes a monomial $(vw)^k$ of degree
+$2k$. Thus $D_1=D_2=\Q$ and the stable list again contains only
+identities. No finite-depth formula separates $x\le c$ from $x>c$.
+
+\section{Undecidability in seven variables}\label{seven}
+To prove Theorem~\ref{dimensions}(ii) we construct, from a deterministic
+two-counter machine and its initial configuration, a pair of disjoint
+unbounded projections satisfying
+\begin{equation}\label{halt-equiv}
+ \text{the machine halts}
+ \quad\Longleftrightarrow\quad
+ \text{one depth-one comparison suffices}
+ \quad\Longleftrightarrow\quad
+ \operatorname{Sep}_{\exp}(P,Q).
+\end{equation}
+The two points to be distinguished have the same first six coordinates.
+Their last coordinates are $J+\rho\exp(-ta)$ for $\rho=1,2$, with
+$t$ unbounded and $a>0$ depending on bounded parameters.
+A halting run supplies a polynomial that recovers $ta$ up to a bounded
+error. In the opposite direction we must rule out every expression
+built from the seven coordinates, including expressions with exact
+cancellations between nested exponentials.
+
+\subsection{An obstruction valid at every depth}\label{pair-sign}
+\begin{lemma}[Agreement of signs]\label{equal-sign}
+Let $B\subseteq\R[t]$ be a $\Q$-algebra containing $\exp(c)$ for
+each $c\in B\cap\R$, and let $\alpha>0$. Suppose
+\begin{equation}\label{no-slope}
+  P\in B,\quad k\in\Z,\quad P-k\alpha t\in\R
+                      \quad\Longrightarrow\quad k=0 .
+\end{equation}
+Start with the pairs $(P,P)$ for $P\in B$ and the pair
+$w=(\exp(-\alpha t),2\exp(-\alpha t))$. Every pair formed by finitely
+many componentwise additions, subtractions, multiplications and
+exponentiations has the same eventual sign in both components,
+including the possibility that both vanish identically on a tail.
+\end{lemma}
+
+\begin{proof}
+We work with pairs of functions on a common tail. A multiplicative
+group $\Gamma$ of positive pairs will have the following property.
+Each element equals $\mathbf1=(1,1)$ identically there, or both
+components are eventually at least $\exp(\delta t)$, or both are
+eventually at most $\exp(-\delta t)$, for some $\delta>0$ depending
+on the element. Comparing quotients gives a total order on the group.
+Write $g\succ\mathbf1$ and $g\prec\mathbf1$ for the two strict cases.
+The group generated by $w$ has the property. We preserve it each
+time an exponential is introduced.
+
+\lead{Convergent expansions.}
+Use finite sums of families of the form
+\begin{equation}\label{sign-series}
+ g_\rho\sum_{\nu\in\mathbb N^q} b_\nu(t)m_\rho^\nu,\qquad
+ g,m_i\in\Gamma,\quad m_i\prec\mathbf1,\quad b_\nu\in B,\quad
+ |b_\nu(t)|\le t^{C(1+|\nu|)} ,
+\end{equation}
+where $\rho=1,2$, $|\nu|=\sum_i\nu_i$ and $C\ge1$ is fixed for
+each family. The bound holds for all indices on one tail.
+We allow $q=0$. These are exact equalities. Absolute convergence
+follows by summing geometric series in $t^C m_{i,\rho}$.
+Addition and subtraction combine lists of families. Multiplication
+concatenates their index tuples and multiplies coefficients.
+
+Collect equal scales $gm^\nu$ across all families. Within one family
+the indices of a given scale form an antichain for the coordinatewise
+order, since a strict increase decreases the scale. Every subset of
+$\mathbb N^q$ has finitely many minimal elements and every antichain
+is finite, as follows by extracting coordinatewise nondecreasing
+subsequences. Thus only finitely many coefficients enter each sum.
+Place the sum at a contributing index of largest total degree $N$ and
+zero out the other positions. The number of contributions is bounded
+by the sum of $(N+1)^q$ over the finitely many families. Increasing
+$C$ preserves the bound in \eqref{sign-series}. Exact equality of
+scales and absolute convergence justify this regrouping.
+
+If nothing remains, both functions vanish on the tail. Otherwise,
+in each family assign every remaining index to a minimal support
+index $\mu$ below it. The absolute sum of all strict successors assigned
+to $\mu$ is bounded by
+\[
+ (gm^\mu)_\rho\, t^{C(1+|\mu|)}
+   \left(\prod_{i=1}^q(1-t^C m_{i,\rho})^{-1}-1\right).
+\]
+The parenthesis decays exponentially. Among the finitely many minimal
+indices there is a unique largest scale $g_*$ after collection. Every
+other minimal scale is exponentially small relative to $g_*$.
+The two values therefore have the form
+\[
+         g_{*,\rho}\bigl(b_*(t)+O(\exp(-\delta t))\bigr)
+\]
+for the same nonzero polynomial $b_*$. In particular their signs agree.
+If all scales are strictly large, a nonzero expansion grows at least
+exponentially in absolute value on both sides. This reasoning never
+requires a common comparison threshold for infinitely many scales.
+
+\lead{Exponentiating the small part.}
+After collection, split the expansion as $L+P+S$ according as the
+scale is above, equal to or below $\mathbf1$. Here $P\in B$ and the
+two subseries remain absolutely convergent. For each group of terms
+in $S$ assigned to a minimal index $\mu$, factor out the small scale
+$gm^\mu$ and shift indices by $\mu$. Regard the prefactors and the
+$m_i$ as finitely many formal variables $Z_1,\ldots,Z_l$. This writes
+$S$ as a series $D(Z)=\sum_{\nu\ne0}d_\nu(t)Z^\nu$ with coefficients
+in $B$ satisfying the same bound for a larger $C$. The shifts involve
+only finitely many fixed indices.
+
+Every coefficient of the formal exponential of $D$ is a finite sum
+in $B$ because $D$ has zero constant term. For an integer $M>2C+1$,
+\[
+ \sum_{\nu\ne0}|d_\nu(t)|t^{-M|\nu|}
+ \le t^C\bigl((1-t^{C-M})^{-l}-1\bigr)\le1
+\]
+eventually. The corresponding absolute sum for $\exp D$ is at most
+$\e$, so its coefficients are bounded by $\e\,t^{M|\nu|}$. The actual
+small variables eventually lie inside this polydisc. Substitution
+therefore gives an exact expansion of $\exp S$ in the old group.
+
+\lead{Adjoining the next exponential.}
+Choose a rational vector space complement
+$B=(B\cap\R)\oplus B^\circ$. The ordinary constant coefficient of a
+polynomial in $B$ need not itself belong to $B$. Write $P=c+P^\circ$
+using this decomposition. In
+\[
+ \exp(L_\rho+P+S_\rho)
+    =\exp(c)\,\exp(L_\rho+P^\circ)\,\exp(S_\rho)
+\]
+the first factor belongs to $B$ and the last has just been handled.
+Adjoin the middle factor to $\Gamma$. Every generator other than $w$
+has been introduced in this way. The logarithm of a product of their
+integer powers and $w^k$ has components
+\begin{equation}\label{compare-group}
+          L'_\rho+P'(t)-k\alpha t+k\log\rho,\qquad P'\in B^\circ .
+\end{equation}
+All large parts in $L'$, including the newest one, are expansions in
+the group \emph{before} this adjunction. If their sum survives collection,
+it has the same sign on both sides and dominates every polynomial.
+If it vanishes and $P'-k\alpha t$ is nonconstant, that polynomial
+determines both signs and grows at least linearly in absolute value.
+Otherwise \eqref{no-slope} forces $k=0$ and the complement forces
+$P'=0$. Both logarithms then vanish identically. This proves the group
+property for the extension. Exact identities hold on the common tail
+of convergence of the finitely many expansions used so far. Each term
+needs only finitely many adjunctions. Its final expansion proves the lemma.
+\end{proof}
+
+\subsection{Encoding a run by coefficient equations}\label{run-equations}
+We use the CM2 model of Dudenhefner~\cite[Definition~2 and
+Theorem~6]{cm2}, whose halting problem is undecidable. A configuration
+$(p,m,n)$ consists of an instruction address and two nonnegative
+counters. An increment advances to the next address. A conditional
+decrement advances when its counter is zero and otherwise decrements
+and jumps to a specified address. A missing instruction means halt.
+
+Represent the two counters by the exponents of $x^m y^n$. Give each
+instruction branch its own unknown entire function on $\C^2$, real on
+real points. For the first counter use the following entries in the
+outgoing and incoming sums at the source and target addresses.
+Interchange $x,y$ for the second counter.
+\par\smallskip
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabularx}{\linewidth}{@{}Xccl@{}}
+\toprule
+\textbf{Branch}&\textbf{Source}&\textbf{Target}&\textbf{Condition}\\
+\midrule
+Increment & $F$ & $xF$ & None\\
+Successful decrement & $xF$ & $F$ & None\\
+Zero branch & $G$ & $G$ & $G(x+y,y)=G(x,y)$\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\smallskip
+The shear identity forces $G$ to be independent of $x$. Each homogeneous
+Taylor part is invariant under the shear. For fixed $y\ne0$ it is a
+polynomial in $x$ with period $y$, hence constant. Thus the zero branch
+has coefficients only at configurations with first counter zero.
+For initial state $(p_0,m_0,n_0)$ impose at every address $p$ carrying
+an instruction the identity
+\begin{equation}\label{flow}
+ \sum_{\text{branches leaving }p}\!\!\!\text{source}
+  -\sum_{\text{branches entering }p}\!\!\!\text{target}
+       =\mathbf1_{p=p_0}\,x^{m_0}y^{n_0}.
+\end{equation}
+There is no balance equation at a halting address.
+
+\begin{lemma}[Halting and entire solutions]\label{entire-flow}
+The machine halts if and only if \eqref{flow} with the shear conditions
+has a rational polynomial solution. The equivalence still holds if
+one allows entire solutions.
+\end{lemma}
+\begin{proof}
+A finite halting path gives weight one to its edges and zero elsewhere.
+For an increment record the source monomial, for a decrement the target
+monomial, and for a zero branch the unchanged monomial. The intermediate
+weights cancel. If the start is already halting, take zero throughout.
+
+Conversely, the coefficient equations give outgoing weight minus
+incoming weight at every nonhalting configuration. The weights are
+absolutely summable over all edges. Indeed each entire branch function
+has coefficients bounded by $M2^{-m-n}$ by Cauchy's estimate on
+$|x|=|y|=2$, and there are finitely many branches. If the start never
+halts, its component in the undirected configuration graph contains
+no halting vertex. Along each edge both ends have the same eventual
+halting behavior by determinism. Sum the equations over this component.
+Each edge cancels with itself by absolute summability, while the initial
+source contributes one. This is impossible.
+\end{proof}
+
+\subsection{Putting all equations on finitely many slices}\label{machine-slices}
+Introduce a function $f_0=1$ and use $x^{m_0}y^{n_0}f_0$ for the
+source in \eqref{flow}. With auxiliary functions, all remaining
+conditions can be put in the two forms
+\begin{equation}\label{two-forms}
+ f_i=r(f_j\circ\phi),\qquad f_i+4f_j+f_k=0 .
+\end{equation}
+In the first, $\phi$ is the identity and $r\in\Q\cup\{x,y\}$, or
+$\phi$ is one of the two shears and $r=1$. Expand powers by repeated
+multiplication by $x,y$. To impose $A+B=C$ make three fresh copies
+of $A,B/4,-C$, using binary equations, and apply the second form.
+Use an extra copy also for each shear, imposing ordinary equality and
+the shear equation on distinct indices. A zero right side uses multiplier
+zero. These operations preserve both kinds of solutions in
+Lemma~\ref{entire-flow}, as is seen by eliminating the copies.
+
+Add a distinct index $s$ for normalization. Assign distinct nonnegative
+integers $c_i$ to all indices, with $c_s=0$, placing the three fresh
+indices of each ternary equation at consecutive integers in order.
+Set
+\begin{equation}\label{nodes}
+ b_i(u)=(u-c_i)\prod_{j\ne i}\left(\frac{u-c_j}{c_i-c_j}\right)^2,
+       \qquad a(u)=b_s(u).
+\end{equation}
+All $b_i(c_j)$ vanish and $b_i'(c_j)=\mathbf1_{i=j}$.
+Use a new variable $t$. Assign each equation in \eqref{two-forms}
+a distinct slice $t=\tau$ among $-2,-3,\ldots$ and include two
+special slices $-1,0$. Denote the resulting finite set by $T$.
+At a slice write $H_i=H(\tau,x,y,c_i)$ and
+$H'_i=\partial_u H(\tau,x,y,c_i)$. Require the following identities.
+\par\smallskip
+\begingroup\small\renewcommand{\arraystretch}{1.16}
+\noindent\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Slice}&\textbf{Values}&\textbf{Derivatives}\\
+\midrule
+$-1$ & No restriction & $H'_s=0$\\
+$0$ & $H_0=H_s$ & $H'_0=H'_s$\\
+Binary & $H_i=H_j\circ\phi$ & $H'_i=r(H'_j\circ\phi)$\\
+Ternary & $H_i=H_j=H_k$ & $H'_i+4H'_j+H'_k=0$\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\smallskip
+Let $\mathcal A$ be the subalgebra of $\Q[t,x,y,u]$ satisfying the
+table. The product rule applies because the values being compared agree.
+Write $\mathcal A_{\rm an}$ for the analogous algebra of polynomials
+in $t$ with entire coefficients in $(x,y,u)$ real on real points.
+If $H\in\mathcal A_{\rm an}$ is independent of $t$, the chain rule
+gives $\exp H\in\mathcal A_{\rm an}$.
+
+\begin{lemma}[Recovery of the exponent]\label{recover-slope}
+If the machine halts, there is a polynomial
+\[
+       H=t a(u)+G(x,y,u)\in\mathcal A .
+\]
+Conversely, if $\kappa t a(u)+G(x,y,u)\in\mathcal A_{\rm an}$ for
+some real $\kappa\ne0$, the machine halts.
+\end{lemma}
+\begin{proof}
+For a halting run take the polynomial solution, put $f_s=1$, and set
+$G=\sum_i b_i(u)f_i(x,y)$. All tabulated values vanish. At $-1$ the
+derivative at $c_s$ is $-1+1=0$, and at $0$ both derivatives are one.
+The other rows give exactly \eqref{two-forms}. Conversely set
+$f_i=\partial_uG(x,y,c_i)$. These functions are entire. The special
+rows force $f_s=f_0=\kappa$ and the others impose \eqref{two-forms}.
+Divide by $\kappa$ and use Lemma~\ref{entire-flow}.
+\end{proof}
+
+\subsection{Seven polynomial coordinates}\label{seven-coordinates}
+We now compress the arbitrarily many slice conditions into seven
+polynomials. We only need to represent members of $\mathcal A$ of the
+special form in Lemma~\ref{recover-slope}. Set
+\[
+ q(t)=\prod_{\tau\in T}(t-\tau),\qquad
+ R=\Q[t,x,y,u].
+\]
+For each $\tau$ compute $e_\tau(t)$ congruent to $1$ modulo
+$(t-\tau)^3$ and to $0$ modulo $(t-\sigma)^3$ for all other
+$\sigma\in T$. These exist by the Chinese remainder theorem.
+A list of slice polynomials $L_\tau$ lifts to
+$\sum_\tau e_\tau L_\tau$, which agrees with the frozen data through
+order two in $t-\tau$.
+
+\lead{Removing the shears.}
+Make the invertible polynomial substitution
+\[
+       X=x+\lambda(t,u)y,\qquad Y=y+\mu(t,u)X .
+\]
+The inverse is $y=Y-\mu X$, $x=X-\lambda y$. Set both coefficients
+to zero on slices without a shear. On a slice with
+$\phi(x,y)=(x+y,y)$, set $\mu=0$ and take
+$\lambda=-3v^2+2v^3$, where $v=(u-c_i)/(c_j-c_i)$. Its values at
+the two nodes are $0,-1$ and its derivatives there vanish. For the
+other shear interchange $\lambda,\mu$. Lift these data as above.
+With $X,Y$ fixed, the original pair $(x,y)$ at the two nodes is
+respectively $(X,Y)$ and $\phi(X,Y)$, and both inverse derivatives
+with respect to $u$ vanish there. Thus on every slice the conditions
+compare polynomials at the same $(X,Y)$. Put $K_0=\Q[X,Y]$ and let
+$D_\tau\subseteq K_0[u]$ denote the resulting slice algebra.
+
+\lead{Three generators on each slice.}
+We give generators $P_\tau,D_\tau^{(1)},J_\tau$ over $K_0$, with
+$P_\tau$ monic of degree four in $u$ and $\deg_u J_\tau\le5$.
+On the single-node slice the condition is zero derivative at zero,
+so take $u^4,u^2,u^3$.
+
+For a ternary slice put $v=u-c_i$ and $b=v(v-1)(v-2)$. Subtracting
+the common value leaves $bL(v)$. The derivative condition reads
+$2L(0)-4L(1)+2L(2)=0$, so the remainder of $L$ modulo $b$ has degree
+at most one. The algebra is
+\[
+             K_0+K_0b+K_0vb+b^2K_0[v]=K_0[b,vb].
+\]
+Indeed $1,v,v^2$ generate $K_0[v]$ over $K_0[b]$, and multiplying
+these three elements by $b^2$ gives elements of $K_0[b,vb]$.
+Take $vb,b,0$.
+
+For a binary slice, including the slice $0$ with $(i,j,r)=(0,s,1)$, use
+$v=(u-c_i)/(c_j-c_i)$. The conditions are $L(0)=L(1)$ and
+$L'(0)=rL'(1)$, with $r\in K_0$. Write
+\[
+ b=v(v-1),\quad p=-r,\quad h=1-p,\quad
+ d=b(p+hv),\quad V=b^2,\quad W=vb^2 .
+\]
+The derivatives of $d$ at $0,1$ are $r,1$. Subtract the common value
+and $L'(1)d$ to leave a double zero at each node. Hence
+$D_\tau=K_0+K_0d+b^2K_0[v]$. To generate the last summand use
+\begin{equation}\label{slice-products}
+ \begin{aligned}
+ dW&=vb^3+hV^2, & dV&=pb^3+hvb^3,\\
+ d^2&=p^2 V+(1-p^2)W+h^2b^3 .
+ \end{aligned}
+\end{equation}
+These identities first give $vb^3,pb^3,h^2b^3$ and then $b^3$ since
+$(2-p)p+h^2=1$. As $1,v,b,vb$ generate $K_0[v]$ over $K_0[V]$,
+this gives $D_\tau=K_0[d,V,W]$, even for $r=0$. Take the three
+generators $(c_j-c_i)^4 V,d,W$ in that order.
+
+\lead{Lifting the generators.}
+Lift the three columns to $P,D,J\in\Q[t,X,Y,u]$. For the first use
+$P=u^4+\sum_\tau e_\tau(P_\tau-u^4)$ to retain monicity. Define
+\begin{equation}\label{seven-tuple}
+       F=(t,X,Y,P,D,qu),\qquad S=\Q[F,J]\subseteq R .
+\end{equation}
+All seven coordinates satisfy the slice conditions. In particular
+$qu$ vanishes identically on every slice. Thus $S\subseteq\mathcal A$.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Lifting the required polynomials]\label{seven-lift}
+If $H=ta(u)+G(x,y,u)\in\mathcal A$, then $H\in S$.
+\end{lemma}
+\begin{proof}
+First, $q^3R\subseteq S$. Indeed $R=\Q[t,X,Y,u]$ is generated over
+$S$ by $1,u,u^2,u^3$ as a module, by the monic quartic equation
+given by $P$. For $0\le j\le3$, $q^3u^j=q^{3-j}(qu)^j\in S$.
+
+Work modulo $(t-\tau)^3$. The frozen polynomial $H(\tau,x,y,u)$
+has a representative in $S$. Express it in the generators of $D_\tau$
+after the frozen change of variables, then replace the coordinates
+and generators by their global lifts. The congruences through order two
+ensure that this substitution introduces no error modulo the cube.
+It remains to represent $(t-\tau)a(u)$. At ordinary slices $a$ has a
+double zero at every node in the equation, so $a\in D_\tau$.
+
+At the two special slices we have $K_0[u]=D_\tau+uD_\tau$. This is
+immediate at $-1$ from $u^2,u^3$. At $0$ use $p=-1$ and
+$vd=vb+hV$ to obtain $vb\in D_\tau+vD_\tau$. Then $d=pb+hvb$
+gives $b$ and hence $v^2=b+v$ in the same module. The identity
+$v^3=vb+v^2$ and the monic quartic give the assertion.
+Write $a=A_0+uA_1$ with $A_i\in D_\tau$. Choose $C_\tau(t)$ with
+$C_\tau(t)\prod_{\sigma\ne\tau}(t-\sigma)\equiv1\pmod{(t-\tau)^3}$.
+Then
+\[
+ (t-\tau)a\equiv(t-\tau)A_0+C_\tau(t)(qu)A_1\pmod{(t-\tau)^3}.
+\]
+Lift $A_0,A_1$ as before. Combining the representatives with the
+$e_\tau$ leaves an error in $q^3R\subseteq S$, as required.
+\end{proof}
+
+\subsection{The two inputs and the private variables}\label{actual-seven}
+Write $\xi=(x,y,u)$, fix the box
+$\Omega=(0,1/2)^2\times(1/4,1/2)$ and put $A_*(t,\xi)=t a(u)$.
+If there are $l$ nodes in \eqref{nodes}, then
+$a(u)=u\prod_{i\ne s}(1-u/c_i)^2\ge4^{-l}=a_*>0$ on the box.
+The shared coordinates are $(\mathbf Y,Z)=(Y_1,\ldots,Y_6,Z)$.
+For $\rho=1,2$ take the projections
+\begin{equation}\label{actual-inputs}
+    t>1,\quad \xi\in\Omega,\qquad
+    \mathbf Y=F(t,\xi),\qquad Z=J(t,\xi)+\rho\exp(-A_*(t,\xi)).
+\end{equation}
+The perturbation replaces the seventh polynomial coordinate $J$.
+Only $Z$ is supplied there. Both projections are unbounded since $Y_1=t$.
+
+For the actual quantifier-free inputs impose $Y_1>1$. Then $q(Y_1)>0$
+and the parameters are recovered by the rational expressions
+\[
+ t=Y_1,\quad X=Y_2,\quad Y=Y_3,\quad u=Y_6/q(t),\qquad
+ y=Y-\mu(t,u)X,\quad x=X-\lambda(t,u)y .
+\]
+In these expressions all denominators are powers of $q$ up to rational
+constants. Compute rational polynomial numerators and positive
+denominators giving $A_*=a_1(\mathbf Y)/a_0(\mathbf Y)$ and
+$J=j_1(\mathbf Y)/j_0(\mathbf Y)$. Impose $\xi\in\Omega$ and
+$Y_4=P$, $Y_5=D$ by substitution and clearing positive denominators.
+Finally use a separate private variable $w_\rho$ on each side and add
+\begin{equation}\label{private-seven}
+     a_0 w_\rho=-a_1,\qquad
+     j_0 Z-j_1=\rho j_0\exp(w_\rho).
+\end{equation}
+The inverse substitution proves equivalence with \eqref{actual-inputs}.
+The six base coordinates uniquely determine the parameters, so the
+different positive offsets give disjoint projections. All input data
+are computed from the machine and the initial configuration without
+running the machine. Division was only used to prepare polynomial
+constraints. Allowing $a_1/a_0$ as an exponential argument in the
+output would make separation immediate on every instance of this family.
+
+\subsection{Halting gives one depth-one comparison}\label{halting-yes}
+Suppose the machine halts. Lemmas~\ref{recover-slope} and~\ref{seven-lift}
+give a rational polynomial $H(\mathbf Y,Z)$ satisfying
+\begin{equation}\label{centre-eq}
+           H(F,J)=A_*+G(\xi).
+\end{equation}
+It can be found from the path by polynomial coefficient comparison
+in successive degrees. The identity uses the unperturbed coordinate
+$J$. At the actual input $Z=J+h$ with $h=\rho\exp(-A_*)$ we have
+\[
+  \Delta=H(\mathbf Y,Z)-a_1/a_0=G(\xi)+h\,C(t,\xi,h)
+\]
+for a rational polynomial $C$. Compute an integer $K\ge1$ bounding
+$|\Delta|$ on both entire projections. The parameters are bounded,
+$0<h\le 2\exp(-a_*t)$, and
+$t^m\exp(-a_*t)\le m!a_*^{-m}$ for every $m\ge0$.
+Thus a sum of bounds for the individual monomials suffices.
+
+Choose $n$ so that the Taylor polynomial
+$E_n(z)=\sum_{i=0}^n z^i/i!$ satisfies
+$\frac34\exp z<E_n(z)<\frac54\exp z$ on $[-K,K]$.
+It suffices that $3^{2K}K^{n+1}/(n+1)!<1/4$ by Taylor's remainder.
+Return the comparison
+\begin{equation}\label{one-comparison}
+ (j_0 Z-j_1)a_0^n\exp(H(\mathbf Y,Z))
+       <\frac32\,j_0\sum_{i=0}^n
+          \frac{(a_0H(\mathbf Y,Z)-a_1)^i a_0^{n-i}}{i!}.
+\end{equation}
+After division by the positive $j_0a_0^n$ on the input, this tests
+$\rho\exp(\Delta)<\frac32 E_n(\Delta)$. The threshold lies strictly
+between $\exp(\Delta)$ and $2\exp(\Delta)$, so precisely the first
+projection satisfies the comparison. All divisions in the displayed
+output are by rational constants. The correction for the bounded
+error increases only the degree outside the exponential.
+
+\subsection{Nonhalting precludes every finite depth}\label{halting-no}
+Suppose the machine never halts. Starting with $\mathcal A$, repeatedly
+adjoin exponentials of elements independent of $t$ and take the
+$\Q$-algebra they generate. Let $\mathcal B$ be the union. This is a
+countable subalgebra of $\mathcal A_{\rm an}$ by the chain rule on the
+slices. Its elements are polynomials in $t$ with entire coefficients
+in $\xi$. In particular the entire functions needed in
+Lemma~\ref{entire-flow} arise even when the attempted separator has
+nested exponentials.
+
+For all $L\in\mathcal B$ and $k\in\Z$, collect every nonidentically
+zero coefficient of $L-kta(u)$ as a polynomial in $t$. Their zero sets
+are closed with empty interior relative to $\Omega$ by analyticity.
+By the Baire category theorem choose $\xi^*=(x^*,y^*,u^*)\in\Omega$
+avoiding all these countably many sets. This point is needed only for
+the proof. Put $\alpha=a(u^*)$ and let $B\subseteq\R[t]$ be the image
+of $\mathcal B$ at $\xi^*$. If a specialized polynomial is constant,
+its preimage was already independent of $t$, so $B$ contains the
+exponentials of its constants. If $P-k\alpha t$ is constant for
+$P\in B$, a preimage of $P$ has the form $kta(u)+G(\xi)$. By
+Lemma~\ref{recover-slope} this forces $k=0$.
+
+All hypotheses of Lemma~\ref{equal-sign} now hold. At the fixed
+parameter $\xi^*$, the six base coordinates and $J$ are common
+polynomials in $B$, and $Z$ adds the respective component of $w$.
+Each atom of a proposed interpolant has the same eventual truth
+value on the two sides. Choose $t>1$ past the finitely many thresholds
+of this formula. The resulting two actual points of \eqref{actual-inputs}
+defeat it. The threshold may depend on the formula.
+
+\begin{proof}[Proof of Theorem~\ref{dimensions}\textup{(ii)}]
+The two directions give \eqref{halt-equiv}. An algorithm for
+\eqref{depth-question} would therefore decide CM2 halting. For any
+fixed $h\ge1$ the very same positive comparison belongs to
+$\mathcal L_{\le h}$ and the same negative argument applies. In a
+larger dimension constrain each extra shared coordinate to zero on
+both sides. Substituting zero in a putative separator preserves its
+depth and yields one in seven variables. Any algorithm uniform in
+the dimension would in particular cover seven variables.
+\end{proof}
+
+\subsection{Why the degree search has no computable cutoff}\label{degree-stop}
+Corollary~\ref{bounded-degree} and Theorem~\ref{dimensions} together
+show that a computable choice of a sufficient degree bound would
+decide an undecidable problem. On the family just constructed we
+can see the failure directly by rational linear algebra, independently
+of \eqref{SC}.
+
+\begin{corollary}[No computable bound on argument degree]\label{no-degree}
+On the instances \eqref{actual-inputs}, existence in $\mathcal P_d$
+is equivalent to solvability of
+\begin{equation}\label{degree-linear}
+   \partial_t H(F(t,\xi),J(t,\xi))=\partial_t A_*(t,\xi),
+       \qquad H\in\Q[\mathbf Y,Z],\quad \deg H\le d .
+\end{equation}
+There is no total computable function of the input bounding the least
+such $d\ge1$ on all positive instances, even within this family.
+\end{corollary}
+
+\begin{proof}
+Differentiate after substitution, holding $\xi$ fixed. The columns of
+the linear system are the coefficient vectors of
+$\partial_t M(F,J)$ for all monomials $M$ of degree at most $d$.
+The identity is equivalent to \eqref{centre-eq} for a polynomial
+$G(\xi)$. Hence a solution gives \eqref{one-comparison} without
+raising the degree of its unique exponential argument.
+
+For necessity suppose the system is inconsistent. Fix a proposed
+$\mathcal P_d$ formula with arguments $H_1,\ldots,H_m$ and put
+$P_i=H_i(F,J)$. For every integer vector $n$ and every nonzero
+integer $k$, the polynomial
+\[
+          \partial_t\left(\sum_i n_i P_i-kA_*\right)
+\]
+is nonzero, since otherwise $\sum_i n_iH_i/k$ would be a solution.
+Choose a single $\xi^*\in\Omega$ preserving this for all $(n,k)$ by
+avoiding the zero sets of one nonzero coefficient in $t$ per pair.
+Write $P_i$ for the specialized polynomials and $\alpha=a(u^*)$.
+
+At depth one we can fix the group in advance. We use only the
+series and sign estimates of Lemma~\ref{equal-sign}, with coefficients
+in $\R[t]$. The group is generated by $w$ and the common pairs
+$\exp(P_i(t)-P_i(0))$. Its comparison
+property follows directly. The logarithm of any product has components
+\[
+       \sum_i n_i(P_i(t)-P_i(0))-k\alpha t+k\log\rho .
+\]
+For $k\ne0$ the polynomial part is nonconstant by choice of $\xi^*$.
+For $k=0$ it is either nonconstant or identically zero. In the latter
+case both components of the product equal one. Each actual argument
+$H_i(F,J+w_\rho)$ differs from $P_i$ by a polynomial in $t,w_\rho$
+divisible by $w_\rho$. This is a small part in \eqref{sign-series}.
+Its exponential has an expansion in the same group, and
+$\exp(P_i(0))$ is a common real coefficient. Since there is no
+nesting, this accounts for every exponential in the formula.
+The collection and leading-term argument in Lemma~\ref{equal-sign}
+now gives equal eventual signs for every atom. This contradicts
+separation and proves necessity.
+
+If a total computable bound existed, compute it on the input of
+\eqref{halt-equiv} and solve \eqref{degree-linear} once at that
+degree. The answer would decide whether the machine halts.
+\end{proof}
+
+\lead{A bound on the actual run.}
+Suppose the initial address carries an instruction, the program has
+$b$ instructions and \eqref{degree-linear} has a solution. At fixed
+$t,u$ every coordinate in \eqref{seven-tuple}, including $J$, is
+affine in $x,y$. Hence $G$ in \eqref{centre-eq} has degree at most $d$
+in $x,y$. Taking the node derivatives in Lemma~\ref{recover-slope}
+does not increase this degree. Each nonzero edge of the resulting
+polynomial flow has both endpoints in $m+n\le d+1$, since the branch
+table introduces at most one extra factor $x$ or $y$. Keep just these
+edges. The finite undirected component of the start contains a genuine
+halting vertex, by summing \eqref{flow}. Fix such a vertex. Along any
+retained edge both endpoints agree on reachability of that vertex,
+since the source has only one successor. The actual run thus reaches
+it along retained edges. No configuration repeats before halting, so
+the run takes at most $b\binom{d+3}{2}$ steps.
+
+\Needspace{23\baselineskip}
 \section{Conclusions and open questions}\label{conclusion}
-A finite sign partition certifies separation. In the opposite direction,
-two synchronized arcs witness the failure of every finite partition.
-One sample, its rational ideal and the first-order condition
-\eqref{horn} turn this geometric obstruction into a finite certificate.
-The arithmetic core of the argument is the passage from a bound on
+Theorem~\ref{main} decides rational flat interpolation for arbitrary
+finite tuples of shared and private variables. A finite sign partition
+certifies separation. In the opposite direction, two synchronized
+arcs witness the failure of every finite partition. One sample, its
+rational ideal and the first-order condition~\eqref{horn} turn this
+geometric obstruction into a finite certificate.
+
+The arithmetic core of the proof is the passage from a bound on
 \emph{one} linear relation to generators of \emph{all} polynomial
-relations of a definable tuple. Theorem~\ref{equiv} explains why
-algebraic dependence also occurs in the converse direction, even for
-a pair of disjoint curves.
+relations of a definable tuple. The resulting ideal algorithm also
+decides algebraic independence. Conversely, Theorem~\ref{equiv}
+reduces algebraic dependence over $\Q(\e)$ to flat interpolation
+for a pair of disjoint curves.
 
-Two quantitative questions remain. First, can one bound the size of a
-negative certificate directly from the input syntax? Theorem~\ref{tower}
-gives a nonelementary degree obstruction for positive answers, while
-the complexity of deciding existence alone remains open. Second,
-which regular systems admit short-relation estimates comparable to
-Proposition~\ref{graph}? Extending the argument by orders of zeros
-and poles beyond rational graphs could provide a direct bound in
-cases where the general proof uses both transverse height and
-effective point counting.
+Adjoining monomials extends the decision procedure to any prescribed
+bound on the degrees of polynomial arguments of $\exp$. On the line
+we can even compute the minimum nesting depth. In general, allowing
+polynomial arguments of unrestricted degree makes existence undecidable
+already at depth one. The seven-variable construction proves this
+without the real Schanuel inequality.
 
-\clearpage
+Can one bound the size of a negative certificate directly from the
+input syntax? Theorem~\ref{tower} gives a nonelementary degree lower
+bound for flat interpolants, while the complexity of deciding
+existence alone remains open. Which regular systems admit direct
+short-relation bounds comparable to Proposition~\ref{graph}? For
+the larger languages, what is the least shared dimension in which
+existence becomes undecidable?
+
+\Needspace{10\baselineskip}
 \section*{Acknowledgments}
-We thank OpenAI's ChatGPT for its assistance with the proofs.
+We thank GPT for its help with the proofs.
 
 \pdfbookmark[1]{References}{references}
-\begin{thebibliography}{99}\small\markboth{References}{References}
+\begin{thebibliography}{99}\small\raggedright\markboth{Conclusions and references}{References}
 \bibitem{sc} OpenAI, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel}{\emph{Schanuel's conjecture}}, Lean development, family 382,
 commit \texttt{0a7d702ba75d} (2026).
 \bibitem{verify} A.~Sutherland,
@@ -2920,6 +3868,10 @@ arXiv:2301.09883, Theorems 2.3, 2.5 and 4.5.
 \emph{Multiplicative relations in number fields},
 Bull. Austral. Math. Soc. 16 (1977), 83--98. Corrigendum and addendum,
 ibid. 17 (1977), 151--155.
+\bibitem{cm2} A.~Dudenhefner,
+\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{\emph{Certified
+decision procedures for two-counter machines}},
+FSCD 2022, LIPIcs 228, 16:1--16:18, Definition~2 and Theorem~6.
 \bibitem{matsumura} H.~Matsumura, \emph{Commutative Ring Theory},
 Cambridge Studies in Advanced Mathematics 8, Cambridge University Press, 1986.
 \bibitem{kuhl} F.-V.~Kuhlmann,
